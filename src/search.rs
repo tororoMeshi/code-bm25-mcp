@@ -1,13 +1,15 @@
 use blake3::Hasher;
 use std::{
     collections::{HashMap, HashSet},
-    fs, io,
+    fs,
+    io::{self, Write},
     path::{Path, PathBuf},
     process::Command,
 };
 
 const CHUNK_LINES: usize = 20;
 const SNIPPET_MAX: usize = 600;
+const CACHE_DIR: &str = "code-bm25-mcp";
 
 #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
 pub struct SearchResult {
@@ -115,12 +117,15 @@ fn manifest(root: &Path) -> io::Result<Vec<ManifestEntry>> {
     Ok(m)
 }
 fn cache_path(root: &Path) -> Option<PathBuf> {
+    cache_root().map(|d| d.join(format!("{}.json", repository_hash(root))))
+}
+fn cache_root() -> Option<PathBuf> {
+    dirs::cache_dir().map(|d| d.join(CACHE_DIR))
+}
+pub(crate) fn repository_hash(root: &Path) -> String {
     let mut h = Hasher::new();
     h.update(root.to_string_lossy().as_bytes());
-    dirs::cache_dir().map(|d| {
-        d.join("code-bm25-mcp")
-            .join(format!("{}.json", h.finalize().to_hex()))
-    })
+    h.finalize().to_hex().to_string()
 }
 fn build(root: &Path, man: Vec<ManifestEntry>) -> Index {
     let mut docs = Vec::new();
@@ -165,25 +170,66 @@ fn build(root: &Path, man: Vec<ManifestEntry>) -> Index {
         avg_len,
     }
 }
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum IndexState {
+    Reused,
+    Rebuilt,
+}
+
+pub struct SearchOutcome {
+    pub results: Vec<SearchResult>,
+    pub index: IndexState,
+}
+
+#[derive(serde::Serialize)]
+pub struct UsageRecord {
+    pub repo: String,
+    pub duration_ms: u128,
+    pub top_k: usize,
+    pub results: usize,
+    pub index: &'static str,
+}
+
+pub fn append_usage(record: &UsageRecord) {
+    let Some(root) = cache_root() else {
+        eprintln!("code-bm25-mcp: usage log unavailable");
+        return;
+    };
+    let result = (|| -> io::Result<()> {
+        fs::create_dir_all(&root)?;
+        let mut file = fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(root.join("usage.ndjson"))?;
+        let mut line = serde_json::to_vec(record).map_err(io::Error::other)?;
+        line.push(b'\n');
+        file.write_all(&line)?;
+        Ok(())
+    })();
+    if result.is_err() {
+        eprintln!("code-bm25-mcp: usage log unavailable");
+    }
+}
+
 pub fn search(
     root: &Path,
     query: &str,
     top_k: usize,
     scope: Option<&str>,
-) -> io::Result<Vec<SearchResult>> {
+) -> io::Result<SearchOutcome> {
     let man = manifest(root)?;
     let cp = cache_path(root).ok_or_else(|| io::Error::other("cache directory unavailable"))?;
     fs::create_dir_all(cp.parent().unwrap())?;
-    let index = match fs::read_to_string(&cp)
+    let (index, index_state) = match fs::read_to_string(&cp)
         .ok()
         .and_then(|s| serde_json::from_str::<Index>(&s).ok())
         .filter(|x| x.manifest == man)
     {
-        Some(x) => x,
+        Some(x) => (x, IndexState::Reused),
         None => {
             let x = build(root, man);
             let _ = fs::write(&cp, serde_json::to_vec(&x).unwrap());
-            x
+            (x, IndexState::Rebuilt)
         }
     };
     let q = tokenize(query);
@@ -218,12 +264,16 @@ pub fn search(
     }
     result.sort_by(|a, b| b.score.partial_cmp(&a.score).unwrap());
     result.truncate(top_k);
-    Ok(result)
+    Ok(SearchOutcome {
+        results: result,
+        index: index_state,
+    })
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::collections::BTreeSet;
     #[test]
     fn tokenizer_covers_required_forms() {
         let t = tokenize("src/myThing_name-日本語");
@@ -233,5 +283,72 @@ mod tests {
                 && t.contains(&"name".into())
                 && t.iter().any(|x| x.chars().count() == 2)
         );
+    }
+
+    #[test]
+    fn usage_record_has_only_safe_fields() {
+        let record = UsageRecord {
+            repo: "repo-hash".into(),
+            duration_ms: 12,
+            top_k: 8,
+            results: 0,
+            index: "reused",
+        };
+        let json = serde_json::to_string(&record).unwrap();
+        assert_eq!(json.lines().count(), 1);
+        let value: serde_json::Value = serde_json::from_str(&json).unwrap();
+        let keys = value
+            .as_object()
+            .unwrap()
+            .keys()
+            .cloned()
+            .collect::<BTreeSet<_>>();
+        assert_eq!(
+            keys,
+            ["duration_ms", "index", "repo", "results", "top_k"]
+                .into_iter()
+                .map(String::from)
+                .collect()
+        );
+        assert!(!json.contains("query"));
+        assert!(!json.contains("path"));
+        assert!(!json.contains("snippet"));
+        assert!(!json.contains("/repository/root"));
+    }
+
+    #[test]
+    fn search_reports_rebuild_then_reuse_and_result_count() {
+        let root = std::env::temp_dir().join(format!("code-bm25-mcp-test-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(&root).unwrap();
+        Command::new("git")
+            .args(["init", "-q"])
+            .current_dir(&root)
+            .status()
+            .unwrap();
+        fs::write(root.join("sample.rs"), "fn target_symbol() {}\n").unwrap();
+        Command::new("git")
+            .args(["add", "sample.rs"])
+            .current_dir(&root)
+            .status()
+            .unwrap();
+
+        let first = search(&root, "target_symbol", 8, None).unwrap();
+        assert_eq!(first.index, IndexState::Rebuilt);
+        assert_eq!(first.results.len(), 1);
+        let second = search(&root, "target_symbol", 8, None).unwrap();
+        assert_eq!(second.index, IndexState::Reused);
+        assert_eq!(second.results.len(), 1);
+
+        fs::write(root.join("sample.rs"), "fn changed_symbol() {}\n").unwrap();
+        Command::new("git")
+            .args(["add", "sample.rs"])
+            .current_dir(&root)
+            .status()
+            .unwrap();
+        let changed = search(&root, "changed_symbol", 8, None).unwrap();
+        assert_eq!(changed.index, IndexState::Rebuilt);
+        assert_eq!(changed.results.len(), 1);
+        let _ = fs::remove_dir_all(root);
     }
 }
