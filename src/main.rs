@@ -8,7 +8,9 @@ use rmcp::{
 };
 use schemars::JsonSchema;
 use serde::Deserialize;
-use std::path::PathBuf;
+use std::{path::PathBuf, time::Instant};
+
+const DEFAULT_TOP_K: usize = 8;
 
 #[derive(Clone)]
 struct App {
@@ -16,7 +18,7 @@ struct App {
     tool_router: ToolRouter<Self>,
 }
 fn default_top_k() -> Option<usize> {
-    Some(8)
+    Some(DEFAULT_TOP_K)
 }
 #[derive(Debug, Deserialize, JsonSchema)]
 struct Input {
@@ -51,7 +53,7 @@ impl App {
                 None,
             ));
         }
-        let k = i.top_k.unwrap_or(8);
+        let k = i.top_k.unwrap_or(DEFAULT_TOP_K);
         if k == 0 || k > 50 {
             return Err(rmcp::ErrorData::invalid_params(
                 "top_k must be 1..=50",
@@ -74,10 +76,21 @@ impl App {
                 return Err(rmcp::ErrorData::invalid_params("invalid path", None));
             }
         }
+        let started = Instant::now();
         let r = search::search(&self.root, &i.query, k, i.path.as_deref())
             .map_err(|e| rmcp::ErrorData::internal_error(e.to_string(), None))?;
+        search::append_usage(&search::UsageRecord {
+            repo: search::repository_hash(&self.root),
+            duration_ms: started.elapsed().as_millis(),
+            top_k: k,
+            results: r.results.len(),
+            index: match r.index {
+                search::IndexState::Reused => "reused",
+                search::IndexState::Rebuilt => "rebuilt",
+            },
+        });
         Ok(CallToolResult::success(vec![Content::text(
-            serde_json::to_string(&r).unwrap(),
+            serde_json::to_string(&r.results).unwrap(),
         )]))
     }
 }
@@ -99,6 +112,18 @@ impl ServerHandler for App {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn omitted_top_k_uses_recorded_default() {
+        assert_eq!(default_top_k(), Some(DEFAULT_TOP_K));
+        assert_eq!(DEFAULT_TOP_K, 8);
+    }
+}
+
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let out = std::process::Command::new("git")
