@@ -27,7 +27,7 @@ struct Input {
     #[schemars(range(min = 1, max = 50), default = "default_top_k")]
     top_k: Option<usize>,
     #[schemars(
-        description = "repository rootからの相対path。絶対path、空segment、. および .. segmentは不可。",
+        description = "Optional repository-root-relative file or directory prefix. If the relevant subtree is known but the exact file is not, use path to limit the search. Omit path to search the entire repository. Never pass an empty string.",
         pattern(r"^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)(?:\.{1,2})(?:/|$))(?!.*//).+$")
     )]
     path: Option<String>,
@@ -40,7 +40,9 @@ impl App {
             tool_router: Self::tool_router(),
         }
     }
-    #[tool(description = "BM25で次に読むべきコード位置を検索します。")]
+    #[tool(
+        description = "Use for repository-level discovery when the relevant file location is unknown. If a relevant directory or subtree is already known, restrict the search with path. Do not use when an exact file, symbol, or string is already known."
+    )]
     async fn search_code(
         &self,
         rmcp::handler::server::wrapper::Parameters(i): rmcp::handler::server::wrapper::Parameters<
