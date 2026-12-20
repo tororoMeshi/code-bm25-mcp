@@ -1,6 +1,6 @@
 mod search;
 use rmcp::{
-    handler::server::{router::Router, tool::ToolRouter, ServerHandler},
+    handler::server::{router::Router, ServerHandler},
     model::{CallToolResult, Content, Implementation, ServerCapabilities, ServerInfo},
     tool, tool_router,
     transport::stdio,
@@ -8,14 +8,15 @@ use rmcp::{
 };
 use schemars::JsonSchema;
 use serde::Deserialize;
-use std::{path::PathBuf, time::Instant};
+use std::{path::PathBuf, sync::Arc, time::Instant};
+use tokio::sync::Mutex;
 
 const DEFAULT_TOP_K: usize = 8;
 
 #[derive(Clone)]
 struct App {
-    root: PathBuf,
-    tool_router: ToolRouter<Self>,
+    repo: Arc<str>,
+    search: Arc<Mutex<search::Search>>,
 }
 fn default_top_k() -> Option<usize> {
     Some(DEFAULT_TOP_K)
@@ -28,7 +29,9 @@ struct Input {
     top_k: Option<usize>,
     #[schemars(
         description = "Optional repository-root-relative file or directory prefix. If the relevant subtree is known but the exact file is not, use path to limit the search. Omit path to search the entire repository. Never pass an empty string.",
-        pattern(r"^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)(?:\.{1,2})(?:/|$))(?!.*//).+$")
+        pattern(
+            r"^(?!/)(?![A-Za-z]:)(?![\s\S]*(?:^|/)(?:\.{1,2})(?:/|$))(?![\s\S]*//)[\s\S]*[^/]$"
+        )
     )]
     path: Option<String>,
 }
@@ -36,8 +39,8 @@ struct Input {
 impl App {
     fn new(root: PathBuf) -> Self {
         Self {
-            root,
-            tool_router: Self::tool_router(),
+            repo: search::repository_hash(&root).into(),
+            search: Arc::new(Mutex::new(search::Search::new(root))),
         }
     }
     #[tool(
@@ -63,26 +66,20 @@ impl App {
             ));
         }
         if let Some(p) = &i.path {
-            let x = std::path::Path::new(p);
-            if x.is_absolute()
-                || p.is_empty()
-                || p.split('/')
-                    .any(|part| part.is_empty() || part == "." || part == "..")
-                || x.components().any(|c| {
-                    matches!(
-                        c,
-                        std::path::Component::ParentDir | std::path::Component::CurDir
-                    )
-                })
-            {
+            if !valid_scope(p) {
                 return Err(rmcp::ErrorData::invalid_params("invalid path", None));
             }
         }
         let started = Instant::now();
-        let r = search::search(&self.root, &i.query, k, i.path.as_deref())
-            .map_err(|e| rmcp::ErrorData::internal_error(e.to_string(), None))?;
+        // Queue requests before entering the blocking pool. Only one request
+        // can scan the working tree or hold temporary search data at a time.
+        let mut search = self.search.clone().lock_owned().await;
+        let r = tokio::task::spawn_blocking(move || search.search(&i.query, k, i.path.as_deref()))
+            .await
+            .map_err(|err| rmcp::ErrorData::internal_error(err.to_string(), None))?
+            .map_err(|err| rmcp::ErrorData::internal_error(err.to_string(), None))?;
         search::append_usage(&search::UsageRecord {
-            repo: search::repository_hash(&self.root),
+            repo: self.repo.to_string(),
             duration_ms: started.elapsed().as_millis(),
             top_k: k,
             results: r.results.len(),
@@ -96,7 +93,12 @@ impl App {
         )]))
     }
 }
-#[async_trait::async_trait]
+fn valid_scope(path: &str) -> bool {
+    !matches!(path.as_bytes(), [b'a'..=b'z' | b'A'..=b'Z', b':', ..])
+        && !path.split('/').any(|part| matches!(part, "" | "." | ".."))
+        && !(cfg!(windows) && path.contains('\\'))
+}
+
 impl ServerHandler for App {
     fn get_info(&self) -> ServerInfo {
         ServerInfo {
@@ -115,17 +117,6 @@ impl ServerHandler for App {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn omitted_top_k_uses_recorded_default() {
-        assert_eq!(default_top_k(), Some(DEFAULT_TOP_K));
-        assert_eq!(DEFAULT_TOP_K, 8);
-    }
-}
-
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let out = std::process::Command::new("git")
@@ -133,8 +124,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .output()?;
     if !out.status.success() {
         return Err("not a git repository".into());
-    };
-    let root = PathBuf::from(String::from_utf8(out.stdout)?.trim());
+    }
+    let output = String::from_utf8(out.stdout)?;
+    let root = PathBuf::from(output.strip_suffix('\n').unwrap_or(&output));
     Router::new(App::new(root))
         .with_tools(App::tool_router())
         .serve(stdio())
@@ -142,4 +134,27 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .waiting()
         .await?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn scope_uses_git_path_components() {
+        for path in [
+            "", "/src", "src/", "a//b", ".", "a/../b", "x\n/./a", "C:/src",
+        ] {
+            assert!(!valid_scope(path), "{path:?}");
+        }
+        assert!(valid_scope("src/日本語\n.rs"));
+        #[cfg(unix)]
+        assert!(valid_scope("literal\\name"));
+    }
+
+    #[test]
+    fn omitted_top_k_uses_recorded_default() {
+        assert_eq!(default_top_k(), Some(DEFAULT_TOP_K));
+        assert_eq!(DEFAULT_TOP_K, 8);
+    }
 }

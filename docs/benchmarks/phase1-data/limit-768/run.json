@@ -1,0 +1,50 @@
+{
+  "revision": "c7054cea6657895475a3d84a4e30e986f67afc44",
+  "utc": "2026-12-18T12:11:56Z",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+  "visible_cpus": 16,
+  "filesystem": "ext4",
+  "tools": {
+    "git": "git version 2.43.0",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)"
+  },
+  "clock_ticks_per_second": 100,
+  "tokio_workers": 2,
+  "idle_seconds": 0.2,
+  "repetitions": 0,
+  "profile_repetitions": 0,
+  "limit_mib": 3072,
+  "timeout_seconds": 60,
+  "host_memtotal_kib": 15902584,
+  "query": "search index",
+  "top_k": 8,
+  "synthetic_lines_per_file": 120,
+  "fixtures": {
+    "large": {
+      "files": 8192,
+      "source_bytes": 67633080,
+      "fixture_sha256": "21ea825b9743c6454b322714735ee59f95113ce2b2464d60ff01637a2311932c",
+      "path": "group-00",
+      "changed_file": "group-00/module-00000.rs"
+    }
+  },
+  "memory_limit_test": {
+    "large": {
+      "limit_mib": 768,
+      "attempts": [
+        {
+          "scenario": "cold",
+          "status": "server_exit",
+          "wall_ms": 2521.491,
+          "exit_code": -6,
+          "process_max_rss_kib": 645112,
+          "lifetime_cpu_ms": 1109.334,
+          "stderr": "memory allocation of 3072 bytes failed\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+        }
+      ]
+    }
+  }
+}

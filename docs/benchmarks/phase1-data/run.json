@@ -1,0 +1,132 @@
+{
+  "revision": "c7054cea6657895475a3d84a4e30e986f67afc44",
+  "utc": "2026-12-18T12:10:42Z",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+  "visible_cpus": 16,
+  "filesystem": "ext4",
+  "tools": {
+    "git": "git version 2.43.0",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)"
+  },
+  "clock_ticks_per_second": 100,
+  "tokio_workers": 2,
+  "idle_seconds": 0.2,
+  "repetitions": 5,
+  "profile_repetitions": 2,
+  "limit_mib": 3072,
+  "timeout_seconds": 60,
+  "host_memtotal_kib": 15902584,
+  "query": "search index",
+  "top_k": 8,
+  "synthetic_lines_per_file": 120,
+  "fixtures": {
+    "project": {
+      "files": 7,
+      "source_bytes": 38801,
+      "fixture_sha256": "745354c0b30b8481c249f8f5112a00c8a333aae9759b2d415175014423eb4bd1",
+      "path": "src",
+      "changed_file": "src/search.rs"
+    },
+    "medium": {
+      "files": 512,
+      "source_bytes": 4227000,
+      "fixture_sha256": "6ac28b63d5e49fd8e11a3f00b26d4fa59570ce4176b82d6efe92ae3fcb426d43",
+      "path": "group-00",
+      "changed_file": "group-00/module-00000.rs"
+    },
+    "large": {
+      "files": 8192,
+      "source_bytes": 67633080,
+      "fixture_sha256": "21ea825b9743c6454b322714735ee59f95113ce2b2464d60ff01637a2311932c",
+      "path": "group-00",
+      "changed_file": "group-00/module-00000.rs"
+    }
+  },
+  "memory_limit_test": {
+    "large": {
+      "limit_mib": 1536,
+      "attempts": [
+        {
+          "scenario": "cold",
+          "status": "ok",
+          "startup_ms": 4.226,
+          "ready_rss_kib": 4340,
+          "idle_rss_kib": 4528,
+          "before_rss_kib": 4528,
+          "after_rss_kib": 725452,
+          "after_idle_rss_kib": 725452,
+          "peak_rss_kib": 988312,
+          "after_vmsize_kib": 931756,
+          "wall_ms": 2374.055,
+          "cpu_ms": 2210.0,
+          "rchar": 135477185,
+          "wchar": 174505388,
+          "read_bytes": 0,
+          "write_bytes": 174301184,
+          "cache_bytes": 174294659,
+          "usage_bytes": 135,
+          "index_state": "rebuilt",
+          "results": 8,
+          "result_sha256": "920b51a1c3dca1f8b7b738bb5f80b6cd222186b10e2f35d7756611fcaaf6434d",
+          "exit_code": 0,
+          "process_max_rss_kib": 988312,
+          "lifetime_cpu_ms": 2265.833,
+          "stderr": ""
+        },
+        {
+          "scenario": "reuse",
+          "status": "ok",
+          "startup_ms": 3.521,
+          "ready_rss_kib": 4348,
+          "idle_rss_kib": 4552,
+          "before_rss_kib": 4552,
+          "after_rss_kib": 725476,
+          "after_idle_rss_kib": 725476,
+          "peak_rss_kib": 1004820,
+          "after_vmsize_kib": 931756,
+          "wall_ms": 1640.698,
+          "cpu_ms": 1520.0,
+          "rchar": 242138764,
+          "wchar": 210728,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "cache_bytes": 174294659,
+          "usage_bytes": 269,
+          "index_state": "reused",
+          "results": 8,
+          "result_sha256": "920b51a1c3dca1f8b7b738bb5f80b6cd222186b10e2f35d7756611fcaaf6434d"
+        },
+        {
+          "scenario": "reuse_same_process",
+          "status": "ok",
+          "startup_ms": 3.521,
+          "ready_rss_kib": 4348,
+          "idle_rss_kib": 4552,
+          "before_rss_kib": 725476,
+          "after_rss_kib": 742376,
+          "after_idle_rss_kib": 742376,
+          "peak_rss_kib": 1023392,
+          "after_vmsize_kib": 948732,
+          "wall_ms": 1191.473,
+          "cpu_ms": 1100.0,
+          "rchar": 242138764,
+          "wchar": 210728,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "cache_bytes": 174294659,
+          "usage_bytes": 403,
+          "index_state": "reused",
+          "results": 8,
+          "result_sha256": "920b51a1c3dca1f8b7b738bb5f80b6cd222186b10e2f35d7756611fcaaf6434d",
+          "exit_code": 0,
+          "process_max_rss_kib": 1023392,
+          "lifetime_cpu_ms": 2689.681,
+          "stderr": ""
+        }
+      ]
+    }
+  }
+}
