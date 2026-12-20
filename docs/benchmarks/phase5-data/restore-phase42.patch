@@ -1,0 +1,351 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -30,7 +30,7 @@
+     top_k: Option<usize>,
+     #[schemars(
+         description = "Optional repository-root-relative file or directory prefix. If the relevant subtree is known but the exact file is not, use path to limit the search. Omit path to search the entire repository. Never pass an empty string.",
+-        pattern(r"^(?!/)(?![A-Za-z]:)(?![\s\S]*(?:^|/)(?:\.{1,2})(?:/|$))(?![\s\S]*//)[\s\S]+$")
++        pattern(r"^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)(?:\.{1,2})(?:/|$))(?!.*//).+$")
+     )]
+     path: Option<String>,
+ }
+--- a/src/search.rs
++++ b/src/search.rs
+@@ -3,7 +3,7 @@
+ 
+ use std::{
+     cmp::Ordering,
+-    collections::{BinaryHeap, HashSet},
++    collections::BinaryHeap,
+     fs,
+     io::{self, Write},
+     path::{Path, PathBuf},
+@@ -20,76 +20,51 @@
+     pub line: usize,
+     pub score: f64,
+     pub snippet: String,
+-    #[serde(skip_serializing_if = "Option::is_none")]
+-    pub snippet_line: Option<usize>,
+ }
+ 
+ fn tokenize(s: &str) -> Vec<String> {
+     let mut out = Vec::new();
+-    words(s, |word, bigram| {
+-        out.push(if bigram {
+-            word.to_owned()
+-        } else {
+-            word.to_lowercase()
+-        });
+-    });
+-    out
+-}
+-
+-fn words(s: &str, mut visit: impl FnMut(&str, bool)) {
+-    for part in s.split(|c: char| is_word_separator(c) || c.is_whitespace()) {
++    for part in s.split(|c: char| c == '/' || c == '.' || c == '-' || c == '_' || c.is_whitespace())
++    {
+         if part.is_empty() {
+             continue;
+         }
+         let mut start = 0;
+         for (i, c) in part.char_indices() {
+             if c.is_uppercase() && i > start {
+-                visit(&part[start..i], false);
++                out.push(part[start..i].to_lowercase());
+                 start = i;
+             }
+         }
+-        visit(&part[start..], false);
+-    }
+-    let mut previous = None;
+-    for (i, c) in s.char_indices() {
++        out.push(part[start..].to_lowercase());
++    }
++    let mut japanese = String::new();
++    for c in s.chars() {
+         if (c as u32) >= 0x3000 {
+-            if let Some(start) = previous {
+-                visit(&s[start..i + c.len_utf8()], true);
+-            }
+-            previous = Some(i);
++            japanese.push(c);
+         } else {
+-            previous = None;
+-        }
+-    }
+-}
+-
+-fn is_word_separator(c: char) -> bool {
+-    matches!(
+-        c,
+-        '/' | '.' | '-' | '_' | '(' | ')' | '{' | '}' | ';' | ',' | '='
+-    )
+-}
+-
+-fn files(root: &Path) -> io::Result<Vec<String>> {
++            japanese.clear();
++        }
++        let n = japanese.chars().count();
++        if n >= 2 {
++            let v: Vec<_> = japanese.chars().collect();
++            out.push(v[n - 2..].iter().collect());
++        }
++    }
++    out
++}
++
++fn files(root: &Path) -> io::Result<Vec<PathBuf>> {
+     let out = Command::new("git")
+-        .args([
+-            "ls-files",
+-            "--cached",
+-            "--others",
+-            "--exclude-standard",
+-            "-z",
+-        ])
++        .args(["ls-files", "--cached", "--others", "--exclude-standard"])
+         .current_dir(root)
+         .output()?;
+     if !out.status.success() {
+         return Err(io::Error::other("git ls-files failed"));
+     }
+-    Ok(out
+-        .stdout
+-        .split(|&byte| byte == 0)
+-        .filter(|path| !path.is_empty())
+-        // SearchResult and path scopes use UTF-8. Skip unrepresentable names individually.
+-        .filter_map(|path| std::str::from_utf8(path).ok().map(str::to_owned))
++    Ok(String::from_utf8_lossy(&out.stdout)
++        .lines()
++        .map(|p| root.join(p))
+         .collect())
+ }
+ #[derive(PartialEq, Eq)]
+@@ -130,8 +105,9 @@
+     let mut paths = files(root)?;
+     paths.sort_unstable();
+     paths.dedup();
+-    for relative in paths {
+-        let path = root.join(&relative);
++    for path in paths {
++        let relative = path.strip_prefix(root).map_err(io::Error::other)?;
++        let relative = relative.to_string_lossy().replace('\\', "/");
+         let metadata = match fs::symlink_metadata(&path) {
+             Ok(metadata) => metadata,
+             // git ls-files also lists tracked files deleted in the working tree.
+@@ -156,6 +132,8 @@
+             });
+         }
+     }
++    sources.sort_unstable_by(|a, b| a.path.cmp(&b.path));
++    sources.dedup_by(|a, b| a.path == b.path);
+     Ok(sources)
+ }
+ 
+@@ -270,63 +248,6 @@
+     limit: usize,
+ }
+ 
+-fn snippet<'a>(chunk: &'a str, terms: &HashSet<&str>) -> (&'a str, usize) {
+-    let Some((prefix_end, _)) = chunk.char_indices().nth(SNIPPET_MAX) else {
+-        return (chunk, 0);
+-    };
+-    let mut seen = HashSet::new();
+-    let mut best_score = (0, 0);
+-    let mut best_span = (0, 0);
+-    for line in chunk.split('\n') {
+-        seen.clear();
+-        let mut matches = 0;
+-        let mut first = usize::MAX;
+-        let mut last = 0;
+-        words(line, |word, bigram| {
+-            let start = word.as_ptr() as usize - chunk.as_ptr() as usize;
+-            let matched =
+-                if !bigram && (!word.is_ascii() || word.as_bytes()[0].is_ascii_uppercase()) {
+-                    terms.get(word.to_lowercase().as_str())
+-                } else {
+-                    terms.get(word)
+-                };
+-            if let Some(&term) = matched {
+-                matches += 1;
+-                if seen.insert(term) {
+-                    first = first.min(start);
+-                    last = last.max(start + word.len());
+-                }
+-            }
+-        });
+-        if (seen.len(), matches) > best_score {
+-            best_score = (seen.len(), matches);
+-            best_span = (first, last);
+-        }
+-        if best_score.0 == terms.len() && best_span.1 <= prefix_end {
+-            return (&chunk[..prefix_end], 0);
+-        }
+-    }
+-    let (first, last) = best_span;
+-    if last <= prefix_end {
+-        return (&chunk[..prefix_end], 0);
+-    }
+-
+-    let start = chunk[..first]
+-        .char_indices()
+-        .rev()
+-        .nth(SNIPPET_MAX / 5 - 1)
+-        .map_or(0, |(start, _)| start);
+-    let end = chunk[start..]
+-        .char_indices()
+-        .nth(SNIPPET_MAX)
+-        .map_or(chunk.len(), |(end, _)| start + end);
+-    let skipped_lines = chunk.as_bytes()[..start]
+-        .iter()
+-        .filter(|&&b| b == b'\n')
+-        .count();
+-    (&chunk[start..end], skipped_lines)
+-}
+-
+ impl Ranking {
+     fn new(limit: usize) -> Self {
+         Self {
+@@ -353,17 +274,11 @@
+         }
+     }
+ 
+-    fn results(
+-        self,
+-        root: &Path,
+-        sources: &[Source],
+-        terms: &[String],
+-    ) -> io::Result<Vec<SearchResult>> {
++    fn results(self, root: &Path, sources: &[Source]) -> io::Result<Vec<SearchResult>> {
+         let hits = self.hits.into_sorted_vec();
+         let mut by_source: Vec<_> = (0..hits.len()).collect();
+         by_source.sort_unstable_by_key(|&i| (hits[i].file, hits[i].line));
+-        let mut snippets = vec![(String::new(), None); hits.len()];
+-        let terms = terms.iter().map(String::as_str).collect();
++        let mut snippets = vec![String::new(); hits.len()];
+         for group in by_source.chunk_by(|&a, &b| hits[a].file == hits[b].file) {
+             let source = &sources[hits[group[0]].file];
+             let text = source
+@@ -374,26 +289,24 @@
+             for &i in group {
+                 let start = hits[i].line;
+                 let end = hits[i].end_line;
+-                let chunk = lines
++                let snippet = lines
+                     .by_ref()
+                     .skip(start - next_line)
+                     .take(end - start + 1)
+                     .collect::<Vec<_>>()
+                     .join("\n");
+-                let (excerpt, skipped) = snippet(&chunk, &terms);
+-                snippets[i] = (excerpt.to_owned(), (skipped > 0).then_some(start + skipped));
++                snippets[i] = snippet.chars().take(SNIPPET_MAX).collect();
+                 next_line = end + 1;
+             }
+         }
+         Ok(hits
+             .into_iter()
+             .zip(snippets)
+-            .map(|(hit, (snippet, snippet_line))| SearchResult {
++            .map(|(hit, snippet)| SearchResult {
+                 path: sources[hit.file].path.clone(),
+                 line: hit.line,
+                 score: hit.score,
+                 snippet,
+-                snippet_line,
+             })
+             .collect())
+     }
+@@ -535,80 +448,6 @@
+                 && t.contains(&"thing".into())
+                 && t.contains(&"name".into())
+                 && t.iter().any(|x| x.chars().count() == 2)
+-        );
+-    }
+-
+-    #[test]
+-    fn finds_identifier_bounded_by_call_punctuation() {
+-        let repo = Repo::new("punctuation");
+-        fs::write(repo.0.join("call.rs"), "response();\n").unwrap();
+-        fs::write(repo.0.join("other.rs"), "myresponse();\n").unwrap();
+-        let mut search = Search::new(repo.0.clone());
+-        for query in ["response", "response();"] {
+-            let results = search.search(query, 8, None).unwrap().results;
+-            assert_eq!(results.len(), 1);
+-            assert_eq!(results[0].path, "call.rs");
+-            assert_eq!(results[0].snippet, "response();");
+-        }
+-    }
+-
+-    #[cfg(unix)]
+-    #[test]
+-    fn finds_git_paths_with_unicode_and_literal_special_characters() {
+-        let repo = Repo::new("git-paths");
+-        repo.git(&["config", "core.quotePath", "true"]);
+-        let names = [
+-            "日本語.md",
+-            "space and\ttab.txt",
+-            "line\nfeed.txt",
+-            "quote\"\\name.txt",
+-            "quote\"/name.txt",
+-        ];
+-        fs::create_dir(repo.0.join("quote\"")).unwrap();
+-        for name in names {
+-            fs::write(repo.0.join(name), "filenamefixture\n").unwrap();
+-        }
+-        repo.git(&["add", "--", names[0], names[2], names[3]]);
+-        let mut search = Search::new(repo.0.clone());
+-        let outcome = search.search("filenamefixture", 8, None).unwrap();
+-        assert_eq!(outcome.results.len(), names.len());
+-        for name in names {
+-            let results = search
+-                .search("filenamefixture", 8, Some(name))
+-                .unwrap()
+-                .results;
+-            assert_eq!(results.len(), 1);
+-            assert_eq!(results[0].path, name);
+-        }
+-        repo.git(&["mv", "--", names[0], "日本語\n改名.md"]);
+-        let outcome = search.search("filenamefixture", 8, None).unwrap();
+-        assert_eq!(outcome.index, IndexState::Rebuilt);
+-        assert_eq!(outcome.results.len(), names.len());
+-        assert!(!outcome.results.iter().any(|hit| hit.path == names[0]));
+-        assert!(outcome
+-            .results
+-            .iter()
+-            .any(|hit| hit.path == "日本語\n改名.md"));
+-    }
+-
+-    #[test]
+-    fn snippet_preserves_a_late_match_and_its_line() {
+-        let repo = Repo::new("snippet");
+-        let text = format!("{}\n{} response();\n", "表".repeat(720), "界".repeat(720));
+-        fs::write(repo.0.join("large.rs"), text).unwrap();
+-        let mut search = Search::new(repo.0.clone());
+-        let result = search
+-            .search("response", 1, None)
+-            .unwrap()
+-            .results
+-            .remove(0);
+-        assert_eq!(result.line, 1);
+-        assert_eq!(result.snippet_line, Some(2));
+-        assert!(result.snippet.contains("response();"));
+-        assert!(result.snippet.chars().count() <= SNIPPET_MAX);
+-        assert_eq!(
+-            snippet("response();", &HashSet::from(["response"])),
+-            ("response();", 0)
+         );
+     }
+ 
+--- a/src/search/compact.rs
++++ b/src/search/compact.rs
+@@ -246,6 +246,6 @@
+                 }
+             }
+         }
+-        ranking.results(root, &self.sources, terms)
+-    }
+-}
++        ranking.results(root, &self.sources)
++    }
++}
