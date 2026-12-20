@@ -1,0 +1,109 @@
+{
+  "synthetic": {
+    "authentication_ja": {
+      "query": "認証 トークン 更新",
+      "task": "認証トークンを更新する実装を探す。画面例、期限切れ処理、用語集は対象外。",
+      "critical": true,
+      "relevant": [["src/auth/session.rs", "認証トークンを更新する"]]
+    },
+    "authentication_mixed": {
+      "query": "認証 refreshToken",
+      "task": "日本語の説明と実装の識別子から認証トークンの更新箇所を探す。",
+      "relevant": [["src/auth/session.rs", "refreshToken refresh_token"]]
+    },
+    "index_identifier": {
+      "query": "search_index",
+      "task": "検索索引を作成する実装を探す。用語集は対象外。",
+      "critical": true,
+      "relevant": [["src/search/index.rs", "検索索引を作成する"]]
+    },
+    "retention_ja": {
+      "query": "有効期限",
+      "task": "有効期限を決める保存期間の設定箇所を探す。用語の下書きは対象外。",
+      "relevant": [["src/auth/retention.rs", "保存期間を設定する"]]
+    },
+    "scoped_authentication": {
+      "query": "refresh token",
+      "path": "src/auth",
+      "task": "認証ディレクトリ内でトークンを更新する実装を探す。",
+      "relevant": [["src/auth/session.rs", "refreshToken refresh_token"]]
+    },
+    "token_lifecycle": {
+      "query": "session token",
+      "task": "セッショントークンの検証・更新と期限切れ処理の両方を探す。",
+      "relevant": [["src/auth/session.rs", "session validation"], ["src/auth/expired.rs", "session expired token"]]
+    },
+    "both_sides_of_boundary": {
+      "query": "boundaryleft boundaryright",
+      "task": "連続する境界マーカーの開始箇所と終了箇所の両方を探す。",
+      "critical": true,
+      "relevant": [["boundary/segments.txt", "boundaryleft"], ["boundary/segments.txt", "boundaryright"]]
+    },
+    "long_line_tail": {
+      "query": "tailneedle",
+      "task": "長い行の末尾にあるマーカーの位置を探す。",
+      "critical": true,
+      "relevant": [["large/long.txt", "tailneedle"]]
+    },
+    "unicode_filename": {
+      "query": "unicodepathneedle",
+      "task": "日本語の名前で保存された追跡ファイルからマーカーを探す。",
+      "relevant": [["docs/日本語.md", "unicodepathneedle"]]
+    },
+    "punctuation_identifier": {
+      "query": "response",
+      "task": "引数なしの response 呼び出しを探す。",
+      "relevant": [["src/punctuation.rs", "response();"]]
+    },
+    "no_such_marker": {
+      "query": "qzxvvunknown",
+      "task": "コーパスに存在しないマーカーを問い合わせる。",
+      "critical": true,
+      "relevant": []
+    }
+  },
+  "project": {
+    "git_enumeration": {
+      "query": "git ls-files --cached --others",
+      "task": "検索対象として追跡ファイルと追跡外ファイルを列挙する箇所を探す。",
+      "critical": true,
+      "relevant": [["src/search.rs", ".args([\"ls-files\", \"--cached\", \"--others\""]]
+    },
+    "cache_invalidation": {
+      "query": "manifest cache rebuild reuse",
+      "task": "キャッシュ再利用の可否をマニフェストで判定する箇所を探す。",
+      "critical": true,
+      "relevant": [["src/search.rs", ".filter(|x| x.manifest == man)"]]
+    },
+    "document_frequency": {
+      "query": "document frequency df",
+      "task": "文書頻度を加算する箇所と、スコア計算で使う箇所を探す。",
+      "relevant": [["src/search.rs", "*df.entry(t.clone()).or_insert(0) += 1;"], ["src/search.rs", "let idf ="]]
+    },
+    "scope_filter": {
+      "query": "path scope prefix",
+      "task": "検索スコープで対象チャンクを選別する箇所を探す。",
+      "relevant": [["src/search.rs", "d.path.starts_with"]]
+    },
+    "ranking": {
+      "query": "BM25 score sort top_k",
+      "task": "BM25スコアを加算する箇所と、順位付けして上位件数を確定する箇所を探す。",
+      "relevant": [["src/search.rs", "score += idf"], ["src/search.rs", "result.sort_by"]]
+    },
+    "japanese_tokenizer": {
+      "query": "日本語 トークン bigram",
+      "task": "日本語の検索語を部分一致させるための2文字トークン生成箇所を探す。",
+      "relevant": [["src/search.rs", "v[n - 2..].iter().collect()"]]
+    },
+    "result_format": {
+      "query": "MCP search result JSON",
+      "task": "MCP応答に検索結果をJSONとして載せる箇所を探す。",
+      "relevant": [["src/main.rs", "serde_json::to_string(&r.results)"]]
+    },
+    "default_limit": {
+      "query": "default top_k",
+      "task": "MCP検索で上位件数を省略した場合の定数とフォールバックを探す。",
+      "relevant": [["src/main.rs", "const DEFAULT_TOP_K"], ["src/main.rs", "i.top_k.unwrap_or(DEFAULT_TOP_K)"]]
+    }
+  }
+}
