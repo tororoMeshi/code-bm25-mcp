@@ -111,7 +111,7 @@ pub(super) fn search(
         2 => {}
         _ => return Err(invalid("unsupported SQLite index version")),
     }
-    let sources = snapshot(root)?;
+    let sources = snapshot_with(root, SourceMode::Disk)?;
     let previous = load_sources(&tx)?;
     let saved = tx
         .query_row(
@@ -126,6 +126,11 @@ pub(super) fn search(
         )
         .optional()
         .map_err(database)?;
+    // Only a newly created schema can legitimately lack the corpus row.
+    // Reusing old payloads with zero totals silently corrupts BM25 after an edit.
+    if version != 0 && saved.is_none() {
+        return Err(invalid("missing corpus statistics"));
+    }
     let mut totals = saved.unwrap_or_default();
     let mut writer = Writer::new(&tx, saved.is_none());
     let mut changed = saved.is_none();
@@ -188,7 +193,7 @@ pub(super) fn search(
         limit,
         scope,
     )?;
-    let results = ranking.results(root, &sources, terms)?;
+    let results = ranking.results(root, &sources, terms, SourceMode::Disk)?;
     tx.commit().map_err(database)?;
     Ok(SearchOutcome {
         results,

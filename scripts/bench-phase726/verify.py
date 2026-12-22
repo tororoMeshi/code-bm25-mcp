@@ -220,11 +220,8 @@ def worker_pid(service):
 
 
 def stopped(pid):
-    try:
-        status = Path(f"/proc/{pid}/stat").read_text()
-        return status.split(") ")[1].startswith("Z ")
-    except FileNotFoundError:
-        return True
+    # A zombie has stopped executing but still needs to be reaped.
+    return not Path(f"/proc/{pid}").exists()
 
 
 def git_gate(work):
@@ -306,11 +303,13 @@ def faults(work, binary):
         release.unlink()
         ready.unlink()
         with server(binary, root, cache, BM25_SQLITE_TIMEOUT_MS="600", **env) as slow:
-            expect_error(slow, "search_timeout")
-            assert ready.exists()
-            wait_for(lambda: worker_pid(slow) is None)
+            pending = slow.send_request("tools/call", CALL)
+            wait_for(ready.exists)
+            pid = wait_for(lambda: worker_pid(slow))
             git_pid = int(ready.read_text())
-            wait_for(lambda: stopped(git_pid))
+            response = receive(slow, pending)
+            assert response["error"]["message"].startswith("search_timeout:"), response
+            wait_for(lambda: stopped(pid) and stopped(git_pid))
         ready.unlink()
         with server(binary, root, cache, **env) as interrupted:
             interrupted.send_request("tools/call", CALL)

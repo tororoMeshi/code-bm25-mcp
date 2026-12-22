@@ -11,6 +11,60 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
 const MIB: u64 = 1 << 20;
 
+// The dedicated worker starts in the repository root and never changes cwd.
+// Resolve every component in one kernel operation, including on snippet rereads.
+pub(super) fn read_source(relative: &str, expected: &std::fs::Metadata) -> io::Result<Vec<u8>> {
+    use std::{
+        ffi::CString,
+        fs::File,
+        io::Read,
+        os::unix::{fs::MetadataExt, io::FromRawFd},
+    };
+
+    let name = CString::new(relative).map_err(io::Error::other)?;
+    // SAFETY: open_how is an all-integer kernel ABI struct. Zero unused fields.
+    let mut how: libc::open_how = unsafe { std::mem::zeroed() };
+    how.flags = (libc::O_RDONLY | libc::O_CLOEXEC | libc::O_NONBLOCK | libc::O_NOCTTY) as u64;
+    how.resolve = libc::RESOLVE_BENEATH | libc::RESOLVE_NO_SYMLINKS;
+    // SAFETY: both pointers remain valid for the syscall. Take ownership only on success.
+    let fd = unsafe {
+        libc::syscall(
+            libc::SYS_openat2,
+            libc::AT_FDCWD,
+            name.as_ptr(),
+            &how,
+            std::mem::size_of_val(&how),
+        )
+    };
+    if fd < 0 {
+        return Err(io::Error::last_os_error());
+    }
+    let mut file = unsafe { File::from_raw_fd(fd as i32) };
+    let check = |meta: std::fs::Metadata| {
+        if !meta.is_file()
+            || meta.dev() != expected.dev()
+            || meta.ino() != expected.ino()
+            || meta.len() != expected.len()
+            || meta.ctime() != expected.ctime()
+            || meta.ctime_nsec() != expected.ctime_nsec()
+        {
+            return Err(io::Error::other("source changed during read"));
+        }
+        Ok(())
+    };
+    check(file.metadata()?)?;
+    let mut bytes = Vec::new();
+    bytes
+        .try_reserve_exact(expected.len().try_into().map_err(io::Error::other)?)
+        .map_err(io::Error::other)?;
+    file.read_to_end(&mut bytes)?;
+    check(file.metadata()?)?;
+    if bytes.len() as u64 != expected.len() {
+        return Err(io::Error::other("source length changed during read"));
+    }
+    Ok(bytes)
+}
+
 pub(crate) struct Limits {
     pub(super) tree: u64,
     pub(super) user: u64,

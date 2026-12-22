@@ -79,7 +79,14 @@ fn is_word_separator(c: char) -> bool {
     )
 }
 
-fn files(root: &Path) -> io::Result<Vec<String>> {
+#[derive(Clone, Copy)]
+enum SourceMode {
+    Stock,
+    #[cfg(target_os = "linux")]
+    Disk,
+}
+
+fn files(root: &Path, mode: SourceMode) -> io::Result<Vec<String>> {
     let mut command = Command::new("git");
     #[cfg(target_os = "linux")]
     sqlite_ops::die_with_parent(&mut command);
@@ -95,6 +102,12 @@ fn files(root: &Path) -> io::Result<Vec<String>> {
         .output()?;
     if !out.status.success() {
         return Err(io::Error::other("git ls-files failed"));
+    }
+    // Git can exit successfully after skipping an unreadable untracked directory.
+    if !matches!(mode, SourceMode::Stock) && !out.stderr.is_empty() {
+        return Err(io::Error::other(
+            "source_enumeration: git ls-files emitted diagnostics; check repository access",
+        ));
     }
     Ok(out
         .stdout
@@ -112,7 +125,11 @@ struct Source {
 
 impl Source {
     fn read(&self, root: &Path) -> io::Result<Option<String>> {
-        let bytes = read_regular(root, &self.path, None)?.ok_or_else(|| {
+        self.read_with(root, SourceMode::Stock)
+    }
+
+    fn read_with(&self, root: &Path, mode: SourceMode) -> io::Result<Option<String>> {
+        let bytes = read_regular(root, &self.path, None, mode)?.ok_or_else(|| {
             io::Error::other(format!("source is no longer a regular file: {}", self.path))
         })?;
         if blake3::hash(&bytes) != self.hash {
@@ -135,6 +152,7 @@ fn read_regular(
     root: &Path,
     relative: &str,
     previous: Option<&Source>,
+    _mode: SourceMode,
 ) -> io::Result<Option<Vec<u8>>> {
     let path = root.join(relative);
     let meta = match fs::symlink_metadata(&path) {
@@ -152,6 +170,12 @@ fn read_regular(
     };
     if !meta.is_file() {
         return Ok(None);
+    }
+    #[cfg(target_os = "linux")]
+    if matches!(_mode, SourceMode::Disk) {
+        return sqlite_ops::read_source(relative, &meta)
+            .map(Some)
+            .map_err(|e| source_error(relative, e));
     }
     // Sorted siblings share the parent check only during this snapshot.
     fn parent(path: &str) -> Option<&str> {
@@ -174,12 +198,16 @@ fn read_regular(
 }
 
 fn snapshot(root: &Path) -> io::Result<Vec<Source>> {
+    snapshot_with(root, SourceMode::Stock)
+}
+
+fn snapshot_with(root: &Path, mode: SourceMode) -> io::Result<Vec<Source>> {
     let mut sources = Vec::new();
-    let mut paths = files(root)?;
+    let mut paths = files(root, mode)?;
     paths.sort_unstable();
     paths.dedup();
     for relative in paths {
-        let Some(bytes) = read_regular(root, &relative, sources.last())? else {
+        let Some(bytes) = read_regular(root, &relative, sources.last(), mode)? else {
             continue;
         };
         if !bytes.contains(&0) {
@@ -391,6 +419,7 @@ impl Ranking {
         root: &Path,
         sources: &[Source],
         terms: &[String],
+        mode: SourceMode,
     ) -> io::Result<Vec<SearchResult>> {
         let hits = self.hits.into_sorted_vec();
         let mut by_source: Vec<_> = (0..hits.len()).collect();
@@ -400,7 +429,7 @@ impl Ranking {
         for group in by_source.chunk_by(|&a, &b| hits[a].file == hits[b].file) {
             let source = &sources[hits[group[0]].file];
             let text = source
-                .read(root)?
+                .read_with(root, mode)?
                 .ok_or_else(|| io::Error::other("ranked source is not UTF-8"))?;
             let mut lines = text.lines();
             let mut next_line = 1;

@@ -148,7 +148,10 @@ fn build_file(
 ) -> io::Result<Vec<u8>> {
     let pack = true;
     let mut blob = Vec::new();
-    if let Some(text) = source.read(root)?.filter(|text| !text.is_empty()) {
+    if let Some(text) = source
+        .read_with(root, SourceMode::Disk)?
+        .filter(|text| !text.is_empty())
+    {
         let path = tokenize(&source.path);
         write_counts(&mut blob, &path, &mut intern, pack)?;
         chunks(&text, |line, end_line, text| {
