@@ -1,0 +1,551 @@
+{
+  "stages": [
+    {
+      "edit": "initial",
+      "positive_candidates": {
+        "0": {
+          "stock": 4,
+          "disk": 4
+        },
+        "1": {
+          "stock": 2,
+          "disk": 2
+        },
+        "2": {
+          "stock": 4,
+          "disk": 4
+        },
+        "3": {
+          "stock": 0,
+          "disk": 0
+        },
+        "4": {
+          "stock": 1,
+          "disk": 1
+        }
+      },
+      "delta": {
+        "disk": {
+          "snapshot_us": 1234,
+          "update_us": 163,
+          "read_tokenize_encode_us": 65,
+          "score_us": 22,
+          "snippet_us": 23,
+          "commit_us": 3934,
+          "source_count": 4,
+          "documents": 5,
+          "total_length": 63,
+          "retokenized": 4,
+          "written": 4,
+          "removed": 0,
+          "payload_bytes": null,
+          "dictionary_terms": null,
+          "dictionary_slots": null,
+          "state": "initial"
+        }
+      }
+    },
+    {
+      "edit": "same_size_same_mtime",
+      "positive_candidates": {
+        "0": {
+          "stock": 4,
+          "disk": 4
+        },
+        "1": {
+          "stock": 2,
+          "disk": 2
+        },
+        "2": {
+          "stock": 4,
+          "disk": 4
+        },
+        "3": {
+          "stock": 0,
+          "disk": 0
+        },
+        "4": {
+          "stock": 1,
+          "disk": 1
+        }
+      },
+      "delta": {
+        "disk": {
+          "snapshot_us": 1083,
+          "update_us": 197,
+          "read_tokenize_encode_us": 51,
+          "score_us": 15,
+          "snippet_us": 21,
+          "commit_us": 2118,
+          "source_count": 4,
+          "documents": 5,
+          "total_length": 63,
+          "retokenized": 1,
+          "written": 1,
+          "removed": 1,
+          "payload_bytes": null,
+          "dictionary_terms": null,
+          "dictionary_slots": null,
+          "state": "delta"
+        }
+      }
+    },
+    {
+      "edit": "add_untracked",
+      "positive_candidates": {
+        "0": {
+          "stock": 7,
+          "disk": 7
+        },
+        "1": {
+          "stock": 5,
+          "disk": 5
+        },
+        "2": {
+          "stock": 7,
+          "disk": 7
+        },
+        "3": {
+          "stock": 3,
+          "disk": 3
+        },
+        "4": {
+          "stock": 1,
+          "disk": 1
+        }
+      },
+      "delta": {
+        "disk": {
+          "snapshot_us": 1102,
+          "update_us": 186,
+          "read_tokenize_encode_us": 98,
+          "score_us": 13,
+          "snippet_us": 28,
+          "commit_us": 2421,
+          "source_count": 5,
+          "documents": 8,
+          "total_length": 156,
+          "retokenized": 1,
+          "written": 1,
+          "removed": 0,
+          "payload_bytes": null,
+          "dictionary_terms": null,
+          "dictionary_slots": null,
+          "state": "delta"
+        }
+      }
+    },
+    {
+      "edit": "rename",
+      "positive_candidates": {
+        "0": {
+          "stock": 7,
+          "disk": 7
+        },
+        "1": {
+          "stock": 5,
+          "disk": 5
+        },
+        "2": {
+          "stock": 7,
+          "disk": 7
+        },
+        "3": {
+          "stock": 5,
+          "disk": 5
+        },
+        "4": {
+          "stock": 1,
+          "disk": 1
+        }
+      },
+      "delta": {
+        "disk": {
+          "snapshot_us": 1081,
+          "update_us": 193,
+          "read_tokenize_encode_us": 51,
+          "score_us": 15,
+          "snippet_us": 29,
+          "commit_us": 2128,
+          "source_count": 5,
+          "documents": 8,
+          "total_length": 156,
+          "retokenized": 1,
+          "written": 1,
+          "removed": 1,
+          "payload_bytes": null,
+          "dictionary_terms": null,
+          "dictionary_slots": null,
+          "state": "delta"
+        }
+      }
+    },
+    {
+      "edit": "delete",
+      "positive_candidates": {
+        "0": {
+          "stock": 4,
+          "disk": 4
+        },
+        "1": {
+          "stock": 2,
+          "disk": 2
+        },
+        "2": {
+          "stock": 4,
+          "disk": 4
+        },
+        "3": {
+          "stock": 2,
+          "disk": 2
+        },
+        "4": {
+          "stock": 1,
+          "disk": 1
+        }
+      },
+      "delta": {
+        "disk": {
+          "snapshot_us": 1055,
+          "update_us": 161,
+          "read_tokenize_encode_us": 0,
+          "score_us": 13,
+          "snippet_us": 21,
+          "commit_us": 2215,
+          "source_count": 4,
+          "documents": 5,
+          "total_length": 63,
+          "retokenized": 0,
+          "written": 0,
+          "removed": 1,
+          "payload_bytes": null,
+          "dictionary_terms": null,
+          "dictionary_slots": null,
+          "state": "delta"
+        }
+      }
+    },
+    {
+      "edit": "include_ignore_change",
+      "positive_candidates": {
+        "0": {
+          "stock": 5,
+          "disk": 5
+        },
+        "1": {
+          "stock": 2,
+          "disk": 2
+        },
+        "2": {
+          "stock": 5,
+          "disk": 5
+        },
+        "3": {
+          "stock": 3,
+          "disk": 3
+        },
+        "4": {
+          "stock": 1,
+          "disk": 1
+        }
+      },
+      "delta": {
+        "disk": {
+          "snapshot_us": 1114,
+          "update_us": 226,
+          "read_tokenize_encode_us": 57,
+          "score_us": 16,
+          "snippet_us": 25,
+          "commit_us": 2391,
+          "source_count": 5,
+          "documents": 6,
+          "total_length": 68,
+          "retokenized": 2,
+          "written": 2,
+          "removed": 1,
+          "payload_bytes": null,
+          "dictionary_terms": null,
+          "dictionary_slots": null,
+          "state": "delta"
+        }
+      }
+    },
+    {
+      "edit": "exclude_ignore_change",
+      "positive_candidates": {
+        "0": {
+          "stock": 4,
+          "disk": 4
+        },
+        "1": {
+          "stock": 2,
+          "disk": 2
+        },
+        "2": {
+          "stock": 4,
+          "disk": 4
+        },
+        "3": {
+          "stock": 2,
+          "disk": 2
+        },
+        "4": {
+          "stock": 1,
+          "disk": 1
+        }
+      },
+      "delta": {
+        "disk": {
+          "snapshot_us": 1071,
+          "update_us": 189,
+          "read_tokenize_encode_us": 42,
+          "score_us": 14,
+          "snippet_us": 20,
+          "commit_us": 2406,
+          "source_count": 4,
+          "documents": 5,
+          "total_length": 63,
+          "retokenized": 1,
+          "written": 1,
+          "removed": 2,
+          "payload_bytes": null,
+          "dictionary_terms": null,
+          "dictionary_slots": null,
+          "state": "delta"
+        }
+      }
+    },
+    {
+      "edit": "empty",
+      "positive_candidates": {
+        "0": {
+          "stock": 2,
+          "disk": 2
+        },
+        "1": {
+          "stock": 0,
+          "disk": 0
+        },
+        "2": {
+          "stock": 2,
+          "disk": 2
+        },
+        "3": {
+          "stock": 0,
+          "disk": 0
+        },
+        "4": {
+          "stock": 1,
+          "disk": 1
+        }
+      },
+      "delta": {
+        "disk": {
+          "snapshot_us": 1077,
+          "update_us": 174,
+          "read_tokenize_encode_us": 6,
+          "score_us": 13,
+          "snippet_us": 12,
+          "commit_us": 2249,
+          "source_count": 4,
+          "documents": 3,
+          "total_length": 13,
+          "retokenized": 0,
+          "written": 1,
+          "removed": 1,
+          "payload_bytes": null,
+          "dictionary_terms": null,
+          "dictionary_slots": null,
+          "state": "delta"
+        }
+      }
+    },
+    {
+      "edit": "nul",
+      "positive_candidates": {
+        "0": {
+          "stock": 2,
+          "disk": 2
+        },
+        "1": {
+          "stock": 0,
+          "disk": 0
+        },
+        "2": {
+          "stock": 2,
+          "disk": 2
+        },
+        "3": {
+          "stock": 0,
+          "disk": 0
+        },
+        "4": {
+          "stock": 1,
+          "disk": 1
+        }
+      },
+      "delta": {
+        "disk": {
+          "snapshot_us": 1142,
+          "update_us": 137,
+          "read_tokenize_encode_us": 0,
+          "score_us": 15,
+          "snippet_us": 12,
+          "commit_us": 2132,
+          "source_count": 3,
+          "documents": 3,
+          "total_length": 13,
+          "retokenized": 0,
+          "written": 0,
+          "removed": 1,
+          "payload_bytes": null,
+          "dictionary_terms": null,
+          "dictionary_slots": null,
+          "state": "delta"
+        }
+      }
+    },
+    {
+      "edit": "non_utf8",
+      "positive_candidates": {
+        "0": {
+          "stock": 2,
+          "disk": 2
+        },
+        "1": {
+          "stock": 0,
+          "disk": 0
+        },
+        "2": {
+          "stock": 2,
+          "disk": 2
+        },
+        "3": {
+          "stock": 0,
+          "disk": 0
+        },
+        "4": {
+          "stock": 1,
+          "disk": 1
+        }
+      },
+      "delta": {
+        "disk": {
+          "snapshot_us": 1088,
+          "update_us": 158,
+          "read_tokenize_encode_us": 13,
+          "score_us": 16,
+          "snippet_us": 13,
+          "commit_us": 2380,
+          "source_count": 4,
+          "documents": 3,
+          "total_length": 13,
+          "retokenized": 0,
+          "written": 1,
+          "removed": 0,
+          "payload_bytes": null,
+          "dictionary_terms": null,
+          "dictionary_slots": null,
+          "state": "delta"
+        }
+      }
+    },
+    {
+      "edit": "multiple_edits_and_utf8_restore",
+      "positive_candidates": {
+        "0": {
+          "stock": 5,
+          "disk": 5
+        },
+        "1": {
+          "stock": 3,
+          "disk": 3
+        },
+        "2": {
+          "stock": 5,
+          "disk": 5
+        },
+        "3": {
+          "stock": 4,
+          "disk": 4
+        },
+        "4": {
+          "stock": 1,
+          "disk": 1
+        }
+      },
+      "delta": {
+        "disk": {
+          "snapshot_us": 1232,
+          "update_us": 245,
+          "read_tokenize_encode_us": 82,
+          "score_us": 15,
+          "snippet_us": 22,
+          "commit_us": 2392,
+          "source_count": 4,
+          "documents": 6,
+          "total_length": 269,
+          "retokenized": 2,
+          "written": 2,
+          "removed": 2,
+          "payload_bytes": null,
+          "dictionary_terms": null,
+          "dictionary_slots": null,
+          "state": "delta"
+        }
+      }
+    },
+    {
+      "edit": "replaced_parent_rejected_then_recovered"
+    },
+    {
+      "edit": "branch_checkout",
+      "positive_candidates": {
+        "0": {
+          "stock": 4,
+          "disk": 4
+        },
+        "1": {
+          "stock": 2,
+          "disk": 2
+        },
+        "2": {
+          "stock": 4,
+          "disk": 4
+        },
+        "3": {
+          "stock": 0,
+          "disk": 0
+        },
+        "4": {
+          "stock": 1,
+          "disk": 1
+        }
+      },
+      "delta": {
+        "disk": {
+          "snapshot_us": 1325,
+          "update_us": 342,
+          "read_tokenize_encode_us": 146,
+          "score_us": 19,
+          "snippet_us": 24,
+          "commit_us": 2735,
+          "source_count": 4,
+          "documents": 5,
+          "total_length": 63,
+          "retokenized": 2,
+          "written": 2,
+          "removed": 2,
+          "payload_bytes": null,
+          "dictionary_terms": null,
+          "dictionary_slots": null,
+          "state": "delta"
+        }
+      }
+    }
+  ],
+  "checks": {
+    "count": 258,
+    "failures": []
+  }
+}

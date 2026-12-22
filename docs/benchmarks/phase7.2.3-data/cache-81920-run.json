@@ -1,0 +1,66 @@
+{
+  "started_utc": "2026-12-21T14:08:27.693166+00:00",
+  "revision": "ba820706e9efaff0bc6c804874ca7a099989525f",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "libc": [
+    "glibc",
+    "2.39"
+  ],
+  "python": "3.12.3",
+  "sqlite": "3.45.1",
+  "rust": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5",
+  "git": "git version 2.43.0",
+  "scratch_filesystem": "ext2/ext3",
+  "limits": {
+    "address_space_mib": 3072,
+    "timeout_seconds": 180,
+    "dedicated_cgroup": false,
+    "proc_cgroup": "0::/non-systemd",
+    "cgroup_writeable": false,
+    "memory_max": "max",
+    "tokio_workers": "2"
+  },
+  "cpu_model": "AMD Ryzen 7 9700X 8-Core Processor",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "scripts_sha256": {
+    "Cargo.lock": "936cf1a85328b213049998c6c5df4ec286ccdbba988b99f2b63ef20c9f7d7bf0",
+    "bench.py": "af24ca20d6ee3ca59d1822e31ca920ee8ff10df40e1ea554fdea3066dacf3329",
+    "build.py": "37219167b7fcea331cfa79902e76da423ae72ef71e289ce5d9b49c3d40d959b6",
+    "cache.py": "0013d59d9520309f88994a8afbb356a65b8554491f302718e93d4fb18abf581a",
+    "delta.rs": "b2899818d392bbb75c6a075fd2a1d0d0c8124144001ae229483c477b5fa13484",
+    "delta_diagnostics.rs": "675b220657dc7869ecbcf31993ecedaadbe248b9ca58c102571b6b17f525bc8d",
+    "delta_disk.rs": "1160b96c451825bf1519f663f7d7acde719db05b58063a26d63527dacee4f022",
+    "probe.rs": "be6ffcb7fe7c05cf8f77c015ba04447da863e42764355dd11fb3157f6a020290",
+    "summarize.py": "4f02b6bd7a6b82b6cfc21ed60186605954f504c3f8449c5e36a1d20354b595d0",
+    "verify.py": "62ce4b642cee1b078ac918bbb3e3daf68f6bcf9fc2eed6eb666e9bb0aa3a3ef7"
+  },
+  "binaries_sha256": {
+    "stock": "71cccd80d669acc33654c58b75681edf2d51795f73e0677b09b34af971e2e999",
+    "memory": "3332f8f38f16ae2710d78a9d31e7fc2270a64f09c52e08b5a3d9c855232a9c16",
+    "disk": "3332f8f38f16ae2710d78a9d31e7fc2270a64f09c52e08b5a3d9c855232a9c16"
+  },
+  "parameters": {
+    "output": "/tmp/p723-cache-81920",
+    "binaries": "/tmp/<build>",
+    "scratch": "/tmp",
+    "target": "target/phase723",
+    "files": 81920
+  }
+}

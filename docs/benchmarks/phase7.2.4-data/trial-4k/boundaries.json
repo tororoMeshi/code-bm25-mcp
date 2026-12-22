@@ -1,0 +1,46 @@
+{
+  "file_modes": {
+    "index": "0o600",
+    "active": "0o700",
+    "namespace": "0o700",
+    "lock": "0o600"
+  },
+  "packed_body": {
+    "body.rs": false,
+    "extra.rs": true
+  },
+  "df_index_plan": [
+    [
+      1,
+      0,
+      0,
+      "SCAN CONSTANT ROW"
+    ],
+    [
+      4,
+      0,
+      0,
+      "SCALAR SUBQUERY 1"
+    ],
+    [
+      8,
+      4,
+      0,
+      "SEARCH terms USING COVERING INDEX multiple_documents (df>?)"
+    ]
+  ],
+  "df_rejections_and_rebuilds": {
+    "2": {
+      "error": "document frequency outside corpus"
+    },
+    "1": {
+      "error": "document frequency outside corpus"
+    },
+    "0": {
+      "error": "document frequency outside corpus"
+    }
+  },
+  "insecure_db_rejected": {
+    "error": "index file must be owner-only"
+  }
+}

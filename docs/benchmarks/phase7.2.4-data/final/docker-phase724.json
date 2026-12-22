@@ -1,0 +1,1 @@
+{"image_id":"sha256:0342ea73139989c94b53f017f0caaecce55bc154a227ecf72633d47ad00f95f4","state":{"Status":"exited","Running":false,"Paused":false,"Restarting":false,"OOMKilled":false,"Dead":false,"Pid":0,"ExitCode":0,"Error":"","StartedAt":"2026-12-21T22:10:33.263920803Z","FinishedAt":"2026-12-21T22:33:06.426022665Z"},"memory":536870912,"memory_swap":536870912}

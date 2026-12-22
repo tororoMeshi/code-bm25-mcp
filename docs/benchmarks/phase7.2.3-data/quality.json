@@ -1,0 +1,40 @@
+{
+  "qrels_sha256": "cc5330227bc9402c8f066e727d7bd6794cb625634fa055856ae9b582d054ae47",
+  "corpus_sha256": {
+    "project": "745354c0b30b8481c249f8f5112a00c8a333aae9759b2d415175014423eb4bd1",
+    "synthetic": "6cc114ba4438bf39ed874ffddd091ff7890165e8102d4239ceae453cd5a300b6"
+  },
+  "score_tolerance": 1e-12,
+  "runs": {
+    "stock": {
+      "internal_and_api_checks": {
+        "count": 256,
+        "failures": []
+      },
+      "equivalence": {
+        "count": 301,
+        "failures": []
+      }
+    },
+    "memory": {
+      "internal_and_api_checks": {
+        "count": 256,
+        "failures": []
+      },
+      "equivalence": {
+        "count": 301,
+        "failures": []
+      }
+    },
+    "disk": {
+      "internal_and_api_checks": {
+        "count": 256,
+        "failures": []
+      },
+      "equivalence": {
+        "count": 301,
+        "failures": []
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "utc_started": "2026-12-21T22:10:04.891459+00:00",
+  "phase6_revision": "ba820706e9efaff0bc6c804874ca7a099989525f",
+  "system": {
+    "system": "Linux",
+    "node": "<redacted>",
+    "release": "6.18.58.1-microsoft-standard-WSL2",
+    "version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+    "machine": "x86_64",
+    "processor": "x86_64"
+  },
+  "cpu_count": 16,
+  "python": "3.12.3",
+  "sqlite_python": "3.45.1",
+  "sqlite_rust": "3.45.1",
+  "git": "git version 2.43.0",
+  "suite": "churn",
+  "files": 8192,
+  "variant": "phase724",
+  "scratch": "/tmp",
+  "binaries_sha256": {
+    "stock": "71cccd80d669acc33654c58b75681edf2d51795f73e0677b09b34af971e2e999",
+    "previous": "3332f8f38f16ae2710d78a9d31e7fc2270a64f09c52e08b5a3d9c855232a9c16",
+    "delta": "ac698e38d983a88f86c88c732c0c66f9bda03bb7c6a327d3bcbc4a2fc3bd468a",
+    "probe": "0b1611add55b1e89b0240db353cc0998354291bf518949aa7f5b5f505be495fe"
+  },
+  "prototype_sha256": "72eb79ca34875c25c49b288f52ce69405818be2c224be70ea63df9f7982a5481",
+  "sqlite": {
+    "page_cache_kib": 4096,
+    "mmap_bytes": 0,
+    "journal": "DELETE",
+    "sync": "FULL"
+  },
+  "measurement": {
+    "process_address_space_mib": 3072,
+    "tokio_workers": 2,
+    "journal_interval_s": 0.02,
+    "warm_cold": "per-file DONTNEED, verify mincore"
+  }
+}

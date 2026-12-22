@@ -1,0 +1,43 @@
+{
+  "revision": "ba820706e9efaff0bc6c804874ca7a099989525f",
+  "source_sha256": {
+    "Cargo.toml": "039e940d7cb0f17d0cad09c93f3f60f2015dba28c690bc9d3b12b2f76d104073",
+    "Cargo.lock": "14080f4e4013db26d306d9cdfc292be2567eea5de88648b2dff7f7c63bdf578e",
+    "src/main.rs": "db16a00634458ac76269a2780c42afd3d6bf954eecf6d3c462c60993581e4538",
+    "src/search.rs": "2917348829a465d9d71026c34cce66bff39e6a383f75e9f4c2e2a07b56ee94fe",
+    "src/search/compact.rs": "bcf0522c09f3d2660632b6b4e57021f485d08c93f74ab1f0b556465c2ecbced3"
+  },
+  "binary_sha256": {
+    "stock": "71cccd80d669acc33654c58b75681edf2d51795f73e0677b09b34af971e2e999",
+    "time": "deb97d122c3bd51dd5cd54690d0d763b1547d60cd76e3eaba3b4ca5a6f83eee3",
+    "heap": "4a47d4fd13532971d66bba3e4c64ab19862258c9aa35610f5a0aea3653b5fd85"
+  },
+  "started_utc": "2026-12-21T11:33:02.537946+00:00",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "libc": [
+    "glibc",
+    "2.39"
+  ],
+  "cores": 16,
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "git": "git version 2.43.0",
+  "target": "target/phase72",
+  "scratch": "/tmp",
+  "cgroup": "0::/non-systemd",
+  "limit_as_mib": 3072,
+  "tokio_workers": 2,
+  "timeout_s": 180,
+  "options": {
+    "sizes": [
+      8192,
+      81920
+    ],
+    "idle_size": 81920,
+    "idle_seconds": 300,
+    "burst": 40,
+    "large_burst": 5,
+    "repetitions": 2,
+    "skip_shapes": false,
+    "quality": true
+  }
+}

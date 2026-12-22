@@ -1,0 +1,98 @@
+{
+  "phase6_revision": "ba820706e9efaff0bc6c804874ca7a099989525f",
+  "system": {
+    "system": "Linux",
+    "node": "<redacted>",
+    "release": "6.18.58.1-microsoft-standard-WSL2",
+    "version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+    "machine": "x86_64",
+    "processor": "x86_64"
+  },
+  "cgroup": "/sys/fs/cgroup/<trial-scope>",
+  "fixtures": [
+    {
+      "files": 10000,
+      "source_bytes": 533888000,
+      "fixture_sha256": "c49dd4d4114c9f76af8ac8b5a9e30d84b48d228810ecb04388678882221244e3",
+      "changed_file": "group-00/module-00000.rs",
+      "lines_per_file": [
+        384,
+        1024,
+        2384
+      ],
+      "max_file_bytes": 164496,
+      "max_line_bytes": 68,
+      "original_mtime_ns": 1797899089800108133
+    }
+  ],
+  "binary_sha256": {
+    "stock": "71cccd80d669acc33654c58b75681edf2d51795f73e0677b09b34af971e2e999",
+    "delta": "ac698e38d983a88f86c88c732c0c66f9bda03bb7c6a327d3bcbc4a2fc3bd468a"
+  },
+  "prototype_sha256": "72eb79ca34875c25c49b288f52ce69405818be2c224be70ea63df9f7982a5481",
+  "controller_before": {
+    "current": 262144,
+    "peak": 262144,
+    "anon": 0,
+    "file": 0,
+    "shmem": 0,
+    "kernel": 0,
+    "slab_reclaimable": 0,
+    "slab_unreclaimable": 0,
+    "workingset_refault_file": 0,
+    "pgmajfault": 0,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu": {
+      "usage_usec": 307,
+      "user_usec": 307,
+      "system_usec": 0,
+      "nice_usec": 0,
+      "nr_periods": 0,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "io": null
+  },
+  "controller_after": {
+    "current": 598016,
+    "peak": 4210688,
+    "anon": 0,
+    "file": 0,
+    "shmem": 0,
+    "kernel": 98304,
+    "slab_reclaimable": 5968,
+    "slab_unreclaimable": 14688,
+    "workingset_refault_file": 0,
+    "pgmajfault": 0,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu": {
+      "usage_usec": 3784,
+      "user_usec": 3784,
+      "system_usec": 0,
+      "nice_usec": 0,
+      "nr_periods": 0,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "io": null
+  },
+  "elapsed_s": 0.00705127400578931
+}
