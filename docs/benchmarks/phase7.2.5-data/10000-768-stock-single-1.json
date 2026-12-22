@@ -1,0 +1,815 @@
+{
+  "label": "10000-768-stock-single-1",
+  "variant": "stock",
+  "memory_max_mib": 768,
+  "cpu_max": "200000 100000",
+  "swap_max": 0,
+  "fixtures": [
+    {
+      "files": 10000,
+      "source_bytes": 533888000,
+      "fixture_sha256": "c49dd4d4114c9f76af8ac8b5a9e30d84b48d228810ecb04388678882221244e3",
+      "changed_file": "group-00/module-00000.rs",
+      "lines_per_file": [
+        384,
+        1024,
+        2384
+      ],
+      "max_file_bytes": 164496,
+      "max_line_bytes": 68,
+      "original_mtime_ns": 1797899089800108133
+    }
+  ],
+  "requests": [
+    {
+      "kind": "initial",
+      "cycle": 0,
+      "clients": [
+        {
+          "startup_ms": 29.705,
+          "ready_rss_kib": 4260,
+          "idle_rss_kib": 4544,
+          "before_rss_kib": 4544,
+          "after_rss_kib": 392804,
+          "after_idle_rss_kib": 392804,
+          "peak_rss_kib": 464956,
+          "after_vmsize_kib": 647488,
+          "wall_ms": 12807.244,
+          "cpu_ms": 9390.0,
+          "rchar": 1068058351,
+          "wchar": 255934,
+          "read_bytes": 816910336,
+          "write_bytes": 4096,
+          "results": 8,
+          "result_sha256": "dd5c6abc60afe3be3bd3af2830e0929cf5671e1714478904814a70d2ef61220b",
+          "kind": "initial",
+          "case": "markaa",
+          "index_state": "rebuilt",
+          "search_duration_ms": 12805,
+          "smaps_kib": {
+            "Rss": 392804,
+            "Pss": 390546,
+            "Pss_Anon": 388580,
+            "Pss_File": 1966,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 388580,
+            "Anonymous": 388580,
+            "Swap": 0
+          },
+          "journal_sample_peak_bytes": null
+        }
+      ],
+      "search": {
+        "current": 753000448,
+        "peak": 805306368,
+        "anon": 397889536,
+        "file": 347176960,
+        "shmem": 0,
+        "kernel": 6959104,
+        "slab_reclaimable": 5924752,
+        "slab_unreclaimable": 51648,
+        "workingset_refault_file": 63019,
+        "pgmajfault": 1,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 2747,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "cpu": {
+          "usage_usec": 9399674,
+          "user_usec": 8401610,
+          "system_usec": 998063,
+          "nice_usec": 0,
+          "nr_periods": 134,
+          "nr_throttled": 0,
+          "throttled_usec": 0,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "io": null
+      }
+    },
+    {
+      "kind": "reuse",
+      "cycle": 0,
+      "clients": [
+        {
+          "startup_ms": 29.705,
+          "ready_rss_kib": 4260,
+          "idle_rss_kib": 4544,
+          "before_rss_kib": 392804,
+          "after_rss_kib": 394028,
+          "after_idle_rss_kib": 394028,
+          "peak_rss_kib": 394028,
+          "after_vmsize_kib": 647488,
+          "wall_ms": 1858.522,
+          "cpu_ms": 560.0,
+          "rchar": 534170351,
+          "wchar": 255932,
+          "read_bytes": 396951552,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "dd5c6abc60afe3be3bd3af2830e0929cf5671e1714478904814a70d2ef61220b",
+          "kind": "reuse",
+          "case": "markaa",
+          "index_state": "reused",
+          "search_duration_ms": 1857,
+          "smaps_kib": {
+            "Rss": 394028,
+            "Pss": 391770,
+            "Pss_Anon": 389804,
+            "Pss_File": 1966,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 389804,
+            "Anonymous": 389804,
+            "Swap": 0
+          },
+          "journal_sample_peak_bytes": null
+        }
+      ],
+      "search": {
+        "current": 805289984,
+        "peak": 805306368,
+        "anon": 399159296,
+        "file": 398020608,
+        "shmem": 0,
+        "kernel": 6975488,
+        "slab_reclaimable": 5928624,
+        "slab_unreclaimable": 49208,
+        "workingset_refault_file": 159938,
+        "pgmajfault": 2,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 4921,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "cpu": {
+          "usage_usec": 9967198,
+          "user_usec": 8592153,
+          "system_usec": 1375045,
+          "nice_usec": 0,
+          "nr_periods": 155,
+          "nr_throttled": 0,
+          "throttled_usec": 0,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "io": null
+      }
+    },
+    {
+      "kind": "reuse",
+      "cycle": 0,
+      "clients": [
+        {
+          "startup_ms": 29.705,
+          "ready_rss_kib": 4260,
+          "idle_rss_kib": 4544,
+          "before_rss_kib": 394028,
+          "after_rss_kib": 394048,
+          "after_idle_rss_kib": 394048,
+          "peak_rss_kib": 394048,
+          "after_vmsize_kib": 647488,
+          "wall_ms": 1759.14,
+          "cpu_ms": 560.0,
+          "rchar": 534170351,
+          "wchar": 255932,
+          "read_bytes": 373190656,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "dd5c6abc60afe3be3bd3af2830e0929cf5671e1714478904814a70d2ef61220b",
+          "kind": "reuse",
+          "case": "markaa",
+          "index_state": "reused",
+          "search_duration_ms": 1758,
+          "smaps_kib": {
+            "Rss": 394048,
+            "Pss": 391790,
+            "Pss_Anon": 389824,
+            "Pss_File": 1966,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 389824,
+            "Anonymous": 389824,
+            "Swap": 0
+          },
+          "journal_sample_peak_bytes": null
+        }
+      ],
+      "search": {
+        "current": 805228544,
+        "peak": 805306368,
+        "anon": 399179776,
+        "file": 398516224,
+        "shmem": 0,
+        "kernel": 6967296,
+        "slab_reclaimable": 5928624,
+        "slab_unreclaimable": 49208,
+        "workingset_refault_file": 251049,
+        "pgmajfault": 3,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 7345,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "cpu": {
+          "usage_usec": 10530540,
+          "user_usec": 8756578,
+          "system_usec": 1773962,
+          "nice_usec": 0,
+          "nr_periods": 174,
+          "nr_throttled": 0,
+          "throttled_usec": 0,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "io": null
+      }
+    },
+    {
+      "kind": "reuse",
+      "cycle": 0,
+      "clients": [
+        {
+          "startup_ms": 29.705,
+          "ready_rss_kib": 4260,
+          "idle_rss_kib": 4544,
+          "before_rss_kib": 394048,
+          "after_rss_kib": 395564,
+          "after_idle_rss_kib": 395564,
+          "peak_rss_kib": 395564,
+          "after_vmsize_kib": 647488,
+          "wall_ms": 1786.707,
+          "cpu_ms": 580.0,
+          "rchar": 534170351,
+          "wchar": 255932,
+          "read_bytes": 365731840,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "dd5c6abc60afe3be3bd3af2830e0929cf5671e1714478904814a70d2ef61220b",
+          "kind": "reuse",
+          "case": "markaa",
+          "index_state": "reused",
+          "search_duration_ms": 1786,
+          "smaps_kib": {
+            "Rss": 395564,
+            "Pss": 393306,
+            "Pss_Anon": 391340,
+            "Pss_File": 1966,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 391340,
+            "Anonymous": 391340,
+            "Swap": 0
+          },
+          "journal_sample_peak_bytes": null
+        }
+      ],
+      "search": {
+        "current": 805265408,
+        "peak": 805306368,
+        "anon": 400732160,
+        "file": 397107200,
+        "shmem": 0,
+        "kernel": 6975488,
+        "slab_reclaimable": 5928624,
+        "slab_unreclaimable": 49208,
+        "workingset_refault_file": 340339,
+        "pgmajfault": 4,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 9803,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "cpu": {
+          "usage_usec": 11104675,
+          "user_usec": 8907979,
+          "system_usec": 2196695,
+          "nice_usec": 0,
+          "nr_periods": 193,
+          "nr_throttled": 0,
+          "throttled_usec": 0,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "io": null
+      }
+    },
+    {
+      "kind": "reuse",
+      "cycle": 0,
+      "clients": [
+        {
+          "startup_ms": 29.705,
+          "ready_rss_kib": 4260,
+          "idle_rss_kib": 4544,
+          "before_rss_kib": 395564,
+          "after_rss_kib": 395712,
+          "after_idle_rss_kib": 395712,
+          "peak_rss_kib": 395712,
+          "after_vmsize_kib": 647488,
+          "wall_ms": 1935.849,
+          "cpu_ms": 600.0,
+          "rchar": 534170351,
+          "wchar": 255932,
+          "read_bytes": 403214336,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "dd5c6abc60afe3be3bd3af2830e0929cf5671e1714478904814a70d2ef61220b",
+          "kind": "reuse",
+          "case": "markaa",
+          "index_state": "reused",
+          "search_duration_ms": 1935,
+          "smaps_kib": {
+            "Rss": 395712,
+            "Pss": 393454,
+            "Pss_Anon": 391488,
+            "Pss_File": 1966,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 391488,
+            "Anonymous": 391488,
+            "Swap": 0
+          },
+          "journal_sample_peak_bytes": null
+        }
+      ],
+      "search": {
+        "current": 805298176,
+        "peak": 805306368,
+        "anon": 400883712,
+        "file": 397328384,
+        "shmem": 0,
+        "kernel": 6975488,
+        "slab_reclaimable": 5928624,
+        "slab_unreclaimable": 49208,
+        "workingset_refault_file": 438780,
+        "pgmajfault": 5,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 12577,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "cpu": {
+          "usage_usec": 11709914,
+          "user_usec": 9008499,
+          "system_usec": 2701414,
+          "nice_usec": 0,
+          "nr_periods": 214,
+          "nr_throttled": 0,
+          "throttled_usec": 0,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "io": null
+      }
+    },
+    {
+      "kind": "edit",
+      "cycle": 1,
+      "clients": [
+        {
+          "startup_ms": 29.705,
+          "ready_rss_kib": 4260,
+          "idle_rss_kib": 4544,
+          "before_rss_kib": 395712,
+          "after_rss_kib": 449724,
+          "after_idle_rss_kib": 449724,
+          "peak_rss_kib": 552592,
+          "after_vmsize_kib": 616584,
+          "wall_ms": 12318.893,
+          "cpu_ms": 9360.0,
+          "rchar": 1068058351,
+          "wchar": 255934,
+          "read_bytes": 685330432,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "a6ea50f449e6826fad49e104abd9c0e68838c9642bea6ac13e1e110868534347",
+          "kind": "edit",
+          "case": "markbb",
+          "index_state": "rebuilt",
+          "search_duration_ms": 12318,
+          "smaps_kib": {
+            "Rss": 449724,
+            "Pss": 447466,
+            "Pss_Anon": 445500,
+            "Pss_File": 1966,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 445500,
+            "Anonymous": 445500,
+            "Swap": 0
+          },
+          "journal_sample_peak_bytes": null
+        }
+      ],
+      "search": {
+        "current": 722051072,
+        "peak": 805306368,
+        "anon": 456192000,
+        "file": 257974272,
+        "shmem": 0,
+        "kernel": 7069696,
+        "slab_reclaimable": 5928032,
+        "slab_unreclaimable": 49096,
+        "workingset_refault_file": 606097,
+        "pgmajfault": 6,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 17575,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "cpu": {
+          "usage_usec": 21076028,
+          "user_usec": 17345190,
+          "system_usec": 3730838,
+          "nice_usec": 0,
+          "nr_periods": 339,
+          "nr_throttled": 0,
+          "throttled_usec": 0,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "io": null
+      }
+    },
+    {
+      "kind": "edit",
+      "cycle": 2,
+      "clients": [
+        {
+          "startup_ms": 29.705,
+          "ready_rss_kib": 4260,
+          "idle_rss_kib": 4544,
+          "before_rss_kib": 449724,
+          "after_rss_kib": 476828,
+          "after_idle_rss_kib": 476828,
+          "peak_rss_kib": 557740,
+          "after_vmsize_kib": 637140,
+          "wall_ms": 13181.912,
+          "cpu_ms": 9550.0,
+          "rchar": 1068058351,
+          "wchar": 255934,
+          "read_bytes": 841310208,
+          "write_bytes": 4096,
+          "results": 8,
+          "result_sha256": "dd5c6abc60afe3be3bd3af2830e0929cf5671e1714478904814a70d2ef61220b",
+          "kind": "edit",
+          "case": "markaa",
+          "index_state": "rebuilt",
+          "search_duration_ms": 13181,
+          "smaps_kib": {
+            "Rss": 476828,
+            "Pss": 474566,
+            "Pss_Anon": 472604,
+            "Pss_File": 1962,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 472604,
+            "Anonymous": 472604,
+            "Swap": 0
+          },
+          "journal_sample_peak_bytes": null
+        }
+      ],
+      "search": {
+        "current": 721637376,
+        "peak": 805306368,
+        "anon": 483946496,
+        "file": 230137856,
+        "shmem": 0,
+        "kernel": 7290880,
+        "slab_reclaimable": 5928032,
+        "slab_unreclaimable": 49208,
+        "workingset_refault_file": 811495,
+        "pgmajfault": 7,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 21983,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "cpu": {
+          "usage_usec": 30631575,
+          "user_usec": 25858265,
+          "system_usec": 4773310,
+          "nice_usec": 0,
+          "nr_periods": 473,
+          "nr_throttled": 0,
+          "throttled_usec": 0,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "io": null
+      }
+    },
+    {
+      "kind": "edit",
+      "cycle": 3,
+      "clients": [
+        {
+          "startup_ms": 29.705,
+          "ready_rss_kib": 4260,
+          "idle_rss_kib": 4544,
+          "before_rss_kib": 476828,
+          "after_rss_kib": 485308,
+          "after_idle_rss_kib": 485308,
+          "peak_rss_kib": 566140,
+          "after_vmsize_kib": 637140,
+          "wall_ms": 13115.24,
+          "cpu_ms": 9590.0,
+          "rchar": 1068058351,
+          "wchar": 255934,
+          "read_bytes": 833032192,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "a6ea50f449e6826fad49e104abd9c0e68838c9642bea6ac13e1e110868534347",
+          "kind": "edit",
+          "case": "markbb",
+          "index_state": "rebuilt",
+          "search_duration_ms": 13114,
+          "smaps_kib": {
+            "Rss": 485308,
+            "Pss": 483048,
+            "Pss_Anon": 481084,
+            "Pss_File": 1964,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 481084,
+            "Anonymous": 481084,
+            "Swap": 0
+          },
+          "journal_sample_peak_bytes": null
+        }
+      ],
+      "search": {
+        "current": 721698816,
+        "peak": 805306368,
+        "anon": 492630016,
+        "file": 221413376,
+        "shmem": 0,
+        "kernel": 7311360,
+        "slab_reclaimable": 5928032,
+        "slab_unreclaimable": 49096,
+        "workingset_refault_file": 1014872,
+        "pgmajfault": 8,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 26190,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "cpu": {
+          "usage_usec": 40218856,
+          "user_usec": 34319435,
+          "system_usec": 5899420,
+          "nice_usec": 0,
+          "nr_periods": 606,
+          "nr_throttled": 0,
+          "throttled_usec": 0,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "io": null
+      }
+    },
+    {
+      "kind": "restart",
+      "cycle": 3,
+      "clients": [
+        {
+          "startup_ms": 21.168,
+          "ready_rss_kib": 4204,
+          "idle_rss_kib": 4484,
+          "before_rss_kib": 4484,
+          "after_rss_kib": 392748,
+          "after_idle_rss_kib": 392748,
+          "peak_rss_kib": 464688,
+          "after_vmsize_kib": 647488,
+          "wall_ms": 11631.39,
+          "cpu_ms": 9270.0,
+          "rchar": 1068058351,
+          "wchar": 255934,
+          "read_bytes": 451018752,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "a6ea50f449e6826fad49e104abd9c0e68838c9642bea6ac13e1e110868534347",
+          "kind": "restart",
+          "case": "markbb",
+          "index_state": "rebuilt",
+          "search_duration_ms": 11630,
+          "smaps_kib": {
+            "Rss": 392748,
+            "Pss": 390541,
+            "Pss_Anon": 388584,
+            "Pss_File": 1957,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 388584,
+            "Anonymous": 388584,
+            "Swap": 0
+          },
+          "journal_sample_peak_bytes": null
+        }
+      ],
+      "search": {
+        "current": 752898048,
+        "peak": 805306368,
+        "anon": 397889536,
+        "file": 346214400,
+        "shmem": 0,
+        "kernel": 7135232,
+        "slab_reclaimable": 5928032,
+        "slab_unreclaimable": 51872,
+        "workingset_refault_file": 1124984,
+        "pgmajfault": 9,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 27596,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "cpu": {
+          "usage_usec": 49540848,
+          "user_usec": 42748440,
+          "system_usec": 6792407,
+          "nice_usec": 0,
+          "nr_periods": 727,
+          "nr_throttled": 0,
+          "throttled_usec": 0,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "io": null
+      }
+    }
+  ],
+  "exit_codes": [
+    0,
+    0
+  ],
+  "cold": [
+    {
+      "files": 500,
+      "resident_pages": 0,
+      "pages": 6754,
+      "page_size": 4096
+    }
+  ],
+  "started_utc": "2026-12-22T00:27:06.284178+00:00",
+  "controller_before": {
+    "current": 9723904,
+    "peak": 12124160,
+    "anon": 8286208,
+    "file": 274432,
+    "shmem": 0,
+    "kernel": 86016,
+    "slab_reclaimable": 22464,
+    "slab_unreclaimable": 12304,
+    "workingset_refault_file": 449,
+    "pgmajfault": 2,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu": {
+      "usage_usec": 3368170,
+      "user_usec": 1529180,
+      "system_usec": 1838989,
+      "nice_usec": 0,
+      "nr_periods": 0,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "io": null
+  },
+  "search_before": {
+    "current": 0,
+    "peak": 0,
+    "anon": 0,
+    "file": 0,
+    "shmem": 0,
+    "kernel": 0,
+    "slab_reclaimable": 0,
+    "slab_unreclaimable": 0,
+    "workingset_refault_file": 0,
+    "pgmajfault": 0,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu": {
+      "usage_usec": 0,
+      "user_usec": 0,
+      "system_usec": 0,
+      "nice_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "io": null
+  },
+  "sampled_component_peaks": {
+    "anon": 574513152,
+    "file": 558755840,
+    "kernel": 7335936,
+    "slab_reclaimable": 5928624,
+    "slab_unreclaimable": 76112
+  },
+  "sampled_journal_max_bytes": [
+    0
+  ],
+  "search_after": {
+    "current": 354050048,
+    "peak": 805306368,
+    "anon": 0,
+    "file": 346210304,
+    "shmem": 0,
+    "kernel": 6574080,
+    "slab_reclaimable": 5927920,
+    "slab_unreclaimable": 31640,
+    "workingset_refault_file": 1124984,
+    "pgmajfault": 9,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 27596,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu": {
+      "usage_usec": 49566354,
+      "user_usec": 42748440,
+      "system_usec": 6817913,
+      "nice_usec": 0,
+      "nr_periods": 727,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "io": null
+  },
+  "controller_after": {
+    "current": 9703424,
+    "peak": 12124160,
+    "anon": 8318976,
+    "file": 323584,
+    "shmem": 0,
+    "kernel": 155648,
+    "slab_reclaimable": 39528,
+    "slab_unreclaimable": 28632,
+    "workingset_refault_file": 449,
+    "pgmajfault": 2,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu": {
+      "usage_usec": 3828231,
+      "user_usec": 1840111,
+      "system_usec": 1988120,
+      "nice_usec": 0,
+      "nr_periods": 0,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "io": null
+  }
+}

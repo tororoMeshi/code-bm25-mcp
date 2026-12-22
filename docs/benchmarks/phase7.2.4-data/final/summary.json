@@ -1,0 +1,2382 @@
+{
+  "8192": {
+    "performance": {
+      "stock": {
+        "requests": {
+          "initial": {
+            "wall_ms": {
+              "n": 2,
+              "p50": 997.5049999999999,
+              "p95": 1026.349,
+              "max": 1026.349
+            },
+            "peak_rss_mib": 61.66796875,
+            "pss_anon_mib": 49.7578125,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 129.21668910980225,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.00390625
+          },
+          "reuse": {
+            "wall_ms": {
+              "n": 18,
+              "p50": 84.271,
+              "p95": 142.876,
+              "max": 142.876
+            },
+            "peak_rss_mib": 109.58984375,
+            "pss_anon_mib": 83.8125,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 64.71675777435303,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0
+          },
+          "edit": {
+            "wall_ms": {
+              "n": 2,
+              "p50": 1578.9485,
+              "p95": 2068.592,
+              "max": 2068.592
+            },
+            "peak_rss_mib": 88.0078125,
+            "pss_anon_mib": 81.830078125,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 129.21668910980225,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0
+          },
+          "burst": {
+            "wall_ms": {
+              "n": 5,
+              "p50": 1054.426,
+              "p95": 1945.348,
+              "max": 1945.348
+            },
+            "peak_rss_mib": 109.57421875,
+            "pss_anon_mib": 101.96875,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 129.21669006347656,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0
+          }
+        },
+        "disk": null
+      },
+      "phase723": {
+        "requests": {
+          "initial": {
+            "wall_ms": {
+              "n": 2,
+              "p50": 3718.0705,
+              "p95": 4112.733,
+              "max": 4112.733
+            },
+            "peak_rss_mib": 12.68359375,
+            "pss_anon_mib": 5.99609375,
+            "journal_sample_peak_mib": 0.0009765625,
+            "rchar_mib": 259.31048107147217,
+            "physical_read_mib": 0.001953125,
+            "physical_write_mib": 74.5625
+          },
+          "reuse": {
+            "wall_ms": {
+              "n": 18,
+              "p50": 106.283,
+              "p95": 167.409,
+              "max": 167.409
+            },
+            "peak_rss_mib": 16.66015625,
+            "pss_anon_mib": 6.201171875,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 85.67781352996826,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0
+          },
+          "edit": {
+            "wall_ms": {
+              "n": 2,
+              "p50": 225.77750000000003,
+              "p95": 295.184,
+              "max": 295.184
+            },
+            "peak_rss_mib": 11.828125,
+            "pss_anon_mib": 4.287109375,
+            "journal_sample_peak_mib": 0.0396270751953125,
+            "rchar_mib": 120.48210430145264,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.08984375
+          },
+          "burst": {
+            "wall_ms": {
+              "n": 5,
+              "p50": 135.618,
+              "p95": 214.941,
+              "max": 214.941
+            },
+            "peak_rss_mib": 14.0546875,
+            "pss_anon_mib": 3.35546875,
+            "journal_sample_peak_mib": 0.03571319580078125,
+            "rchar_mib": 120.48601150512695,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.08203125
+          }
+        },
+        "disk": {
+          "bytes": 78159872,
+          "allocated_bytes": 78159872,
+          "page_count": 19082,
+          "free_pages": 3,
+          "page_bytes": 4096,
+          "resident": {
+            "files": 1,
+            "resident_pages": 19082,
+            "pages": 19082,
+            "page_size": 4096
+          }
+        }
+      },
+      "phase724": {
+        "requests": {
+          "initial": {
+            "wall_ms": {
+              "n": 2,
+              "p50": 2377.383,
+              "p95": 2825.342,
+              "max": 2825.342
+            },
+            "peak_rss_mib": 12.1953125,
+            "pss_anon_mib": 4.58203125,
+            "journal_sample_peak_mib": 0.0009765625,
+            "rchar_mib": 256.5565757751465,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 49.515625
+          },
+          "reuse": {
+            "wall_ms": {
+              "n": 18,
+              "p50": 95.1985,
+              "p95": 106.261,
+              "max": 106.261
+            },
+            "peak_rss_mib": 17.0859375,
+            "pss_anon_mib": 10.201171875,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 76.03718090057373,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0
+          },
+          "edit": {
+            "wall_ms": {
+              "n": 2,
+              "p50": 101.06800000000001,
+              "p95": 102.147,
+              "max": 102.147
+            },
+            "peak_rss_mib": 16.98046875,
+            "pss_anon_mib": 9.689453125,
+            "journal_sample_peak_mib": 0.05522918701171875,
+            "rchar_mib": 76.8496503829956,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.1328125
+          },
+          "burst": {
+            "wall_ms": {
+              "n": 5,
+              "p50": 100.768,
+              "p95": 103.494,
+              "max": 103.494
+            },
+            "peak_rss_mib": 17.17578125,
+            "pss_anon_mib": 10.796875,
+            "journal_sample_peak_mib": 0.07086944580078125,
+            "rchar_mib": 76.84965133666992,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.1171875
+          }
+        },
+        "disk": {
+          "bytes": 51896320,
+          "allocated_bytes": 51896320,
+          "page_count": 6335,
+          "free_pages": 0,
+          "page_bytes": 8192,
+          "resident": {
+            "files": 1,
+            "resident_pages": 12670,
+            "pages": 12670,
+            "page_size": 4096
+          }
+        }
+      }
+    },
+    "profile": {
+      "phase723": {
+        "stages": {
+          "initial": {
+            "snapshot_ms": 78.81,
+            "update_ms": 3057.818,
+            "read_tokenize_encode_ms": 2214.326,
+            "score_ms": 25.733,
+            "snippet_ms": 0.099,
+            "commit_ms": 132.199,
+            "open_begin_ms": 0.649,
+            "manifest_ms": 0.075,
+            "term_sql_ms": 1390.832,
+            "accumulate_df_ms": 35.52,
+            "apply_df_ms": 674.593,
+            "df_validate_ms": 24.387,
+            "payload_write_ms": 103.232,
+            "rows_ms": 9.583,
+            "checksum_ms": 13.87,
+            "tf_visit_ms": 0.961,
+            "bytes": 20021256.0,
+            "files": 8192.0,
+            "rank_pager_hits": 205,
+            "rank_pager_misses": 9179,
+            "rank_pager_writes": 4,
+            "term_cache_misses": 1008980,
+            "terms_inserted": 991391,
+            "df_rows_updated": 1008980
+          },
+          "reuse": {
+            "snapshot_ms": 78.5015,
+            "update_ms": 0.9865,
+            "read_tokenize_encode_ms": 0.0,
+            "score_ms": 24.978,
+            "snippet_ms": 0.0935,
+            "commit_ms": 0.017,
+            "open_begin_ms": 0.194,
+            "manifest_ms": 0.9345,
+            "term_sql_ms": 0.0,
+            "accumulate_df_ms": 0.0,
+            "apply_df_ms": 0.0,
+            "df_validate_ms": 0.0,
+            "payload_write_ms": 0.0,
+            "rows_ms": 8.6665,
+            "checksum_ms": 13.953,
+            "tf_visit_ms": 0.9625,
+            "bytes": 20021256.0,
+            "files": 8192.0,
+            "rank_pager_hits": 14.0,
+            "rank_pager_misses": 1178.0,
+            "rank_pager_writes": 0.0,
+            "term_cache_misses": 0.0,
+            "terms_inserted": 0.0,
+            "df_rows_updated": 0.0
+          },
+          "edit": {
+            "snapshot_ms": 78.414,
+            "update_ms": 29.125,
+            "read_tokenize_encode_ms": 0.742,
+            "score_ms": 25.907,
+            "snippet_ms": 0.137,
+            "commit_ms": 2.996,
+            "open_begin_ms": 0.222,
+            "manifest_ms": 1.166,
+            "term_sql_ms": 0.587,
+            "accumulate_df_ms": 0.061,
+            "apply_df_ms": 0.028,
+            "df_validate_ms": 26.739,
+            "payload_write_ms": 0.28,
+            "rows_ms": 9.829,
+            "checksum_ms": 13.974,
+            "tf_visit_ms": 0.956,
+            "bytes": 20021256.0,
+            "files": 8192.0,
+            "rank_pager_hits": 20,
+            "rank_pager_misses": 9364,
+            "rank_pager_writes": 0,
+            "term_cache_misses": 254,
+            "terms_inserted": 1,
+            "df_rows_updated": 2
+          },
+          "restart_warm": {
+            "snapshot_ms": 79.392,
+            "update_ms": 1.478,
+            "read_tokenize_encode_ms": 0.0,
+            "score_ms": 27.319,
+            "snippet_ms": 0.109,
+            "commit_ms": 0.018,
+            "open_begin_ms": 0.313,
+            "manifest_ms": 1.414,
+            "term_sql_ms": 0.0,
+            "accumulate_df_ms": 0.0,
+            "apply_df_ms": 0.0,
+            "df_validate_ms": 0.0,
+            "payload_write_ms": 0.0,
+            "rows_ms": 10.793,
+            "checksum_ms": 14.36,
+            "tf_visit_ms": 1.023,
+            "bytes": 20021256.0,
+            "files": 8192.0,
+            "rank_pager_hits": 13,
+            "rank_pager_misses": 1179,
+            "rank_pager_writes": 0,
+            "term_cache_misses": 0,
+            "terms_inserted": 0,
+            "df_rows_updated": 0
+          },
+          "restart_cold": {
+            "snapshot_ms": 1889.158,
+            "update_ms": 32.763,
+            "read_tokenize_encode_ms": 0.0,
+            "score_ms": 311.454,
+            "snippet_ms": 0.206,
+            "commit_ms": 0.05,
+            "open_begin_ms": 0.316,
+            "manifest_ms": 32.688,
+            "term_sql_ms": 0.0,
+            "accumulate_df_ms": 0.0,
+            "apply_df_ms": 0.0,
+            "df_validate_ms": 0.0,
+            "payload_write_ms": 0.0,
+            "rows_ms": 293.13,
+            "checksum_ms": 14.594,
+            "tf_visit_ms": 1.067,
+            "bytes": 20021256.0,
+            "files": 8192.0,
+            "rank_pager_hits": 13,
+            "rank_pager_misses": 1179,
+            "rank_pager_writes": 0,
+            "term_cache_misses": 0,
+            "terms_inserted": 0,
+            "df_rows_updated": 0
+          }
+        },
+        "requests": {
+          "initial": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 3298.456,
+              "p95": 3298.456,
+              "max": 3298.456
+            },
+            "peak_rss_mib": 12.5078125,
+            "pss_anon_mib": 6.0234375,
+            "journal_sample_peak_mib": 0.0009765625,
+            "rchar_mib": 259.31048107147217,
+            "physical_read_mib": 0.0078125,
+            "physical_write_mib": 74.5625
+          },
+          "reuse": {
+            "wall_ms": {
+              "n": 8,
+              "p50": 105.837,
+              "p95": 119.912,
+              "max": 119.912
+            },
+            "peak_rss_mib": 17.32421875,
+            "pss_anon_mib": 7.76171875,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 85.67390727996826,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0
+          },
+          "edit": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 137.897,
+              "p95": 137.897,
+              "max": 137.897
+            },
+            "peak_rss_mib": 17.421875,
+            "pss_anon_mib": 9.1796875,
+            "journal_sample_peak_mib": 0.0396270751953125,
+            "rchar_mib": 120.48210525512695,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.09375
+          },
+          "restart_warm": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 109.836,
+              "p95": 109.836,
+              "max": 109.836
+            },
+            "peak_rss_mib": 11.265625,
+            "pss_anon_mib": 5.1640625,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 85.67781352996826,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.00390625
+          },
+          "restart_cold": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 2235.63,
+              "p95": 2235.63,
+              "max": 2235.63
+            },
+            "peak_rss_mib": 11.29296875,
+            "pss_anon_mib": 5.1640625,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 85.67781352996826,
+            "physical_read_mib": 163.38671875,
+            "physical_write_mib": 0.0078125
+          }
+        },
+        "disk": {
+          "bytes": 78159872,
+          "allocated_bytes": 78163968,
+          "page_count": 19082,
+          "free_pages": 3,
+          "page_bytes": 4096,
+          "resident": {
+            "files": 1,
+            "resident_pages": 18894,
+            "pages": 19082,
+            "page_size": 4096
+          }
+        },
+        "cold_disk_before": {
+          "bytes": 78159872,
+          "allocated_bytes": 78163968,
+          "page_count": 19082,
+          "free_pages": 3,
+          "page_bytes": 4096,
+          "resident": {
+            "files": 1,
+            "resident_pages": 4,
+            "pages": 19082,
+            "page_size": 4096
+          }
+        },
+        "cold_source_before": {
+          "files": 512,
+          "resident_pages": 0,
+          "pages": 1433,
+          "page_size": 4096
+        }
+      },
+      "phase724": {
+        "stages": {
+          "initial": {
+            "snapshot_ms": 84.651,
+            "update_ms": 1744.266,
+            "read_tokenize_encode_ms": 1664.852,
+            "score_ms": 15.972,
+            "snippet_ms": 0.088,
+            "commit_ms": 79.609,
+            "open_begin_ms": 0.628,
+            "manifest_ms": 0.074,
+            "term_sql_ms": 851.138,
+            "accumulate_df_ms": 24.116,
+            "apply_df_ms": 33.456,
+            "df_validate_ms": 0.202,
+            "payload_write_ms": 49.558,
+            "rows_ms": 2.503,
+            "checksum_ms": 11.511,
+            "tf_visit_ms": 1.005,
+            "bytes": 10420228.0,
+            "files": 8192.0,
+            "rank_pager_hits": 47,
+            "rank_pager_misses": 1342,
+            "rank_pager_writes": 31,
+            "term_cache_misses": 1008980,
+            "terms_inserted": 991391,
+            "df_rows_updated": 41550
+          },
+          "reuse": {
+            "snapshot_ms": 78.994,
+            "update_ms": 0.976,
+            "read_tokenize_encode_ms": 0.0,
+            "score_ms": 16.955,
+            "snippet_ms": 0.1015,
+            "commit_ms": 0.018,
+            "open_begin_ms": 0.1935,
+            "manifest_ms": 0.9065,
+            "term_sql_ms": 0.0,
+            "accumulate_df_ms": 0.0,
+            "apply_df_ms": 0.0,
+            "df_validate_ms": 0.0,
+            "payload_write_ms": 0.0,
+            "rows_ms": 3.511,
+            "checksum_ms": 11.646,
+            "tf_visit_ms": 0.961,
+            "bytes": 10420228.0,
+            "files": 8192.0,
+            "rank_pager_hits": 14.0,
+            "rank_pager_misses": 1375.0,
+            "rank_pager_writes": 0.0,
+            "term_cache_misses": 0.0,
+            "terms_inserted": 0.0,
+            "df_rows_updated": 0.0
+          },
+          "edit": {
+            "snapshot_ms": 81.367,
+            "update_ms": 2.57,
+            "read_tokenize_encode_ms": 0.873,
+            "score_ms": 17.832,
+            "snippet_ms": 0.113,
+            "commit_ms": 3.753,
+            "open_begin_ms": 0.263,
+            "manifest_ms": 1.159,
+            "term_sql_ms": 0.719,
+            "accumulate_df_ms": 0.066,
+            "apply_df_ms": 0.053,
+            "df_validate_ms": 0.202,
+            "payload_write_ms": 0.118,
+            "rows_ms": 4.082,
+            "checksum_ms": 11.766,
+            "tf_visit_ms": 0.995,
+            "bytes": 10420228.0,
+            "files": 8192.0,
+            "rank_pager_hits": 26,
+            "rank_pager_misses": 1363,
+            "rank_pager_writes": 0,
+            "term_cache_misses": 254,
+            "terms_inserted": 1,
+            "df_rows_updated": 2
+          },
+          "restart_warm": {
+            "snapshot_ms": 95.163,
+            "update_ms": 2.362,
+            "read_tokenize_encode_ms": 0.0,
+            "score_ms": 20.067,
+            "snippet_ms": 0.128,
+            "commit_ms": 0.025,
+            "open_begin_ms": 0.31,
+            "manifest_ms": 2.292,
+            "term_sql_ms": 0.0,
+            "accumulate_df_ms": 0.0,
+            "apply_df_ms": 0.0,
+            "df_validate_ms": 0.0,
+            "payload_write_ms": 0.0,
+            "rows_ms": 5.911,
+            "checksum_ms": 11.972,
+            "tf_visit_ms": 1.05,
+            "bytes": 10420228.0,
+            "files": 8192.0,
+            "rank_pager_hits": 13,
+            "rank_pager_misses": 1376,
+            "rank_pager_writes": 0,
+            "term_cache_misses": 0,
+            "terms_inserted": 0,
+            "df_rows_updated": 0
+          },
+          "restart_cold": {
+            "snapshot_ms": 1871.315,
+            "update_ms": 16.05,
+            "read_tokenize_encode_ms": 0.0,
+            "score_ms": 298.99,
+            "snippet_ms": 0.123,
+            "commit_ms": 0.025,
+            "open_begin_ms": 0.312,
+            "manifest_ms": 15.976,
+            "term_sql_ms": 0.0,
+            "accumulate_df_ms": 0.0,
+            "apply_df_ms": 0.0,
+            "df_validate_ms": 0.0,
+            "payload_write_ms": 0.0,
+            "rows_ms": 280.699,
+            "checksum_ms": 12.935,
+            "tf_visit_ms": 1.519,
+            "bytes": 10420228.0,
+            "files": 8192.0,
+            "rank_pager_hits": 13,
+            "rank_pager_misses": 1376,
+            "rank_pager_writes": 0,
+            "term_cache_misses": 0,
+            "terms_inserted": 0,
+            "df_rows_updated": 0
+          }
+        },
+        "requests": {
+          "initial": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 1928.242,
+              "p95": 1928.242,
+              "max": 1928.242
+            },
+            "peak_rss_mib": 12.2578125,
+            "pss_anon_mib": 3.58984375,
+            "journal_sample_peak_mib": 0.0009765625,
+            "rchar_mib": 256.5526695251465,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 49.515625
+          },
+          "reuse": {
+            "wall_ms": {
+              "n": 8,
+              "p50": 97.945,
+              "p95": 103.628,
+              "max": 103.628
+            },
+            "peak_rss_mib": 17.02734375,
+            "pss_anon_mib": 6.3359375,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 76.02936840057373,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0
+          },
+          "edit": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 106.895,
+              "p95": 106.895,
+              "max": 106.895
+            },
+            "peak_rss_mib": 14.79296875,
+            "pss_anon_mib": 9.13671875,
+            "journal_sample_peak_mib": 0.05522918701171875,
+            "rchar_mib": 76.8496503829956,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.13671875
+          },
+          "restart_warm": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 119.295,
+              "p95": 119.295,
+              "max": 119.295
+            },
+            "peak_rss_mib": 11.10546875,
+            "pss_anon_mib": 4.92578125,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 76.03718090057373,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.00390625
+          },
+          "restart_cold": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 2188.117,
+              "p95": 2188.117,
+              "max": 2188.117
+            },
+            "peak_rss_mib": 10.96875,
+            "pss_anon_mib": 4.921875,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 76.03718090057373,
+            "physical_read_mib": 101.171875,
+            "physical_write_mib": 0.0
+          }
+        },
+        "disk": {
+          "bytes": 51896320,
+          "allocated_bytes": 51896320,
+          "page_count": 6335,
+          "free_pages": 0,
+          "page_bytes": 8192,
+          "resident": {
+            "files": 1,
+            "resident_pages": 2983,
+            "pages": 12670,
+            "page_size": 4096
+          }
+        },
+        "cold_disk_before": {
+          "bytes": 51896320,
+          "allocated_bytes": 51896320,
+          "page_count": 6335,
+          "free_pages": 0,
+          "page_bytes": 8192,
+          "resident": {
+            "files": 1,
+            "resident_pages": 20,
+            "pages": 12670,
+            "page_size": 4096
+          }
+        },
+        "cold_source_before": {
+          "files": 512,
+          "resident_pages": 0,
+          "pages": 1433,
+          "page_size": 4096
+        }
+      }
+    },
+    "idle": {},
+    "latency_gates": {
+      "initial_p95_ratio": 2.7528082552815856,
+      "warm_ratio": {
+        "p50": 1.129670942554378,
+        "p95": 0.743728827794731
+      },
+      "edit_ratio": {
+        "p50": 0.06400968745972399,
+        "p95": 0.049379964729632526
+      },
+      "initial_p95_within_1_5": false,
+      "warm_within_1_25": true,
+      "edit_p50_halved_and_p95_improved": true
+    },
+    "cgroup": {
+      "requests": {
+        "initial": {
+          "wall_ms": {
+            "n": 1,
+            "p50": 2018.367,
+            "p95": 2018.367,
+            "max": 2018.367
+          },
+          "peak_rss_mib": 12.3515625,
+          "pss_anon_mib": 4.64453125,
+          "journal_sample_peak_mib": 0.0009765625,
+          "rchar_mib": 256.5526933670044,
+          "physical_read_mib": 0.0,
+          "physical_write_mib": 64.53125
+        },
+        "reuse": {
+          "wall_ms": {
+            "n": 4,
+            "p50": 134.764,
+            "p95": 145.325,
+            "max": 145.325
+          },
+          "peak_rss_mib": 15.875,
+          "pss_anon_mib": 10.25390625,
+          "journal_sample_peak_mib": 0.0,
+          "rchar_mib": 76.02157974243164,
+          "physical_read_mib": 0.0,
+          "physical_write_mib": 0.0
+        },
+        "edit": {
+          "wall_ms": {
+            "n": 1,
+            "p50": 141.71,
+            "p95": 141.71,
+            "max": 141.71
+          },
+          "peak_rss_mib": 15.9453125,
+          "pss_anon_mib": 10.34375,
+          "journal_sample_peak_mib": 0.05522918701171875,
+          "rchar_mib": 76.84967422485352,
+          "physical_read_mib": 0.0,
+          "physical_write_mib": 0.1328125
+        },
+        "burst": {
+          "wall_ms": {
+            "n": 40,
+            "p50": 139.8945,
+            "p95": 158.362,
+            "max": 166.481
+          },
+          "peak_rss_mib": 17.36328125,
+          "pss_anon_mib": 11.04296875,
+          "journal_sample_peak_mib": 0.07086944580078125,
+          "rchar_mib": 76.84967517852783,
+          "physical_read_mib": 0.0,
+          "physical_write_mib": 0.1171875
+        },
+        "resume": {
+          "wall_ms": {
+            "n": 1,
+            "p50": 253.756,
+            "p95": 253.756,
+            "max": 253.756
+          },
+          "peak_rss_mib": 16.78515625,
+          "pss_anon_mib": 11.12109375,
+          "journal_sample_peak_mib": 0.0,
+          "rchar_mib": 76.03720569610596,
+          "physical_read_mib": 0.0,
+          "physical_write_mib": 0.0078125
+        },
+        "restart": {
+          "wall_ms": {
+            "n": 1,
+            "p50": 133.546,
+            "p95": 133.546,
+            "max": 133.546
+          },
+          "peak_rss_mib": 11.09375,
+          "pss_anon_mib": 4.9296875,
+          "journal_sample_peak_mib": 0.0,
+          "rchar_mib": 76.03720474243164,
+          "physical_read_mib": 0.0,
+          "physical_write_mib": 0.0
+        }
+      },
+      "complete": true,
+      "end": {
+        "current": 245022720,
+        "peak": 287215616,
+        "stat": {
+          "anon": 23150592,
+          "file": 180080640,
+          "kernel": 40398848,
+          "kernel_stack": 16384,
+          "pagetables": 147456,
+          "sec_pagetables": 0,
+          "percpu": 6696,
+          "sock": 0,
+          "vmalloc": 12288,
+          "shmem": 0,
+          "file_mapped": 5705728,
+          "file_dirty": 16384,
+          "file_writeback": 0,
+          "swapcached": 0,
+          "anon_thp": 0,
+          "file_thp": 0,
+          "shmem_thp": 0,
+          "inactive_anon": 23068672,
+          "active_anon": 4096,
+          "inactive_file": 50429952,
+          "active_file": 129654784,
+          "unevictable": 0,
+          "slab_reclaimable": 39967944,
+          "slab_unreclaimable": 236024,
+          "slab": 40203968,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 2660,
+          "workingset_activate_anon": 0,
+          "workingset_activate_file": 6,
+          "workingset_restore_anon": 0,
+          "workingset_restore_file": 6,
+          "workingset_nodereclaim": 0,
+          "pgdemote_kswapd": 0,
+          "pgdemote_direct": 0,
+          "pgdemote_khugepaged": 0,
+          "pgdemote_proactive": 0,
+          "pgscan": 8242,
+          "pgsteal": 6913,
+          "pswpin": 0,
+          "pswpout": 0,
+          "pgscan_kswapd": 7713,
+          "pgscan_direct": 529,
+          "pgscan_khugepaged": 0,
+          "pgscan_proactive": 0,
+          "pgsteal_kswapd": 6521,
+          "pgsteal_direct": 392,
+          "pgsteal_khugepaged": 0,
+          "pgsteal_proactive": 0,
+          "pgfault": 198566,
+          "pgmajfault": 34,
+          "pgrefill": 2013,
+          "pgactivate": 32310,
+          "pgdeactivate": 2010,
+          "pglazyfree": 0,
+          "pglazyfreed": 0,
+          "swpin_zero": 0,
+          "swpout_zero": 0,
+          "thp_fault_alloc": 0,
+          "thp_collapse_alloc": 0,
+          "thp_swpout": 0,
+          "thp_swpout_fallback": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "pids": 1,
+        "event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "idle": {
+        "current": 254787584,
+        "peak": 287215616,
+        "stat": {
+          "anon": 34496512,
+          "file": 179412992,
+          "kernel": 40579072,
+          "kernel_stack": 81920,
+          "pagetables": 258048,
+          "sec_pagetables": 0,
+          "percpu": 6696,
+          "sock": 0,
+          "vmalloc": 12288,
+          "shmem": 0,
+          "file_mapped": 5672960,
+          "file_dirty": 8192,
+          "file_writeback": 0,
+          "swapcached": 0,
+          "anon_thp": 0,
+          "file_thp": 0,
+          "shmem_thp": 0,
+          "inactive_anon": 34480128,
+          "active_anon": 8192,
+          "inactive_file": 50786304,
+          "active_file": 128634880,
+          "unevictable": 0,
+          "slab_reclaimable": 39957264,
+          "slab_unreclaimable": 241312,
+          "slab": 40198576,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 2537,
+          "workingset_activate_anon": 0,
+          "workingset_activate_file": 0,
+          "workingset_restore_anon": 0,
+          "workingset_restore_file": 0,
+          "workingset_nodereclaim": 0,
+          "pgdemote_kswapd": 0,
+          "pgdemote_direct": 0,
+          "pgdemote_khugepaged": 0,
+          "pgdemote_proactive": 0,
+          "pgscan": 8242,
+          "pgsteal": 6913,
+          "pswpin": 0,
+          "pswpout": 0,
+          "pgscan_kswapd": 7713,
+          "pgscan_direct": 529,
+          "pgscan_khugepaged": 0,
+          "pgscan_proactive": 0,
+          "pgsteal_kswapd": 6521,
+          "pgsteal_direct": 392,
+          "pgsteal_khugepaged": 0,
+          "pgsteal_proactive": 0,
+          "pgfault": 195467,
+          "pgmajfault": 30,
+          "pgrefill": 2013,
+          "pgactivate": 32057,
+          "pgdeactivate": 2010,
+          "pglazyfree": 0,
+          "pglazyfreed": 0,
+          "swpin_zero": 0,
+          "swpout_zero": 0,
+          "thp_fault_alloc": 0,
+          "thp_collapse_alloc": 0,
+          "thp_swpout": 0,
+          "thp_swpout_fallback": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "pids": 5
+      },
+      "idle_seconds": 300.0066263299668,
+      "burst_count": 40,
+      "peak_within_90_percent": true
+    }
+  },
+  "81920": {
+    "performance": {
+      "stock": {
+        "requests": {
+          "initial": {
+            "wall_ms": {
+              "n": 2,
+              "p50": 14361.672,
+              "p95": 14896.807,
+              "max": 14896.807
+            },
+            "peak_rss_mib": 533.03125,
+            "pss_anon_mib": 487.017578125,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 1291.9746389389038,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.00390625
+          },
+          "reuse": {
+            "wall_ms": {
+              "n": 18,
+              "p50": 829.4025,
+              "p95": 890.222,
+              "max": 890.222
+            },
+            "peak_rss_mib": 592.20703125,
+            "pss_anon_mib": 565.921875,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 646.9746389389038,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0
+          },
+          "edit": {
+            "wall_ms": {
+              "n": 2,
+              "p50": 13875.1435,
+              "p95": 13878.468,
+              "max": 13878.468
+            },
+            "peak_rss_mib": 610.75,
+            "pss_anon_mib": 564.62890625,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 1291.9746389389038,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.001953125
+          },
+          "burst": {
+            "wall_ms": {
+              "n": 5,
+              "p50": 13712.071,
+              "p95": 14515.294,
+              "max": 14515.294
+            },
+            "peak_rss_mib": 633.4375,
+            "pss_anon_mib": 581.41796875,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 1291.9746398925781,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0
+          }
+        },
+        "disk": null
+      },
+      "phase723": {
+        "requests": {
+          "initial": {
+            "wall_ms": {
+              "n": 2,
+              "p50": 33561.486000000004,
+              "p95": 34096.197,
+              "max": 34096.197
+            },
+            "peak_rss_mib": 18.5859375,
+            "pss_anon_mib": 9.044921875,
+            "journal_sample_peak_mib": 0.0009765625,
+            "rchar_mib": 2653.4668684005737,
+            "physical_read_mib": 0.02734375,
+            "physical_write_mib": 778.935546875
+          },
+          "reuse": {
+            "wall_ms": {
+              "n": 18,
+              "p50": 1032.719,
+              "p95": 1111.563,
+              "max": 1111.563
+            },
+            "peak_rss_mib": 52.33984375,
+            "pss_anon_mib": 33.65234375,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 856.173975944519,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0
+          },
+          "edit": {
+            "wall_ms": {
+              "n": 2,
+              "p50": 1324.0545,
+              "p95": 1336.289,
+              "max": 1336.289
+            },
+            "peak_rss_mib": 48.0,
+            "pss_anon_mib": 33.669921875,
+            "journal_sample_peak_mib": 0.0396270751953125,
+            "rchar_mib": 1207.4313387870789,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.08984375
+          },
+          "burst": {
+            "wall_ms": {
+              "n": 5,
+              "p50": 1299.693,
+              "p95": 1357.595,
+              "max": 1357.595
+            },
+            "peak_rss_mib": 39.265625,
+            "pss_anon_mib": 33.6953125,
+            "journal_sample_peak_mib": 0.047454833984375,
+            "rchar_mib": 1207.435245513916,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.08203125
+          }
+        },
+        "disk": {
+          "bytes": 791572480,
+          "allocated_bytes": 791576576,
+          "page_count": 193255,
+          "free_pages": 11,
+          "page_bytes": 4096,
+          "resident": {
+            "files": 1,
+            "resident_pages": 193255,
+            "pages": 193255,
+            "page_size": 4096
+          }
+        }
+      },
+      "phase724": {
+        "requests": {
+          "initial": {
+            "wall_ms": {
+              "n": 2,
+              "p50": 20333.266000000003,
+              "p95": 20477.489,
+              "max": 20477.489
+            },
+            "peak_rss_mib": 18.53515625,
+            "pss_anon_mib": 8.58984375,
+            "journal_sample_peak_mib": 0.0009765625,
+            "rchar_mib": 2664.8028059005737,
+            "physical_read_mib": 0.009765625,
+            "physical_write_mib": 548.1640625
+          },
+          "reuse": {
+            "wall_ms": {
+              "n": 18,
+              "p50": 968.0060000000001,
+              "p95": 1073.458,
+              "max": 1073.458
+            },
+            "peak_rss_mib": 56.3203125,
+            "pss_anon_mib": 38.8671875,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 759.2638120651245,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0
+          },
+          "edit": {
+            "wall_ms": {
+              "n": 2,
+              "p50": 983.0930000000001,
+              "p95": 1016.847,
+              "max": 1016.847
+            },
+            "peak_rss_mib": 43.29296875,
+            "pss_anon_mib": 26.263671875,
+            "journal_sample_peak_mib": 0.05522918701171875,
+            "rchar_mib": 761.2403440475464,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.1328125
+          },
+          "burst": {
+            "wall_ms": {
+              "n": 5,
+              "p50": 959.306,
+              "p95": 968.889,
+              "max": 968.889
+            },
+            "peak_rss_mib": 46.046875,
+            "pss_anon_mib": 37.6328125,
+            "journal_sample_peak_mib": 0.0786895751953125,
+            "rchar_mib": 761.2403450012207,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.1171875
+          }
+        },
+        "disk": {
+          "bytes": 560226304,
+          "allocated_bytes": 560230400,
+          "page_count": 68387,
+          "free_pages": 0,
+          "page_bytes": 8192,
+          "resident": {
+            "files": 1,
+            "resident_pages": 136774,
+            "pages": 136774,
+            "page_size": 4096
+          }
+        }
+      }
+    },
+    "profile": {
+      "phase723": {
+        "stages": {
+          "initial": {
+            "snapshot_ms": 872.329,
+            "update_ms": 31541.469,
+            "read_tokenize_encode_ms": 22901.393,
+            "score_ms": 255.56,
+            "snippet_ms": 0.104,
+            "commit_ms": 930.646,
+            "open_begin_ms": 0.616,
+            "manifest_ms": 0.111,
+            "term_sql_ms": 14485.967,
+            "accumulate_df_ms": 341.085,
+            "apply_df_ms": 6980.238,
+            "df_validate_ms": 240.169,
+            "payload_write_ms": 1021.498,
+            "rows_ms": 95.095,
+            "checksum_ms": 138.666,
+            "tf_visit_ms": 9.582,
+            "bytes": 200212488.0,
+            "files": 81920.0,
+            "rank_pager_hits": 184,
+            "rank_pager_misses": 93465,
+            "rank_pager_writes": 5,
+            "term_cache_misses": 10088512,
+            "terms_inserted": 9912479,
+            "df_rows_updated": 10088512
+          },
+          "reuse": {
+            "snapshot_ms": 790.832,
+            "update_ms": 8.837,
+            "read_tokenize_encode_ms": 0.0,
+            "score_ms": 238.157,
+            "snippet_ms": 0.098,
+            "commit_ms": 0.023,
+            "open_begin_ms": 0.213,
+            "manifest_ms": 8.111,
+            "term_sql_ms": 0.0,
+            "accumulate_df_ms": 0.0,
+            "apply_df_ms": 0.0,
+            "df_validate_ms": 0.0,
+            "payload_write_ms": 0.0,
+            "rows_ms": 79.2085,
+            "checksum_ms": 138.6085,
+            "tf_visit_ms": 9.4655,
+            "bytes": 200212488.0,
+            "files": 81920.0,
+            "rank_pager_hits": 17.0,
+            "rank_pager_misses": 11712.0,
+            "rank_pager_writes": 0.0,
+            "term_cache_misses": 0.0,
+            "terms_inserted": 0.0,
+            "df_rows_updated": 0.0
+          },
+          "edit": {
+            "snapshot_ms": 840.0,
+            "update_ms": 302.703,
+            "read_tokenize_encode_ms": 0.62,
+            "score_ms": 293.918,
+            "snippet_ms": 0.098,
+            "commit_ms": 4.242,
+            "open_begin_ms": 0.188,
+            "manifest_ms": 8.892,
+            "term_sql_ms": 0.457,
+            "accumulate_df_ms": 0.077,
+            "apply_df_ms": 0.076,
+            "df_validate_ms": 291.743,
+            "payload_write_ms": 0.193,
+            "rows_ms": 127.345,
+            "checksum_ms": 141.436,
+            "tf_visit_ms": 10.377,
+            "bytes": 200212488.0,
+            "files": 81920.0,
+            "rank_pager_hits": 23,
+            "rank_pager_misses": 93626,
+            "rank_pager_writes": 0,
+            "term_cache_misses": 254,
+            "terms_inserted": 1,
+            "df_rows_updated": 2
+          },
+          "restart_warm": {
+            "snapshot_ms": 879.793,
+            "update_ms": 14.073,
+            "read_tokenize_encode_ms": 0.0,
+            "score_ms": 244.423,
+            "snippet_ms": 0.15,
+            "commit_ms": 0.022,
+            "open_begin_ms": 0.314,
+            "manifest_ms": 13.28,
+            "term_sql_ms": 0.0,
+            "accumulate_df_ms": 0.0,
+            "apply_df_ms": 0.0,
+            "df_validate_ms": 0.0,
+            "payload_write_ms": 0.0,
+            "rows_ms": 81.36,
+            "checksum_ms": 141.697,
+            "tf_visit_ms": 9.811,
+            "bytes": 200212488.0,
+            "files": 81920.0,
+            "rank_pager_hits": 16,
+            "rank_pager_misses": 11713,
+            "rank_pager_writes": 0,
+            "term_cache_misses": 0,
+            "terms_inserted": 0,
+            "df_rows_updated": 0
+          },
+          "restart_cold": {
+            "snapshot_ms": 19063.621,
+            "update_ms": 289.239,
+            "read_tokenize_encode_ms": 0.0,
+            "score_ms": 961.587,
+            "snippet_ms": 0.123,
+            "commit_ms": 0.024,
+            "open_begin_ms": 0.372,
+            "manifest_ms": 288.21,
+            "term_sql_ms": 0.0,
+            "accumulate_df_ms": 0.0,
+            "apply_df_ms": 0.0,
+            "df_validate_ms": 0.0,
+            "payload_write_ms": 0.0,
+            "rows_ms": 793.595,
+            "checksum_ms": 142.736,
+            "tf_visit_ms": 10.626,
+            "bytes": 200212488.0,
+            "files": 81920.0,
+            "rank_pager_hits": 16,
+            "rank_pager_misses": 11713,
+            "rank_pager_writes": 0,
+            "term_cache_misses": 0,
+            "terms_inserted": 0,
+            "df_rows_updated": 0
+          }
+        },
+        "requests": {
+          "initial": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 33605.324,
+              "p95": 33605.324,
+              "max": 33605.324
+            },
+            "peak_rss_mib": 18.7265625,
+            "pss_anon_mib": 9.05078125,
+            "journal_sample_peak_mib": 0.0009765625,
+            "rchar_mib": 2653.4668684005737,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 819.38671875
+          },
+          "reuse": {
+            "wall_ms": {
+              "n": 8,
+              "p50": 1042.8495,
+              "p95": 1127.344,
+              "max": 1127.344
+            },
+            "peak_rss_mib": 42.390625,
+            "pss_anon_mib": 35.12890625,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 856.170069694519,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0
+          },
+          "edit": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 1444.355,
+              "p95": 1444.355,
+              "max": 1444.355
+            },
+            "peak_rss_mib": 40.765625,
+            "pss_anon_mib": 35.12890625,
+            "journal_sample_peak_mib": 0.0396270751953125,
+            "rchar_mib": 1207.4313383102417,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.09375
+          },
+          "restart_warm": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 1142.572,
+              "p95": 1142.572,
+              "max": 1142.572
+            },
+            "peak_rss_mib": 23.703125,
+            "pss_anon_mib": 9.6640625,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 856.173975944519,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.00390625
+          },
+          "restart_cold": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 20318.908,
+              "p95": 20318.908,
+              "max": 20318.908
+            },
+            "peak_rss_mib": 23.2734375,
+            "pss_anon_mib": 9.66796875,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 856.173975944519,
+            "physical_read_mib": 1645.2578125,
+            "physical_write_mib": 0.0078125
+          }
+        },
+        "disk": {
+          "bytes": 791572480,
+          "allocated_bytes": 791576576,
+          "page_count": 193255,
+          "free_pages": 11,
+          "page_bytes": 4096,
+          "resident": {
+            "files": 1,
+            "resident_pages": 191814,
+            "pages": 193255,
+            "page_size": 4096
+          }
+        },
+        "cold_disk_before": {
+          "bytes": 791572480,
+          "allocated_bytes": 791576576,
+          "page_count": 193255,
+          "free_pages": 11,
+          "page_bytes": 4096,
+          "resident": {
+            "files": 1,
+            "resident_pages": 4,
+            "pages": 193255,
+            "page_size": 4096
+          }
+        },
+        "cold_source_before": {
+          "files": 512,
+          "resident_pages": 0,
+          "pages": 1408,
+          "page_size": 4096
+        }
+      },
+      "phase724": {
+        "stages": {
+          "initial": {
+            "snapshot_ms": 836.065,
+            "update_ms": 18658.703,
+            "read_tokenize_encode_ms": 17796.813,
+            "score_ms": 161.428,
+            "snippet_ms": 0.1,
+            "commit_ms": 139.921,
+            "open_begin_ms": 0.643,
+            "manifest_ms": 0.074,
+            "term_sql_ms": 9335.027,
+            "accumulate_df_ms": 252.246,
+            "apply_df_ms": 386.088,
+            "df_validate_ms": 1.375,
+            "payload_write_ms": 553.728,
+            "rows_ms": 25.595,
+            "checksum_ms": 116.501,
+            "tf_visit_ms": 9.731,
+            "bytes": 104202244.0,
+            "files": 81920.0,
+            "rank_pager_hits": 42,
+            "rank_pager_misses": 13634,
+            "rank_pager_writes": 5,
+            "term_cache_misses": 10088512,
+            "terms_inserted": 9912479,
+            "df_rows_updated": 414634
+          },
+          "reuse": {
+            "snapshot_ms": 803.6525,
+            "update_ms": 9.798,
+            "read_tokenize_encode_ms": 0.0,
+            "score_ms": 161.9355,
+            "snippet_ms": 0.1035,
+            "commit_ms": 0.025,
+            "open_begin_ms": 0.1985,
+            "manifest_ms": 9.0055,
+            "term_sql_ms": 0.0,
+            "accumulate_df_ms": 0.0,
+            "apply_df_ms": 0.0,
+            "df_validate_ms": 0.0,
+            "payload_write_ms": 0.0,
+            "rows_ms": 26.275,
+            "checksum_ms": 116.7695,
+            "tf_visit_ms": 9.774,
+            "bytes": 104202244.0,
+            "files": 81920.0,
+            "rank_pager_hits": 14.0,
+            "rank_pager_misses": 13662.0,
+            "rank_pager_writes": 0.0,
+            "term_cache_misses": 0.0,
+            "terms_inserted": 0.0,
+            "df_rows_updated": 0.0
+          },
+          "edit": {
+            "snapshot_ms": 809.253,
+            "update_ms": 12.545,
+            "read_tokenize_encode_ms": 0.562,
+            "score_ms": 169.057,
+            "snippet_ms": 0.104,
+            "commit_ms": 3.21,
+            "open_begin_ms": 0.19,
+            "manifest_ms": 9.346,
+            "term_sql_ms": 0.43,
+            "accumulate_df_ms": 0.043,
+            "apply_df_ms": 0.093,
+            "df_validate_ms": 1.246,
+            "payload_write_ms": 0.189,
+            "rows_ms": 29.148,
+            "checksum_ms": 119.102,
+            "tf_visit_ms": 10.23,
+            "bytes": 104202244.0,
+            "files": 81920.0,
+            "rank_pager_hits": 27,
+            "rank_pager_misses": 13649,
+            "rank_pager_writes": 0,
+            "term_cache_misses": 254,
+            "terms_inserted": 1,
+            "df_rows_updated": 2
+          },
+          "restart_warm": {
+            "snapshot_ms": 806.37,
+            "update_ms": 11.826,
+            "read_tokenize_encode_ms": 0.0,
+            "score_ms": 171.611,
+            "snippet_ms": 0.201,
+            "commit_ms": 0.028,
+            "open_begin_ms": 0.421,
+            "manifest_ms": 11.043,
+            "term_sql_ms": 0.0,
+            "accumulate_df_ms": 0.0,
+            "apply_df_ms": 0.0,
+            "df_validate_ms": 0.0,
+            "payload_write_ms": 0.0,
+            "rows_ms": 29.573,
+            "checksum_ms": 120.379,
+            "tf_visit_ms": 10.739,
+            "bytes": 104202244.0,
+            "files": 81920.0,
+            "rank_pager_hits": 13,
+            "rank_pager_misses": 13663,
+            "rank_pager_writes": 0,
+            "term_cache_misses": 0,
+            "terms_inserted": 0,
+            "df_rows_updated": 0
+          },
+          "restart_cold": {
+            "snapshot_ms": 19491.952,
+            "update_ms": 178.915,
+            "read_tokenize_encode_ms": 0.0,
+            "score_ms": 2821.036,
+            "snippet_ms": 0.164,
+            "commit_ms": 0.025,
+            "open_begin_ms": 0.319,
+            "manifest_ms": 178.035,
+            "term_sql_ms": 0.0,
+            "accumulate_df_ms": 0.0,
+            "apply_df_ms": 0.0,
+            "df_validate_ms": 0.0,
+            "payload_write_ms": 0.0,
+            "rows_ms": 2649.765,
+            "checksum_ms": 130.235,
+            "tf_visit_ms": 15.329,
+            "bytes": 104202244.0,
+            "files": 81920.0,
+            "rank_pager_hits": 13,
+            "rank_pager_misses": 13663,
+            "rank_pager_writes": 0,
+            "term_cache_misses": 0,
+            "terms_inserted": 0,
+            "df_rows_updated": 0
+          }
+        },
+        "requests": {
+          "initial": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 19801.245,
+              "p95": 19801.245,
+              "max": 19801.245
+            },
+            "peak_rss_mib": 18.5859375,
+            "pss_anon_mib": 8.59375,
+            "journal_sample_peak_mib": 0.0009765625,
+            "rchar_mib": 2664.8028059005737,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 748.84375
+          },
+          "reuse": {
+            "wall_ms": {
+              "n": 8,
+              "p50": 978.987,
+              "p95": 997.932,
+              "max": 997.932
+            },
+            "peak_rss_mib": 49.75,
+            "pss_anon_mib": 32.611328125,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 759.2560000419617,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0
+          },
+          "edit": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 998.279,
+              "p95": 998.279,
+              "max": 998.279
+            },
+            "peak_rss_mib": 48.35546875,
+            "pss_anon_mib": 32.62890625,
+            "journal_sample_peak_mib": 0.05522918701171875,
+            "rchar_mib": 761.2403440475464,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.13671875
+          },
+          "restart_warm": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 993.852,
+              "p95": 993.852,
+              "max": 993.852
+            },
+            "peak_rss_mib": 23.453125,
+            "pss_anon_mib": 9.421875,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 759.2638120651245,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.00390625
+          },
+          "restart_cold": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 22495.278,
+              "p95": 22495.278,
+              "max": 22495.278
+            },
+            "peak_rss_mib": 22.83203125,
+            "pss_anon_mib": 9.421875,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 759.2638120651245,
+            "physical_read_mib": 1008.55859375,
+            "physical_write_mib": 0.0078125
+          }
+        },
+        "disk": {
+          "bytes": 562880512,
+          "allocated_bytes": 562884608,
+          "page_count": 68711,
+          "free_pages": 0,
+          "page_bytes": 8192,
+          "resident": {
+            "files": 1,
+            "resident_pages": 28835,
+            "pages": 137422,
+            "page_size": 4096
+          }
+        },
+        "cold_disk_before": {
+          "bytes": 562880512,
+          "allocated_bytes": 562884608,
+          "page_count": 68711,
+          "free_pages": 0,
+          "page_bytes": 8192,
+          "resident": {
+            "files": 1,
+            "resident_pages": 4,
+            "pages": 137422,
+            "page_size": 4096
+          }
+        },
+        "cold_source_before": {
+          "files": 512,
+          "resident_pages": 0,
+          "pages": 1408,
+          "page_size": 4096
+        }
+      }
+    },
+    "idle": {
+      "stock": {
+        "seconds": 300.00017473398475,
+        "smaps_kib": {
+          "Rss": 578192,
+          "Pss": 575721,
+          "Pss_Anon": 573740,
+          "Pss_File": 1981,
+          "Pss_Shmem": 0,
+          "Private_Dirty": 573740,
+          "Anonymous": 573740,
+          "Swap": 0
+        },
+        "disk": null,
+        "requests": {
+          "initial": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 13910.323,
+              "p95": 13910.323,
+              "max": 13910.323
+            },
+            "peak_rss_mib": 533.06640625,
+            "pss_anon_mib": 487.01953125,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 1291.9746389389038,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.00390625
+          },
+          "reuse": {
+            "wall_ms": {
+              "n": 4,
+              "p50": 836.0160000000001,
+              "p95": 842.431,
+              "max": 842.431
+            },
+            "peak_rss_mib": 515.86328125,
+            "pss_anon_mib": 511.01953125,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 646.9746389389038,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0
+          },
+          "edit": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 13378.031,
+              "p95": 13378.031,
+              "max": 13378.031
+            },
+            "peak_rss_mib": 606.1875,
+            "pss_anon_mib": 560.29296875,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 1291.9746389389038,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0
+          },
+          "resume": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 1297.164,
+              "p95": 1297.164,
+              "max": 1297.164
+            },
+            "peak_rss_mib": 566.24609375,
+            "pss_anon_mib": 561.8984375,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 646.9746389389038,
+            "physical_read_mib": 0.69140625,
+            "physical_write_mib": 0.00390625
+          }
+        }
+      },
+      "phase723": {
+        "seconds": 300.0009264550172,
+        "smaps_kib": {
+          "Rss": 16152,
+          "Pss": 12756,
+          "Pss_Anon": 10312,
+          "Pss_File": 2444,
+          "Pss_Shmem": 0,
+          "Private_Dirty": 10312,
+          "Anonymous": 10312,
+          "Swap": 0
+        },
+        "disk": {
+          "bytes": 791572480,
+          "allocated_bytes": 791576576,
+          "page_count": 193255,
+          "free_pages": 11,
+          "page_bytes": 4096,
+          "resident": {
+            "files": 1,
+            "resident_pages": 185125,
+            "pages": 193255,
+            "page_size": 4096
+          }
+        },
+        "requests": {
+          "initial": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 39156.235,
+              "p95": 39156.235,
+              "max": 39156.235
+            },
+            "peak_rss_mib": 18.48046875,
+            "pss_anon_mib": 9.03125,
+            "journal_sample_peak_mib": 0.0009765625,
+            "rchar_mib": 2653.4668684005737,
+            "physical_read_mib": 0.0078125,
+            "physical_write_mib": 985.88671875
+          },
+          "reuse": {
+            "wall_ms": {
+              "n": 4,
+              "p50": 1094.6635,
+              "p95": 1172.998,
+              "max": 1172.998
+            },
+            "peak_rss_mib": 28.41015625,
+            "pss_anon_mib": 12.2578125,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 856.166163444519,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0
+          },
+          "edit": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 1306.253,
+              "p95": 1306.253,
+              "max": 1306.253
+            },
+            "peak_rss_mib": 26.68359375,
+            "pss_anon_mib": 10.0703125,
+            "journal_sample_peak_mib": 0.0396270751953125,
+            "rchar_mib": 1207.4313383102417,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.08984375
+          },
+          "resume": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 1786.18,
+              "p95": 1786.18,
+              "max": 1786.18
+            },
+            "peak_rss_mib": 26.7265625,
+            "pss_anon_mib": 13.05078125,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 856.173975944519,
+            "physical_read_mib": 0.06640625,
+            "physical_write_mib": 0.0078125
+          },
+          "restart": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 1015.755,
+              "p95": 1015.755,
+              "max": 1015.755
+            },
+            "peak_rss_mib": 23.94140625,
+            "pss_anon_mib": 9.65625,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 856.173975944519,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0
+          }
+        }
+      },
+      "phase724": {
+        "seconds": 300.0015093390248,
+        "smaps_kib": {
+          "Rss": 58756,
+          "Pss": 54519,
+          "Pss_Anon": 52896,
+          "Pss_File": 1623,
+          "Pss_Shmem": 0,
+          "Private_Dirty": 52896,
+          "Anonymous": 52896,
+          "Swap": 0
+        },
+        "disk": {
+          "bytes": 560193536,
+          "allocated_bytes": 560197632,
+          "page_count": 68383,
+          "free_pages": 0,
+          "page_bytes": 8192,
+          "resident": {
+            "files": 1,
+            "resident_pages": 136766,
+            "pages": 136766,
+            "page_size": 4096
+          }
+        },
+        "requests": {
+          "initial": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 20161.454,
+              "p95": 20161.454,
+              "max": 20161.454
+            },
+            "peak_rss_mib": 18.39453125,
+            "pss_anon_mib": 8.57421875,
+            "journal_sample_peak_mib": 0.0009765625,
+            "rchar_mib": 2664.8106184005737,
+            "physical_read_mib": 0.00390625,
+            "physical_write_mib": 619.140625
+          },
+          "reuse": {
+            "wall_ms": {
+              "n": 4,
+              "p50": 971.7629999999999,
+              "p95": 1002.021,
+              "max": 1002.021
+            },
+            "peak_rss_mib": 52.4296875,
+            "pss_anon_mib": 41.865234375,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 759.2481870651245,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0
+          },
+          "edit": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 952.682,
+              "p95": 952.682,
+              "max": 952.682
+            },
+            "peak_rss_mib": 56.79296875,
+            "pss_anon_mib": 51.1953125,
+            "journal_sample_peak_mib": 0.05522918701171875,
+            "rchar_mib": 761.2403440475464,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.1328125
+          },
+          "burst": {
+            "wall_ms": {
+              "n": 40,
+              "p50": 963.8779999999999,
+              "p95": 992.112,
+              "max": 1020.661
+            },
+            "peak_rss_mib": 62.0546875,
+            "pss_anon_mib": 52.69140625,
+            "journal_sample_peak_mib": 0.05522918701171875,
+            "rchar_mib": 761.2403450012207,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.1171875
+          },
+          "resume": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 1313.94,
+              "p95": 1313.94,
+              "max": 1313.94
+            },
+            "peak_rss_mib": 57.40234375,
+            "pss_anon_mib": 51.6796875,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 759.2638130187988,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0078125
+          },
+          "restart": {
+            "wall_ms": {
+              "n": 1,
+              "p50": 1007.026,
+              "p95": 1007.026,
+              "max": 1007.026
+            },
+            "peak_rss_mib": 23.4765625,
+            "pss_anon_mib": 9.421875,
+            "journal_sample_peak_mib": 0.0,
+            "rchar_mib": 759.2638120651245,
+            "physical_read_mib": 0.0,
+            "physical_write_mib": 0.0
+          }
+        }
+      }
+    },
+    "latency_gates": {
+      "initial_p95_ratio": 1.3746226959911612,
+      "warm_ratio": {
+        "p50": 1.1671124695187198,
+        "p95": 1.2058318037523226
+      },
+      "edit_ratio": {
+        "p50": 0.07085281676546265,
+        "p95": 0.07326795724139004
+      },
+      "initial_p95_within_1_5": true,
+      "warm_within_1_25": true,
+      "edit_p50_halved_and_p95_improved": true
+    },
+    "cgroup": {
+      "requests": {
+        "initial": {
+          "wall_ms": {
+            "n": 1,
+            "p50": 82384.636,
+            "p95": 82384.636,
+            "max": 82384.636
+          },
+          "peak_rss_mib": 17.82421875,
+          "pss_anon_mib": 8.59765625,
+          "journal_sample_peak_mib": 0.0009765625,
+          "rchar_mib": 2664.8028297424316,
+          "physical_read_mib": 3379.06640625,
+          "physical_write_mib": 4141.6796875
+        },
+        "reuse": {
+          "wall_ms": {
+            "n": 4,
+            "p50": 22601.309999999998,
+            "p95": 24020.272,
+            "max": 24020.272
+          },
+          "peak_rss_mib": 45.48828125,
+          "pss_anon_mib": 38.892578125,
+          "journal_sample_peak_mib": 0.0,
+          "rchar_mib": 759.2482109069824,
+          "physical_read_mib": 1028.935546875,
+          "physical_write_mib": 0.00390625
+        },
+        "edit": {
+          "wall_ms": {
+            "n": 1,
+            "p50": 20915.754,
+            "p95": 20915.754,
+            "max": 20915.754
+          },
+          "peak_rss_mib": 48.1171875,
+          "pss_anon_mib": 43.86328125,
+          "journal_sample_peak_mib": 0.05522918701171875,
+          "rchar_mib": 761.2403678894043,
+          "physical_read_mib": 1030.65625,
+          "physical_write_mib": 0.1328125
+        },
+        "burst": {
+          "wall_ms": {
+            "n": 40,
+            "p50": 19773.8985,
+            "p95": 26409.599,
+            "max": 26633.315
+          },
+          "peak_rss_mib": 60.07421875,
+          "pss_anon_mib": 55.822265625,
+          "journal_sample_peak_mib": 0.0786895751953125,
+          "rchar_mib": 761.2403688430786,
+          "physical_read_mib": 1024.453125,
+          "physical_write_mib": 0.125
+        },
+        "resume": {
+          "wall_ms": {
+            "n": 1,
+            "p50": 19701.992,
+            "p95": 19701.992,
+            "max": 19701.992
+          },
+          "peak_rss_mib": 60.64453125,
+          "pss_anon_mib": 55.8671875,
+          "journal_sample_peak_mib": 0.0,
+          "rchar_mib": 759.2638368606567,
+          "physical_read_mib": 1008.62109375,
+          "physical_write_mib": 0.0078125
+        },
+        "restart": {
+          "wall_ms": {
+            "n": 1,
+            "p50": 19041.36,
+            "p95": 19041.36,
+            "max": 19041.36
+          },
+          "peak_rss_mib": 23.05078125,
+          "pss_anon_mib": 9.4296875,
+          "journal_sample_peak_mib": 0.0,
+          "rchar_mib": 759.2638359069824,
+          "physical_read_mib": 1008.6171875,
+          "physical_write_mib": 0.0
+        }
+      },
+      "complete": true,
+      "end": {
+        "current": 518627328,
+        "peak": 536870912,
+        "stat": {
+          "anon": 46702592,
+          "file": 257613824,
+          "kernel": 213311488,
+          "kernel_stack": 16384,
+          "pagetables": 188416,
+          "sec_pagetables": 0,
+          "percpu": 6408,
+          "sock": 0,
+          "vmalloc": 12288,
+          "shmem": 0,
+          "file_mapped": 8175616,
+          "file_dirty": 8192,
+          "file_writeback": 0,
+          "swapcached": 0,
+          "anon_thp": 0,
+          "file_thp": 0,
+          "shmem_thp": 0,
+          "inactive_anon": 46698496,
+          "active_anon": 4096,
+          "inactive_file": 222724096,
+          "active_file": 34861056,
+          "unevictable": 0,
+          "slab_reclaimable": 212859840,
+          "slab_unreclaimable": 213928,
+          "slab": 213073768,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 598413,
+          "workingset_activate_anon": 0,
+          "workingset_activate_file": 87525,
+          "workingset_restore_anon": 0,
+          "workingset_restore_file": 25909,
+          "workingset_nodereclaim": 4312320,
+          "pgdemote_kswapd": 0,
+          "pgdemote_direct": 0,
+          "pgdemote_khugepaged": 0,
+          "pgdemote_proactive": 0,
+          "pgscan": 14040884,
+          "pgsteal": 14018107,
+          "pswpin": 0,
+          "pswpout": 0,
+          "pgscan_kswapd": 125654,
+          "pgscan_direct": 13915230,
+          "pgscan_khugepaged": 0,
+          "pgscan_proactive": 0,
+          "pgsteal_kswapd": 125632,
+          "pgsteal_direct": 13892475,
+          "pgsteal_khugepaged": 0,
+          "pgsteal_proactive": 0,
+          "pgfault": 254895,
+          "pgmajfault": 313,
+          "pgrefill": 146293,
+          "pgactivate": 83072,
+          "pgdeactivate": 144939,
+          "pglazyfree": 0,
+          "pglazyfreed": 0,
+          "swpin_zero": 0,
+          "swpout_zero": 0,
+          "thp_fault_alloc": 0,
+          "thp_collapse_alloc": 0,
+          "thp_swpout": 0,
+          "thp_swpout_fallback": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 278344,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "pids": 1,
+        "event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 278344,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      },
+      "idle": {
+        "current": 513597440,
+        "peak": 536870912,
+        "stat": {
+          "anon": 105238528,
+          "file": 198017024,
+          "kernel": 210092032,
+          "kernel_stack": 81920,
+          "pagetables": 401408,
+          "sec_pagetables": 0,
+          "percpu": 6696,
+          "sock": 0,
+          "vmalloc": 12288,
+          "shmem": 0,
+          "file_mapped": 7905280,
+          "file_dirty": 0,
+          "file_writeback": 0,
+          "swapcached": 0,
+          "anon_thp": 0,
+          "file_thp": 0,
+          "shmem_thp": 0,
+          "inactive_anon": 105230336,
+          "active_anon": 8192,
+          "inactive_file": 163278848,
+          "active_file": 34738176,
+          "unevictable": 0,
+          "slab_reclaimable": 209324720,
+          "slab_unreclaimable": 241008,
+          "slab": 209565728,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 594675,
+          "workingset_activate_anon": 0,
+          "workingset_activate_file": 87517,
+          "workingset_restore_anon": 0,
+          "workingset_restore_file": 25901,
+          "workingset_nodereclaim": 4150528,
+          "pgdemote_kswapd": 0,
+          "pgdemote_direct": 0,
+          "pgdemote_khugepaged": 0,
+          "pgdemote_proactive": 0,
+          "pgscan": 13536431,
+          "pgsteal": 13513898,
+          "pswpin": 0,
+          "pswpout": 0,
+          "pgscan_kswapd": 125654,
+          "pgscan_direct": 13410777,
+          "pgscan_khugepaged": 0,
+          "pgscan_proactive": 0,
+          "pgsteal_kswapd": 125632,
+          "pgsteal_direct": 13388266,
+          "pgsteal_khugepaged": 0,
+          "pgsteal_proactive": 0,
+          "pgfault": 240470,
+          "pgmajfault": 278,
+          "pgrefill": 146279,
+          "pgactivate": 83016,
+          "pgdeactivate": 144934,
+          "pglazyfree": 0,
+          "pglazyfreed": 0,
+          "swpin_zero": 0,
+          "swpout_zero": 0,
+          "thp_fault_alloc": 0,
+          "thp_collapse_alloc": 0,
+          "thp_swpout": 0,
+          "thp_swpout_fallback": 0
+        },
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 267980,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "pids": 5
+      },
+      "idle_seconds": 300.04074263299117,
+      "burst_count": 40,
+      "peak_within_90_percent": false
+    },
+    "isolated_performance": {
+      "performance": {
+        "stock": {
+          "requests": {
+            "initial": {
+              "wall_ms": {
+                "n": 2,
+                "p50": 13510.547,
+                "p95": 13720.779,
+                "max": 13720.779
+              },
+              "peak_rss_mib": 532.95703125,
+              "pss_anon_mib": 487.015625,
+              "journal_sample_peak_mib": 0.0,
+              "rchar_mib": 1291.9746389389038,
+              "physical_read_mib": 0.0,
+              "physical_write_mib": 0.00390625
+            },
+            "reuse": {
+              "wall_ms": {
+                "n": 18,
+                "p50": 821.2625,
+                "p95": 913.014,
+                "max": 913.014
+              },
+              "peak_rss_mib": 569.4453125,
+              "pss_anon_mib": 560.2890625,
+              "journal_sample_peak_mib": 0.0,
+              "rchar_mib": 646.9746389389038,
+              "physical_read_mib": 0.0,
+              "physical_write_mib": 0.0
+            },
+            "edit": {
+              "wall_ms": {
+                "n": 2,
+                "p50": 13273.294999999998,
+                "p95": 13723.371,
+                "max": 13723.371
+              },
+              "peak_rss_mib": 611.05078125,
+              "pss_anon_mib": 562.744140625,
+              "journal_sample_peak_mib": 0.0,
+              "rchar_mib": 1291.9746389389038,
+              "physical_read_mib": 0.0,
+              "physical_write_mib": 0.0
+            }
+          },
+          "disk": null
+        },
+        "phase723": {
+          "requests": {
+            "initial": {
+              "wall_ms": {
+                "n": 2,
+                "p50": 33757.6285,
+                "p95": 34855.389,
+                "max": 34855.389
+              },
+              "peak_rss_mib": 18.7578125,
+              "pss_anon_mib": 9.041015625,
+              "journal_sample_peak_mib": 0.0009765625,
+              "rchar_mib": 2653.4668684005737,
+              "physical_read_mib": 0.013671875,
+              "physical_write_mib": 787.0390625
+            },
+            "reuse": {
+              "wall_ms": {
+                "n": 18,
+                "p50": 1019.6980000000001,
+                "p95": 1052.891,
+                "max": 1052.891
+              },
+              "peak_rss_mib": 54.8671875,
+              "pss_anon_mib": 31.056640625,
+              "journal_sample_peak_mib": 0.0,
+              "rchar_mib": 856.173975944519,
+              "physical_read_mib": 0.0,
+              "physical_write_mib": 0.0
+            },
+            "edit": {
+              "wall_ms": {
+                "n": 2,
+                "p50": 1303.243,
+                "p95": 1304.696,
+                "max": 1304.696
+              },
+              "peak_rss_mib": 51.703125,
+              "pss_anon_mib": 35.05859375,
+              "journal_sample_peak_mib": 0.0396270751953125,
+              "rchar_mib": 1207.4313383102417,
+              "physical_read_mib": 0.0,
+              "physical_write_mib": 0.08984375
+            }
+          },
+          "disk": {
+            "bytes": 791572480,
+            "allocated_bytes": 791576576,
+            "page_count": 193255,
+            "free_pages": 11,
+            "page_bytes": 4096,
+            "resident": {
+              "files": 1,
+              "resident_pages": 193255,
+              "pages": 193255,
+              "page_size": 4096
+            }
+          }
+        },
+        "phase724": {
+          "requests": {
+            "initial": {
+              "wall_ms": {
+                "n": 2,
+                "p50": 18576.822500000002,
+                "p95": 18762.221,
+                "max": 18762.221
+              },
+              "peak_rss_mib": 18.43359375,
+              "pss_anon_mib": 8.587890625,
+              "journal_sample_peak_mib": 0.0009765625,
+              "rchar_mib": 2664.8067121505737,
+              "physical_read_mib": 0.009765625,
+              "physical_write_mib": 535.546875
+            },
+            "reuse": {
+              "wall_ms": {
+                "n": 18,
+                "p50": 946.5115000000001,
+                "p95": 1464.97,
+                "max": 1464.97
+              },
+              "peak_rss_mib": 61.4296875,
+              "pss_anon_mib": 41.298828125,
+              "journal_sample_peak_mib": 0.0,
+              "rchar_mib": 759.2638120651245,
+              "physical_read_mib": 0.0,
+              "physical_write_mib": 0.0
+            },
+            "edit": {
+              "wall_ms": {
+                "n": 2,
+                "p50": 943.5315,
+                "p95": 946.535,
+                "max": 946.535
+              },
+              "peak_rss_mib": 51.80078125,
+              "pss_anon_mib": 41.380859375,
+              "journal_sample_peak_mib": 0.05522918701171875,
+              "rchar_mib": 761.2403440475464,
+              "physical_read_mib": 0.0,
+              "physical_write_mib": 0.1328125
+            }
+          },
+          "disk": {
+            "bytes": 560193536,
+            "allocated_bytes": 560197632,
+            "page_count": 68383,
+            "free_pages": 0,
+            "page_bytes": 8192,
+            "resident": {
+              "files": 1,
+              "resident_pages": 136766,
+              "pages": 136766,
+              "page_size": 4096
+            }
+          }
+        }
+      },
+      "profile": {},
+      "idle": {},
+      "latency_gates": {
+        "initial_p95_ratio": 1.3674311786524658,
+        "warm_ratio": {
+          "p50": 1.1525078765924415,
+          "p95": 1.604542756189938
+        },
+        "edit_ratio": {
+          "p50": 0.07108494914036041,
+          "p95": 0.06897248496743257
+        },
+        "initial_p95_within_1_5": true,
+        "warm_within_1_25": false,
+        "edit_p50_halved_and_p95_improved": true
+      }
+    }
+  }
+}

@@ -1,0 +1,752 @@
+--- a/src/search/delta.rs
++++ b/src/search/delta.rs
+@@ -120,6 +120,8 @@
+ 
+ #[derive(Default, serde::Serialize)]
+ struct Trace {
++    #[serde(skip_serializing_if = "Option::is_none")]
++    sqlite: Option<disk::Profile>,
+     snapshot_us: u128,
+     update_us: u128,
+     read_tokenize_encode_us: u128,
+@@ -169,22 +171,24 @@
+ ) -> impl Iterator<Item = (Option<&'a Source>, Option<&'a Source>)> {
+     let mut old = previous.iter().peekable();
+     let mut new = current.iter().peekable();
+-    std::iter::from_fn(move || loop {
+-        match (old.peek(), new.peek()) {
+-            (Some(a), Some(b)) => match a.path.cmp(&b.path) {
+-                Ordering::Less => return Some((old.next(), None)),
+-                Ordering::Greater => return Some((None, new.next())),
+-                Ordering::Equal => {
+-                    let a = old.next()?;
+-                    let b = new.next()?;
+-                    if a.hash != b.hash {
+-                        return Some((Some(a), Some(b)));
++    std::iter::from_fn(move || {
++        loop {
++            match (old.peek(), new.peek()) {
++                (Some(a), Some(b)) => match a.path.cmp(&b.path) {
++                    Ordering::Less => return Some((old.next(), None)),
++                    Ordering::Greater => return Some((None, new.next())),
++                    Ordering::Equal => {
++                        let a = old.next()?;
++                        let b = new.next()?;
++                        if a.hash != b.hash {
++                            return Some((Some(a), Some(b)));
++                        }
+                     }
+-                }
+-            },
+-            (Some(_), None) => return Some((old.next(), None)),
+-            (None, Some(_)) => return Some((None, new.next())),
+-            (None, None) => return None,
++                },
++                (Some(_), None) => return Some((old.next(), None)),
++                (None, Some(_)) => return Some((None, new.next())),
++                (None, None) => return None,
++            }
+         }
+     })
+ }
+@@ -252,23 +256,36 @@
+     out: &mut Vec<u8>,
+     tokens: &[String],
+     intern: &mut impl FnMut(&str) -> io::Result<u32>,
++    pack: bool,
+ ) -> io::Result<()> {
+     let mut ids = Vec::with_capacity(tokens.len());
+     for token in tokens {
+         ids.push(intern(token)?);
+     }
+     ids.sort_unstable();
++    let groups = ids.chunk_by(|a, b| a == b);
++    let pack = pack
++        && ids.last().is_some_and(|&id| id <= 0x00ff_ffff)
++        && (ids.len() <= u8::MAX as usize
++            || groups.clone().all(|group| group.len() <= u8::MAX as usize));
+     let prefix = out.len();
+     out.extend_from_slice(&[0; 4]);
+-    let mut pairs = 0u32;
+-    for group in ids.chunk_by(|a, b| a == b) {
+-        out.extend_from_slice(&group[0].to_le_bytes());
+-        push_number(out, group.len())?;
+-        pairs = pairs
+-            .checked_add(1)
+-            .ok_or_else(|| invalid("too many terms"))?;
++    let mut pairs = 0;
++    for group in groups {
++        if pack {
++            let pair = (group[0] << 8) | group.len() as u32;
++            out.extend_from_slice(&pair.to_le_bytes());
++        } else {
++            out.extend_from_slice(&group[0].to_le_bytes());
++            push_number(out, group.len())?;
++        }
++        pairs += 1;
+     }
+-    out[prefix..prefix + 4].copy_from_slice(&pairs.to_le_bytes());
++    if pairs >= PACKED_COUNTS {
++        return Err(invalid("too many terms"));
++    }
++    let header = if pack { pairs | PACKED_COUNTS } else { pairs };
++    out[prefix..prefix + 4].copy_from_slice(&(header as u32).to_le_bytes());
+     Ok(())
+ }
+ 
+@@ -278,11 +295,21 @@
+     mut intern: impl FnMut(&str) -> io::Result<u32>,
+     trace: &mut Trace,
+ ) -> io::Result<Vec<u8>> {
++    build_file_with_encoding(source, root, &mut intern, trace, false)
++}
++
++fn build_file_with_encoding(
++    source: &Source,
++    root: &Path,
++    mut intern: impl FnMut(&str) -> io::Result<u32>,
++    trace: &mut Trace,
++    pack: bool,
++) -> io::Result<Vec<u8>> {
+     let started = Instant::now();
+     let mut blob = Vec::new();
+     if let Some(text) = source.read(root)?.filter(|text| !text.is_empty()) {
+         let path = tokenize(&source.path);
+-        write_counts(&mut blob, &path, &mut intern)?;
++        write_counts(&mut blob, &path, &mut intern, pack)?;
+         trace.retokenized += 1;
+         chunks(&text, |line, end_line, text| {
+             let body = tokenize(text);
+@@ -294,7 +321,7 @@
+                     .checked_add(body.len())
+                     .ok_or_else(|| invalid("document length overflow"))?,
+             )?;
+-            write_counts(&mut blob, &body, &mut intern)
++            write_counts(&mut blob, &body, &mut intern, pack)
+         })?;
+     } else {
+         push_number(&mut blob, 0)?;
+@@ -316,19 +343,43 @@
+     Ok(u32::from_le_bytes(take(bytes, 4)?.try_into().unwrap()) as usize)
+ }
+ 
++const PACKED_COUNTS: usize = 1 << 31;
++
+ #[derive(Clone, Copy)]
+-struct Counts<'a>(&'a [u8]);
++enum Counts<'a> {
++    Packed(&'a [[u8; 4]]),
++    Wide(&'a [[u8; 8]]),
++}
+ 
+ impl<'a> Counts<'a> {
+     fn read(bytes: &mut &'a [u8]) -> io::Result<Self> {
+-        let n = number(bytes)?
+-            .checked_mul(8)
++        let header = number(bytes)?;
++        let packed = header & PACKED_COUNTS != 0;
++        let n = (header & !PACKED_COUNTS)
++            .checked_mul(if packed { 4 } else { 8 })
+             .ok_or_else(|| invalid("term count overflow"))?;
+-        Ok(Self(take(bytes, n)?))
++        let data = take(bytes, n)?;
++        if packed {
++            Ok(Self::Packed(data.as_chunks::<4>().0))
++        } else {
++            Ok(Self::Wide(data.as_chunks::<8>().0))
++        }
+     }
+ 
+     fn entries(self) -> impl Iterator<Item = (u32, usize)> + 'a {
+-        self.0.as_chunks::<8>().0.iter().map(Self::decode)
++        let (packed, wide) = match self {
++            Self::Packed(pairs) => (pairs, &[][..]),
++            Self::Wide(pairs) => (&[][..], pairs),
++        };
++        packed
++            .iter()
++            .map(Self::decode_packed)
++            .chain(wide.iter().map(Self::decode))
++    }
++
++    fn decode_packed(pair: &[u8; 4]) -> (u32, usize) {
++        let pair = u32::from_le_bytes(*pair);
++        (pair >> 8, (pair & 0xff) as usize)
+     }
+ 
+     fn decode(pair: &[u8; 8]) -> (u32, usize) {
+@@ -339,11 +390,16 @@
+     }
+ 
+     fn get(self, id: u32) -> usize {
+-        let pairs = self.0.as_chunks::<8>().0;
+-        pairs
+-            .binary_search_by_key(&id, |pair| Self::decode(pair).0)
+-            .ok()
+-            .map_or(0, |i| Self::decode(&pairs[i]).1)
++        match self {
++            Self::Packed(pairs) => pairs
++                .binary_search_by_key(&id, |pair| Self::decode_packed(pair).0)
++                .ok()
++                .map_or(0, |i| Self::decode_packed(&pairs[i]).1),
++            Self::Wide(pairs) => pairs
++                .binary_search_by_key(&id, |pair| Self::decode(pair).0)
++                .ok()
++                .map_or(0, |i| Self::decode(&pairs[i]).1),
++        }
+     }
+ }
+ 
+--- a/src/search/delta_disk.rs
++++ b/src/search/delta_disk.rs
+@@ -1,5 +1,6 @@
+ use super::*;
+-use rusqlite::{params, Connection, ErrorCode, OptionalExtension, TransactionBehavior};
++use rusqlite::{Connection, ErrorCode, OptionalExtension, TransactionBehavior, params};
++use std::cell::Cell;
+ use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt, PermissionsExt};
+ use std::time::{Duration, SystemTime, UNIX_EPOCH};
+ 
+@@ -22,6 +23,75 @@
+     PRAGMA user_version=1;
+ ";
+ const TERMS_PER_BATCH: usize = 8192;
++const PACKED_PAGE_SIZE: usize = 8192;
++const DF_INDEX: &str = "CREATE INDEX multiple_documents ON terms(df) WHERE df>1;
++                        PRAGMA user_version=2;";
++
++#[derive(Default, serde::Serialize)]
++pub(super) struct Profile {
++    open_begin_us: u128,
++    manifest_us: u128,
++    term_sql_us: u128,
++    term_cache_misses: usize,
++    terms_inserted: usize,
++    accumulate_df_us: u128,
++    apply_df_us: u128,
++    df_rows_updated: usize,
++    df_validate_us: u128,
++    payload_write_us: u128,
++    pager_before_rank: Pager,
++    pager_after_rank: Pager,
++    read: ReadProfile,
++}
++
++#[derive(Clone, Copy, Default, serde::Serialize)]
++struct ReadProfile {
++    rows_us: u128,
++    checksum_us: u128,
++    tf_visit_us: u128,
++    bytes: usize,
++    files: usize,
++}
++
++#[derive(Default, serde::Serialize)]
++struct Pager {
++    cache_bytes: i32,
++    hits: i32,
++    misses: i32,
++    writes: i32,
++}
++
++impl Pager {
++    fn read(db: &Connection) -> io::Result<Self> {
++        use rusqlite::ffi as sqlite;
++        let status = |operation| {
++            let (mut value, mut highwater) = (0, 0);
++            // The connection is live and is only accessed by this thread.
++            let code = unsafe {
++                sqlite::sqlite3_db_status(db.handle(), operation, &mut value, &mut highwater, 0)
++            };
++            if code != sqlite::SQLITE_OK {
++                return Err(io::Error::other(format!("sqlite3_db_status: {code}")));
++            }
++            Ok(value)
++        };
++        Ok(Self {
++            cache_bytes: status(sqlite::SQLITE_DBSTATUS_CACHE_USED)?,
++            hits: status(sqlite::SQLITE_DBSTATUS_CACHE_HIT)?,
++            misses: status(sqlite::SQLITE_DBSTATUS_CACHE_MISS)?,
++            writes: status(sqlite::SQLITE_DBSTATUS_CACHE_WRITE)?,
++        })
++    }
++}
++
++fn measure<T>(enabled: bool, elapsed: &mut u128, f: impl FnOnce() -> T) -> T {
++    let started = enabled.then(Instant::now);
++    let result = f();
++    if let Some(started) = started {
++        *elapsed += started.elapsed().as_nanos();
++    }
++    result
++}
+ 
+ fn database(error: rusqlite::Error) -> io::Error {
+     let kind = match error.sqlite_error_code() {
+@@ -50,9 +120,14 @@
+     scope: &Scope<'_>,
+     stats: bool,
+ ) -> io::Result<(SearchOutcome, serde_json::Value)> {
++    let optimized = std::env::var_os("BM25_DIFF_BASELINE").is_none();
+     let namespace = cache_root()
+         .ok_or_else(|| io::Error::other("cache directory unavailable"))?
+-        .join("phase723-sqlite-v1")
++        .join(if optimized {
++            "phase724-sqlite-v2"
++        } else {
++            "phase723-sqlite-v1"
++        })
+         .join(repository_hash(root));
+     private_dir(&namespace)?;
+     let lock = fs::OpenOptions::new()
+@@ -65,14 +140,11 @@
+     lock.lock()?;
+     let active = namespace.join("active");
+     private_dir(&active)?;
+-    let result = search_locked(
+-        &active.join("index.sqlite"),
+-        root,
+-        terms,
+-        limit,
+-        scope,
+-        stats,
+-    );
++    let file = active.join("index.sqlite");
++    if optimized {
++        private_file(&file)?;
++    }
++    let result = search_locked(&file, root, terms, limit, scope, stats, optimized);
+     if result
+         .as_ref()
+         .is_err_and(|e| e.kind() == io::ErrorKind::InvalidData)
+@@ -88,6 +160,25 @@
+     result
+ }
+ 
++fn private_file(path: &Path) -> io::Result<()> {
++    match fs::OpenOptions::new()
++        .write(true)
++        .create_new(true)
++        .mode(0o600)
++        .open(path)
++    {
++        Ok(_) => Ok(()),
++        Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {
++            let meta = fs::symlink_metadata(path)?;
++            if !meta.is_file() || meta.permissions().mode() & 0o077 != 0 {
++                return Err(io::Error::other("index file must be owner-only"));
++            }
++            Ok(())
++        }
++        Err(error) => Err(error),
++    }
++}
++
+ fn search_locked(
+     file: &Path,
+     root: &Path,
+@@ -95,9 +186,19 @@
+     limit: usize,
+     scope: &Scope<'_>,
+     stats: bool,
++    optimized: bool,
+ ) -> io::Result<(SearchOutcome, serde_json::Value)> {
++    let profile_enabled = std::env::var_os("BM25_DIFF_PROFILE").is_some();
++    let mut profile = Profile::default();
++    let opening = Instant::now();
+     let mut db = Connection::open(file).map_err(database)?;
+     db.set_prepared_statement_cache_capacity(24);
++    if optimized {
++        // WITHOUT ROWID uses index B-tree pages. Leave room for the packed
++        // per-file record in the leaf before SQLite needs an overflow page.
++        db.pragma_update(None, "page_size", PACKED_PAGE_SIZE)
++            .map_err(database)?;
++    }
+     // DELETE journal and FULL sync use SQLite's existing rollback protocol.
+     db.execute_batch(
+         "PRAGMA journal_mode=DELETE; PRAGMA synchronous=FULL;
+@@ -111,12 +212,18 @@
+     let version: u32 = tx
+         .pragma_query_value(None, "user_version", |row| row.get(0))
+         .map_err(database)?;
+-    match version {
+-        0 => tx.execute_batch(SCHEMA).map_err(database)?,
+-        1 => {}
++    match (version, optimized) {
++        (0, _) => {
++            tx.execute_batch(SCHEMA).map_err(database)?;
++            if optimized {
++                tx.execute_batch(DF_INDEX).map_err(database)?;
++            }
++        }
++        (1, false) | (2, true) => {}
+         _ => return Err(invalid("unsupported SQLite index version")),
+     }
+ 
++    profile.open_begin_us = opening.elapsed().as_micros();
+     let started = Instant::now();
+     let sources = snapshot(root)?;
+     let mut trace = Trace {
+@@ -138,51 +245,87 @@
+         )
+         .optional()
+         .map_err(database)?;
++    profile.manifest_us = started.elapsed().as_micros();
+     let mut totals = saved.unwrap_or_default();
+-    let mut writer = Writer::new(&tx);
++    let mut writer = Writer::new(&tx, optimized, saved.is_none(), profile_enabled);
++    let mut accumulate_ns = 0;
++    let mut write_ns = 0;
+     for (old, new) in changes(&previous, &sources) {
+         if let Some(old) = old {
+-            tx.prepare_cached("SELECT checksum,data FROM payload WHERE path=?")
+-                .map_err(database)?
+-                .query_row([&old.path], |row| {
+-                    Ok((row.get::<_, Vec<u8>>(0)?, row.get::<_, Vec<u8>>(1)?))
+-                })
+-                .map_err(database)
+-                .and_then(|(checksum, bytes)| {
+-                    verify(&checksum, &bytes)?;
+-                    totals.adjust(&bytes, false, |id, n| writer.record(id, n, false))
+-                })?;
+-            execute(&tx, "DELETE FROM sources WHERE path=?", [&old.path])?;
+-            execute(&tx, "DELETE FROM payload WHERE path=?", [&old.path])?;
++            measure(profile_enabled, &mut accumulate_ns, || {
++                tx.prepare_cached("SELECT checksum,data FROM payload WHERE path=?")
++                    .map_err(database)?
++                    .query_row([&old.path], |row| {
++                        Ok((row.get::<_, Vec<u8>>(0)?, row.get::<_, Vec<u8>>(1)?))
++                    })
++                    .map_err(database)
++                    .and_then(|(checksum, bytes)| {
++                        verify(&checksum, &bytes)?;
++                        totals.adjust(&bytes, false, |id, n| writer.record(id, n, false))
++                    })
++            })?;
++            measure(profile_enabled, &mut write_ns, || {
++                execute(&tx, "DELETE FROM sources WHERE path=?", [&old.path])?;
++                execute(&tx, "DELETE FROM payload WHERE path=?", [&old.path])
++            })?;
+             trace.removed += 1;
+         }
+         if let Some(new) = new {
+-            let bytes = build_file(new, root, |word| writer.intern(word), &mut trace)?;
+-            totals.adjust(&bytes, true, |id, n| writer.record(id, n, true))?;
+-            execute(
+-                &tx,
+-                "INSERT INTO sources VALUES (?,?)",
+-                params![new.path, new.hash.as_bytes()],
+-            )?;
+-            execute(
+-                &tx,
+-                "INSERT INTO payload VALUES (?,?,?)",
+-                params![new.path, blake3::hash(&bytes).as_bytes(), bytes],
++            let bytes = build_file_with_encoding(
++                new,
++                root,
++                |word| writer.intern(word),
++                &mut trace,
++                optimized,
+             )?;
++            measure(profile_enabled, &mut accumulate_ns, || {
++                totals.adjust(&bytes, true, |id, n| writer.record(id, n, true))
++            })?;
++            measure(profile_enabled, &mut write_ns, || {
++                execute(
++                    &tx,
++                    "INSERT INTO sources VALUES (?,?)",
++                    params![new.path, new.hash.as_bytes()],
++                )?;
++                execute(
++                    &tx,
++                    "INSERT INTO payload VALUES (?,?,?)",
++                    params![new.path, blake3::hash(&bytes).as_bytes(), bytes],
++                )
++            })?;
+             trace.written += 1;
+         }
+     }
+     if saved.is_none() || trace.written + trace.removed != 0 {
+         writer.flush()?;
++        let validating = Instant::now();
+         execute(&tx, "DELETE FROM terms WHERE df=0", [])?;
+-        let maximum_df: usize = tx
+-            .query_row("SELECT coalesce(max(df),0) FROM terms", [], |row| {
+-                row.get(0)
+-            })
+-            .map_err(database)?;
+-        if maximum_df > totals.documents {
++        let outside: bool = if !optimized {
++            let maximum_df: usize = tx
++                .query_row("SELECT coalesce(max(df),0) FROM terms", [], |row| {
++                    row.get(0)
++                })
++                .map_err(database)?;
++            maximum_df > totals.documents
++        } else if totals.documents <= 1 {
++            tx.query_row(
++                "SELECT EXISTS(SELECT 1 FROM terms WHERE df>?)",
++                [totals.documents],
++                |row| row.get(0),
++            )
++            .map_err(database)?
++        } else {
++            tx.query_row(
++                "SELECT EXISTS(SELECT 1 FROM terms WHERE df>1 AND df>?)",
++                [totals.documents],
++                |row| row.get(0),
++            )
++            .map_err(database)?
++        };
++        if outside {
+             return Err(invalid("document frequency outside corpus"));
+         }
++        profile.df_validate_us = validating.elapsed().as_micros();
+         execute(
+             &tx,
+             "INSERT OR REPLACE INTO corpus VALUES (1,?,?)",
+@@ -190,14 +333,39 @@
+         )?;
+         pause_before_commit()?;
+     }
++    profile.term_sql_us = writer.metrics.term_ns / 1000;
++    profile.term_cache_misses = writer.metrics.calls;
++    profile.terms_inserted = writer.metrics.inserted;
++    profile.apply_df_us = writer.metrics.flush_ns / 1000;
++    profile.df_rows_updated = writer.metrics.updated;
++    profile.accumulate_df_us =
++        accumulate_ns.saturating_sub(writer.metrics.automatic_flush_ns) / 1000;
++    profile.payload_write_us = write_ns / 1000;
+     trace.update_us = started.elapsed().as_micros();
++    let read_profile = Cell::new(ReadProfile::default());
++    let store = DiskStore {
++        db: &tx,
++        profile: profile_enabled.then_some(&read_profile),
++    };
++    if profile_enabled {
++        profile.pager_before_rank = Pager::read(&tx)?;
++    }
+     let started = Instant::now();
+-    let ranking = rank(&*tx, totals, &sources, terms, limit, scope)?;
++    let ranking = rank(&store, totals, &sources, terms, limit, scope)?;
+     trace.score_us = started.elapsed().as_micros();
++    if profile_enabled {
++        profile.pager_after_rank = Pager::read(&tx)?;
++        let mut read = read_profile.get();
++        read.rows_us /= 1000;
++        read.checksum_us /= 1000;
++        read.tf_visit_us /= 1000;
++        profile.read = read;
++        trace.sqlite = Some(profile);
++    }
+     let started = Instant::now();
+     let results = ranking.results(root, &sources, terms)?;
+     trace.snippet_us = started.elapsed().as_micros();
+-    let report = diagnostics::report(&*tx, totals, &sources, stats)?;
++    let report = diagnostics::report(&store, totals, &sources, stats)?;
+     let started = Instant::now();
+     tx.commit().map_err(database)?;
+     trace.commit_us = started.elapsed().as_micros();
+@@ -265,14 +433,30 @@
+     db: &'a Connection,
+     ids: HashMap<String, u32>,
+     pending: HashMap<u32, i64>,
++    fast_initial: bool,
++    profile: bool,
++    metrics: WriteMetrics,
++}
++
++#[derive(Default)]
++struct WriteMetrics {
++    term_ns: u128,
++    calls: usize,
++    inserted: usize,
++    flush_ns: u128,
++    automatic_flush_ns: u128,
++    updated: usize,
+ }
+ 
+ impl<'a> Writer<'a> {
+-    fn new(db: &'a Connection) -> Self {
++    fn new(db: &'a Connection, optimized: bool, initial: bool, profile: bool) -> Self {
+         Self {
+             db,
+             ids: HashMap::new(),
+             pending: HashMap::new(),
++            fast_initial: optimized && initial,
++            profile,
++            metrics: WriteMetrics::default(),
+         }
+     }
+ 
+@@ -280,19 +464,43 @@
+         if let Some(&id) = self.ids.get(word) {
+             return Ok(id);
+         }
+-        let known = self
+-            .db
+-            .prepare_cached("SELECT id FROM terms WHERE word=?")
+-            .map_err(database)?
+-            .query_row([word], |row| row.get(0))
+-            .optional()
+-            .map_err(database)?;
+-        let id = if let Some(id) = known {
+-            id
+-        } else {
++        let (id, inserted) = measure(self.profile, &mut self.metrics.term_ns, || {
++            if self.fast_initial
++                && execute(
++                    self.db,
++                    "INSERT INTO terms(word,df) VALUES (?,1) ON CONFLICT(word) DO NOTHING",
++                    [word],
++                )? == 1
++            {
++                let id = u32::try_from(self.db.last_insert_rowid()).map_err(io::Error::other)?;
++                return Ok::<_, io::Error>((id, true));
++            }
++            let known = self
++                .db
++                .prepare_cached("SELECT id FROM terms WHERE word=?")
++                .map_err(database)?
++                .query_row([word], |row| row.get(0))
++                .optional()
++                .map_err(database)?;
++            if let Some(id) = known {
++                return Ok((id, false));
++            }
+             execute(self.db, "INSERT INTO terms(word,df) VALUES (?,0)", [word])?;
+-            u32::try_from(self.db.last_insert_rowid()).map_err(io::Error::other)?
+-        };
++            Ok((
++                u32::try_from(self.db.last_insert_rowid()).map_err(io::Error::other)?,
++                true,
++            ))
++        })?;
++        self.metrics.calls += 1;
++        self.metrics.inserted += usize::from(inserted);
++        if self.fast_initial && inserted {
++            // Offset the first DF contribution already stored with the new term.
++            // A flush before that contribution simply materializes df=0 temporarily.
++            self.pending.insert(id, -1);
++            if self.pending.len() >= TERMS_PER_BATCH {
++                self.flush()?;
++            }
++        }
+         if self.ids.len() == TERMS_PER_BATCH {
+             self.ids.clear();
+         }
+@@ -310,28 +518,41 @@
+             .checked_add(if add { count } else { -count })
+             .ok_or_else(|| invalid("term frequency delta overflow"))?;
+         if self.pending.len() >= TERMS_PER_BATCH {
++            let before = self.metrics.flush_ns;
+             self.flush()?;
++            self.metrics.automatic_flush_ns += self.metrics.flush_ns - before;
+         }
+         Ok(())
+     }
+ 
+     fn flush(&mut self) -> io::Result<()> {
+-        let mut statement = self
+-            .db
+-            .prepare_cached("UPDATE terms SET df=df+? WHERE id=?")
+-            .map_err(database)?;
+-        for (id, count) in self.pending.drain() {
+-            if count != 0 && statement.execute(params![count, id]).map_err(database)? != 1 {
+-                return Err(invalid("unknown term ID"));
++        measure(self.profile, &mut self.metrics.flush_ns, || {
++            let mut statement = self
++                .db
++                .prepare_cached("UPDATE terms SET df=df+? WHERE id=?")
++                .map_err(database)?;
++            for (id, count) in self.pending.drain() {
++                if count != 0 {
++                    if statement.execute(params![count, id]).map_err(database)? != 1 {
++                        return Err(invalid("unknown term ID"));
++                    }
++                    self.metrics.updated += 1;
++                }
+             }
+-        }
+-        Ok(())
++            Ok(())
++        })
+     }
+ }
+ 
+-impl Store for Connection {
++struct DiskStore<'a> {
++    db: &'a Connection,
++    profile: Option<&'a Cell<ReadProfile>>,
++}
++
++impl Store for DiskStore<'_> {
+     fn query_term(&self, word: &str) -> io::Result<Option<(u32, usize)>> {
+-        self.prepare_cached("SELECT id,df FROM terms WHERE word=?")
++        self.db
++            .prepare_cached("SELECT id,df FROM terms WHERE word=?")
+             .map_err(database)?
+             .query_row([word], |row| Ok((row.get(0)?, row.get(1)?)))
+             .optional()
+@@ -340,6 +561,7 @@
+ 
+     fn dictionary(&self) -> io::Result<Vec<(u32, String, usize)>> {
+         let mut statement = self
++            .db
+             .prepare_cached("SELECT id,word,df FROM terms")
+             .map_err(database)?;
+         let rows = statement
+@@ -355,12 +577,14 @@
+         mut visitor: impl FnMut(usize, &[u8]) -> io::Result<()>,
+     ) -> io::Result<()> {
+         let mut statement = self
++            .db
+             .prepare_cached("SELECT path,checksum,data FROM payload ORDER BY path")
+             .map_err(database)?;
+         let mut rows = statement.query([]).map_err(database)?;
++        let enabled = self.profile.is_some();
++        let mut profile = ReadProfile::default();
+         for (i, source) in sources.iter().enumerate() {
+-            let row = rows
+-                .next()
++            let row = measure(enabled, &mut profile.rows_us, || rows.next())
+                 .map_err(database)?
+                 .ok_or_else(|| invalid("missing file record"))?;
+             let path = row.get_ref_unwrap(0).as_str().map_err(io::Error::other)?;
+@@ -368,15 +592,32 @@
+                 return Err(invalid("file record disagrees with manifest"));
+             }
+             if scope.contains(path) {
+-                let checksum = row.get_ref_unwrap(1).as_blob().map_err(io::Error::other)?;
+-                let bytes = row.get_ref_unwrap(2).as_blob().map_err(io::Error::other)?;
+-                verify(checksum, bytes)?;
+-                visitor(i, bytes)?;
++                let (checksum, bytes) = measure(enabled, &mut profile.rows_us, || {
++                    Ok::<_, io::Error>((
++                        row.get_ref(1)
++                            .map_err(database)?
++                            .as_blob()
++                            .map_err(io::Error::other)?,
++                        row.get_ref(2)
++                            .map_err(database)?
++                            .as_blob()
++                            .map_err(io::Error::other)?,
++                    ))
++                })?;
++                measure(enabled, &mut profile.checksum_us, || {
++                    verify(checksum, bytes)
++                })?;
++                measure(enabled, &mut profile.tf_visit_us, || visitor(i, bytes))?;
++                profile.bytes += bytes.len();
++                profile.files += 1;
+             }
+         }
+         if rows.next().map_err(database)?.is_some() {
+             return Err(invalid("unexpected file record"));
+         }
++        if let Some(record) = self.profile {
++            record.set(profile);
++        }
+         Ok(())
+     }
+ }

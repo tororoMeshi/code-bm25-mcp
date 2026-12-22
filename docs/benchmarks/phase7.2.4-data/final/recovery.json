@@ -1,0 +1,61 @@
+{
+  "failed_update": {
+    "error": {
+      "code": -32603,
+      "message": "phase723 injected update failure"
+    },
+    "database_bytes_unchanged": true,
+    "retry_matches": true
+  },
+  "concurrent_processes": {
+    "states": [
+      "delta",
+      "reused"
+    ],
+    "both_match": true
+  },
+  "sigkill": {
+    "exit_code": -9,
+    "no_partial_response": true,
+    "journal_bytes": 22267376,
+    "journal_header_hex": "d9d505f920a163d7",
+    "files_deleted_before_kill": 3072,
+    "database_bytes_restored": true,
+    "reopened": {
+      "snapshot_us": 47028,
+      "update_us": 636,
+      "read_tokenize_encode_us": 0,
+      "score_us": 9817,
+      "snippet_us": 121,
+      "commit_us": 19,
+      "source_count": 4096,
+      "documents": 24576,
+      "total_length": 5038080,
+      "retokenized": 0,
+      "written": 0,
+      "removed": 0,
+      "payload_bytes": null,
+      "dictionary_terms": null,
+      "dictionary_slots": null,
+      "state": "reused"
+    }
+  },
+  "corruption": {
+    "record_error": {
+      "code": -32603,
+      "message": "file record checksum mismatch"
+    },
+    "header_error": {
+      "code": -32603,
+      "message": "file is not a database"
+    },
+    "quarantined_generations": 2,
+    "next_requests_match": true,
+    "integrity_check": "ok"
+  },
+  "unavailable_index_path": {
+    "code": -32603,
+    "message": "Not a directory (os error 20)"
+  },
+  "usage_log_failure_matches": true
+}

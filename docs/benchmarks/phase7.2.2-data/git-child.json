@@ -1,0 +1,104 @@
+{
+  "command": [
+    "git",
+    "ls-files",
+    "--cached",
+    "--others",
+    "--exclude-standard",
+    "-z"
+  ],
+  "inputs": [
+    {
+      "fixture": {
+        "files": 8192,
+        "source_bytes": 67633080,
+        "fixture_sha256": "21ea825b9743c6454b322714735ee59f95113ce2b2464d60ff01637a2311932c",
+        "path": "group-00",
+        "changed_file": "group-00/module-00000.rs"
+      },
+      "samples": [
+        {
+          "wall_s": 0.0,
+          "user_s": 0.0,
+          "system_s": 0.0,
+          "peak_rss_kib": 5864,
+          "stdout_bytes": 204800
+        },
+        {
+          "wall_s": 0.0,
+          "user_s": 0.0,
+          "system_s": 0.0,
+          "peak_rss_kib": 5912,
+          "stdout_bytes": 204800
+        },
+        {
+          "wall_s": 0.0,
+          "user_s": 0.0,
+          "system_s": 0.0,
+          "peak_rss_kib": 5800,
+          "stdout_bytes": 204800
+        },
+        {
+          "wall_s": 0.0,
+          "user_s": 0.0,
+          "system_s": 0.0,
+          "peak_rss_kib": 5860,
+          "stdout_bytes": 204800
+        },
+        {
+          "wall_s": 0.0,
+          "user_s": 0.0,
+          "system_s": 0.0,
+          "peak_rss_kib": 5928,
+          "stdout_bytes": 204800
+        }
+      ]
+    },
+    {
+      "fixture": {
+        "files": 81920,
+        "source_bytes": 676331520,
+        "fixture_sha256": "39816b3d8c1f3cc111526d81f08f3df5e10634ae3293e3960d09c144358d6381",
+        "path": "group-00",
+        "changed_file": "group-00/module-00000.rs"
+      },
+      "samples": [
+        {
+          "wall_s": 0.04,
+          "user_s": 0.01,
+          "system_s": 0.02,
+          "peak_rss_kib": 22632,
+          "stdout_bytes": 2048000
+        },
+        {
+          "wall_s": 0.04,
+          "user_s": 0.01,
+          "system_s": 0.02,
+          "peak_rss_kib": 22568,
+          "stdout_bytes": 2048000
+        },
+        {
+          "wall_s": 0.03,
+          "user_s": 0.01,
+          "system_s": 0.02,
+          "peak_rss_kib": 22568,
+          "stdout_bytes": 2048000
+        },
+        {
+          "wall_s": 0.05,
+          "user_s": 0.0,
+          "system_s": 0.03,
+          "peak_rss_kib": 22672,
+          "stdout_bytes": 2048000
+        },
+        {
+          "wall_s": 0.04,
+          "user_s": 0.0,
+          "system_s": 0.03,
+          "peak_rss_kib": 22440,
+          "stdout_bytes": 2048000
+        }
+      ]
+    }
+  ]
+}

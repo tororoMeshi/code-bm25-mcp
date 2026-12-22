@@ -1,0 +1,52 @@
+phase72-heap built 75890 128475136 107856 128367280 0
+phase41-index sources 56 56
+phase41-index source_paths 13 13
+phase41-index files 40 40
+phase41-index path_counts 24 24
+phase41-index documents 40 40
+phase41-index body_counts 80 80
+phase41-index terms 65 65
+phase41-index term_offsets 104 104
+phase41-index sorted_ids 52 52
+phase41-index document_frequency 104 104
+phase41-shape 1 1 10 13 0 0 40 208
+phase41-token-occurrences 2621443
+phase72-stage git 1 1343599 75516 204 95 313 204
+phase72-stage snapshot_read_hash 1 8239793 16852861 16777440 16777216 16777512 16777288
+phase72-stage build_read_hash 1 6060690 16852877 16777288 72 16777288 72
+phase72-stage chunk 1 4963552 33630169 16777216 0 16777216 0
+phase72-stage tokenize 3 166337371 148449241 114819072 0 114819286 0
+phase72-stage index 6 81305045 158935317 10486076 10486076 10486756 125305594
+phase72-stage stats 2 3984 33630661 96 0 96 0
+phase72-stage score_rank 2 335 76221 128 0 128 0
+phase72-stage display_read_hash 1 3021149 16853641 16777288 72 16777288 72
+phase72-stage snippet 2 54938881 33631385 16777816 16777816 16778189 33554840
+phase72-stage release_index 1 94 75549 0 0 0 0
+phase72-heap request_end 76583 128475136 108944 128366192 0
+phase72-end
+phase72-stage git 1 1515502 76720 204 95 313 204
+phase72-stage snapshot_read_hash 1 7349555 16854065 16777440 16777216 16777512 16777288
+phase72-stage build_read_hash 0 0 0 0 0 0 0
+phase72-stage chunk 0 0 0 0 0 0 0
+phase72-stage tokenize 1 2013 76623 107 0 107 0
+phase72-stage index 0 0 0 0 0 0 0
+phase72-stage stats 1 2076 76719 96 0 96 0
+phase72-stage score_rank 2 756 76847 128 0 128 0
+phase72-stage display_read_hash 1 7247017 16854267 16777288 72 16777288 72
+phase72-stage snippet 2 59697714 33632011 16777816 16777816 16778189 33554840
+phase72-stage release_index 0 0 0 0 0 0 0
+phase72-heap request_end 77209 178688000 116688 178571312 0
+phase72-end
+phase72-stage git 1 1754514 76720 204 95 313 204
+phase72-stage snapshot_read_hash 1 2808336 16854065 16777440 16777216 16777512 16777288
+phase72-stage build_read_hash 0 0 0 0 0 0 0
+phase72-stage chunk 0 0 0 0 0 0 0
+phase72-stage tokenize 1 1237 76623 107 0 107 0
+phase72-stage index 0 0 0 0 0 0 0
+phase72-stage stats 1 2013 76719 96 0 96 0
+phase72-stage score_rank 2 1100 76847 128 0 128 0
+phase72-stage display_read_hash 1 2114282 16854267 16777288 72 16777288 72
+phase72-stage snippet 2 55161592 33632011 16777816 16777816 16778189 33554840
+phase72-stage release_index 0 0 0 0 0 0 0
+phase72-heap request_end 77209 178688000 118624 178569376 0
+phase72-end

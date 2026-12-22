@@ -246,6 +246,6 @@ impl Index {
                 }
             }
         }
-        ranking.results(root, &self.sources, terms)
+        ranking.results(root, &self.sources, terms, SourceMode::Stock)
     }
 }

@@ -1,0 +1,562 @@
+{
+  "fixture": {
+    "files": 8192,
+    "source_bytes": 67633080,
+    "fixture_sha256": "21ea825b9743c6454b322714735ee59f95113ce2b2464d60ff01637a2311932c",
+    "path": "group-00",
+    "changed_file": "group-00/module-00000.rs"
+  },
+  "runs": {
+    "stock": {
+      "initial": {
+        "startup_ms": 3.256,
+        "ready_rss_kib": 4384,
+        "idle_rss_kib": 4668,
+        "before_rss_kib": 4668,
+        "after_rss_kib": 55048,
+        "after_idle_rss_kib": 55048,
+        "peak_rss_kib": 62920,
+        "after_vmsize_kib": 319496,
+        "wall_ms": 900.945,
+        "cpu_ms": 840.0,
+        "rchar": 135493519,
+        "wchar": 210728,
+        "read_bytes": 0,
+        "write_bytes": 4096,
+        "results": 8,
+        "result_sha256": "d8febea5badc168e476155f1d57ce1236b949ed715b104d92503e892e4c980cc",
+        "kind": "initial",
+        "case": "fixed",
+        "index_state": "rebuilt",
+        "search_duration_ms": 899,
+        "smaps_kib": {
+          "Rss": 55048,
+          "Pss": 52724,
+          "Pss_Anon": 50696,
+          "Pss_File": 2028,
+          "Pss_Shmem": 0,
+          "Private_Dirty": 50696,
+          "Anonymous": 50696,
+          "Swap": 0
+        },
+        "journal_sample_peak_bytes": null
+      },
+      "trials": [
+        {
+          "advice_seconds": null,
+          "cache_before": {
+            "input": {
+              "files": 512,
+              "resident_pages": 1433,
+              "pages": 1433,
+              "page_size": 4096
+            },
+            "index": null
+          },
+          "cache_after": {
+            "input": {
+              "files": 512,
+              "resident_pages": 1433,
+              "pages": 1433,
+              "page_size": 4096
+            },
+            "index": null
+          },
+          "startup_ms": 3.082,
+          "ready_rss_kib": 4368,
+          "idle_rss_kib": 4636,
+          "before_rss_kib": 4636,
+          "after_rss_kib": 55012,
+          "after_idle_rss_kib": 55012,
+          "peak_rss_kib": 62876,
+          "after_vmsize_kib": 319496,
+          "wall_ms": 904.3,
+          "cpu_ms": 850.0,
+          "rchar": 135493519,
+          "wchar": 210728,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "d8febea5badc168e476155f1d57ce1236b949ed715b104d92503e892e4c980cc",
+          "kind": "warm_restart",
+          "case": "fixed",
+          "index_state": "rebuilt",
+          "search_duration_ms": 903,
+          "smaps_kib": {
+            "Rss": 55012,
+            "Pss": 52719,
+            "Pss_Anon": 50696,
+            "Pss_File": 2023,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 50696,
+            "Anonymous": 50696,
+            "Swap": 0
+          },
+          "journal_sample_peak_bytes": null
+        },
+        {
+          "advice_seconds": 9.48,
+          "cache_before": {
+            "input": {
+              "files": 512,
+              "resident_pages": 0,
+              "pages": 1433,
+              "page_size": 4096
+            },
+            "index": null
+          },
+          "cache_after": {
+            "input": {
+              "files": 512,
+              "resident_pages": 1433,
+              "pages": 1433,
+              "page_size": 4096
+            },
+            "index": null
+          },
+          "startup_ms": 3.489,
+          "ready_rss_kib": 4452,
+          "idle_rss_kib": 4664,
+          "before_rss_kib": 4664,
+          "after_rss_kib": 55040,
+          "after_idle_rss_kib": 55040,
+          "peak_rss_kib": 62928,
+          "after_vmsize_kib": 319496,
+          "wall_ms": 2011.795,
+          "cpu_ms": 1190.0,
+          "rchar": 135493519,
+          "wchar": 210729,
+          "read_bytes": 93949952,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "d8febea5badc168e476155f1d57ce1236b949ed715b104d92503e892e4c980cc",
+          "kind": "advised_cold_restart",
+          "case": "fixed",
+          "index_state": "rebuilt",
+          "search_duration_ms": 2011,
+          "smaps_kib": {
+            "Rss": 55040,
+            "Pss": 52721,
+            "Pss_Anon": 50696,
+            "Pss_File": 2025,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 50696,
+            "Anonymous": 50696,
+            "Swap": 0
+          },
+          "journal_sample_peak_bytes": null
+        }
+      ]
+    },
+    "memory": {
+      "initial": {
+        "startup_ms": 3.471,
+        "ready_rss_kib": 4832,
+        "idle_rss_kib": 5056,
+        "before_rss_kib": 5056,
+        "after_rss_kib": 148308,
+        "after_idle_rss_kib": 148308,
+        "peak_rss_kib": 166876,
+        "after_vmsize_kib": 419844,
+        "wall_ms": 1127.445,
+        "cpu_ms": 1060.0,
+        "rchar": 135493519,
+        "wchar": 211054,
+        "read_bytes": 0,
+        "write_bytes": 8192,
+        "results": 8,
+        "result_sha256": "d8febea5badc168e476155f1d57ce1236b949ed715b104d92503e892e4c980cc",
+        "kind": "initial",
+        "case": "fixed",
+        "index_state": "rebuilt",
+        "search_duration_ms": 1125,
+        "smaps_kib": {
+          "Rss": 148308,
+          "Pss": 144231,
+          "Pss_Anon": 143612,
+          "Pss_File": 619,
+          "Pss_Shmem": 0,
+          "Private_Dirty": 143612,
+          "Anonymous": 143612,
+          "Swap": 0
+        },
+        "journal_sample_peak_bytes": null,
+        "stages": {
+          "snapshot_us": 77166,
+          "update_us": 1042478,
+          "read_tokenize_encode_us": 1030263,
+          "score_us": 5712,
+          "snippet_us": 96,
+          "commit_us": 0,
+          "source_count": 8192,
+          "documents": 49152,
+          "total_length": 10076160,
+          "retokenized": 8192,
+          "written": 8192,
+          "removed": 0,
+          "payload_bytes": 20021256,
+          "dictionary_terms": 991391,
+          "dictionary_slots": 991391,
+          "state": "initial"
+        }
+      },
+      "trials": [
+        {
+          "advice_seconds": null,
+          "cache_before": {
+            "input": {
+              "files": 512,
+              "resident_pages": 1433,
+              "pages": 1433,
+              "page_size": 4096
+            },
+            "index": null
+          },
+          "cache_after": {
+            "input": {
+              "files": 512,
+              "resident_pages": 1433,
+              "pages": 1433,
+              "page_size": 4096
+            },
+            "index": null
+          },
+          "startup_ms": 3.233,
+          "ready_rss_kib": 4864,
+          "idle_rss_kib": 5164,
+          "before_rss_kib": 5164,
+          "after_rss_kib": 148416,
+          "after_idle_rss_kib": 148416,
+          "peak_rss_kib": 166964,
+          "after_vmsize_kib": 419844,
+          "wall_ms": 1104.364,
+          "cpu_ms": 1040.0,
+          "rchar": 135493519,
+          "wchar": 211055,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "d8febea5badc168e476155f1d57ce1236b949ed715b104d92503e892e4c980cc",
+          "kind": "warm_restart",
+          "case": "fixed",
+          "index_state": "rebuilt",
+          "search_duration_ms": 1103,
+          "smaps_kib": {
+            "Rss": 148416,
+            "Pss": 144297,
+            "Pss_Anon": 143616,
+            "Pss_File": 681,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 143616,
+            "Anonymous": 143616,
+            "Swap": 0
+          },
+          "journal_sample_peak_bytes": null,
+          "stages": {
+            "snapshot_us": 76487,
+            "update_us": 1020837,
+            "read_tokenize_encode_us": 1009182,
+            "score_us": 5824,
+            "snippet_us": 123,
+            "commit_us": 0,
+            "source_count": 8192,
+            "documents": 49152,
+            "total_length": 10076160,
+            "retokenized": 8192,
+            "written": 8192,
+            "removed": 0,
+            "payload_bytes": 20021256,
+            "dictionary_terms": 991391,
+            "dictionary_slots": 991391,
+            "state": "initial"
+          }
+        },
+        {
+          "advice_seconds": 1.822,
+          "cache_before": {
+            "input": {
+              "files": 512,
+              "resident_pages": 0,
+              "pages": 1433,
+              "page_size": 4096
+            },
+            "index": null
+          },
+          "cache_after": {
+            "input": {
+              "files": 512,
+              "resident_pages": 1433,
+              "pages": 1433,
+              "page_size": 4096
+            },
+            "index": null
+          },
+          "startup_ms": 3.461,
+          "ready_rss_kib": 4832,
+          "idle_rss_kib": 5052,
+          "before_rss_kib": 5052,
+          "after_rss_kib": 148312,
+          "after_idle_rss_kib": 148312,
+          "peak_rss_kib": 166700,
+          "after_vmsize_kib": 419844,
+          "wall_ms": 2370.226,
+          "cpu_ms": 1320.0,
+          "rchar": 135493519,
+          "wchar": 211057,
+          "read_bytes": 93949952,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "d8febea5badc168e476155f1d57ce1236b949ed715b104d92503e892e4c980cc",
+          "kind": "advised_cold_restart",
+          "case": "fixed",
+          "index_state": "rebuilt",
+          "search_duration_ms": 2369,
+          "smaps_kib": {
+            "Rss": 148312,
+            "Pss": 144237,
+            "Pss_Anon": 143620,
+            "Pss_File": 617,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 143620,
+            "Anonymous": 143620,
+            "Swap": 0
+          },
+          "journal_sample_peak_bytes": null,
+          "stages": {
+            "snapshot_us": 1287916,
+            "update_us": 1075799,
+            "read_tokenize_encode_us": 1063686,
+            "score_us": 5437,
+            "snippet_us": 189,
+            "commit_us": 0,
+            "source_count": 8192,
+            "documents": 49152,
+            "total_length": 10076160,
+            "retokenized": 8192,
+            "written": 8192,
+            "removed": 0,
+            "payload_bytes": 20021256,
+            "dictionary_terms": 991391,
+            "dictionary_slots": 991391,
+            "state": "initial"
+          }
+        }
+      ]
+    },
+    "disk": {
+      "initial": {
+        "startup_ms": 3.203,
+        "ready_rss_kib": 4712,
+        "idle_rss_kib": 4920,
+        "before_rss_kib": 4920,
+        "after_rss_kib": 11848,
+        "after_idle_rss_kib": 11848,
+        "peak_rss_kib": 12636,
+        "after_vmsize_kib": 278072,
+        "wall_ms": 3326.279,
+        "cpu_ms": 2820.0,
+        "rchar": 271906747,
+        "wchar": 158383236,
+        "read_bytes": 0,
+        "write_bytes": 78184448,
+        "results": 8,
+        "result_sha256": "d8febea5badc168e476155f1d57ce1236b949ed715b104d92503e892e4c980cc",
+        "kind": "initial",
+        "case": "fixed",
+        "index_state": "rebuilt",
+        "search_duration_ms": 3325,
+        "smaps_kib": {
+          "Rss": 11848,
+          "Pss": 7062,
+          "Pss_Anon": 6160,
+          "Pss_File": 902,
+          "Pss_Shmem": 0,
+          "Private_Dirty": 6160,
+          "Anonymous": 6160,
+          "Swap": 0
+        },
+        "journal_sample_peak_bytes": 1024,
+        "stages": {
+          "snapshot_us": 77394,
+          "update_us": 2860343,
+          "read_tokenize_encode_us": 2056637,
+          "score_us": 22924,
+          "snippet_us": 84,
+          "commit_us": 361848,
+          "source_count": 8192,
+          "documents": 49152,
+          "total_length": 10076160,
+          "retokenized": 8192,
+          "written": 8192,
+          "removed": 0,
+          "payload_bytes": null,
+          "dictionary_terms": null,
+          "dictionary_slots": null,
+          "state": "initial"
+        }
+      },
+      "trials": [
+        {
+          "advice_seconds": null,
+          "cache_before": {
+            "input": {
+              "files": 512,
+              "resident_pages": 1433,
+              "pages": 1433,
+              "page_size": 4096
+            },
+            "index": {
+              "files": 1,
+              "resident_pages": 19082,
+              "pages": 19082,
+              "page_size": 4096
+            }
+          },
+          "cache_after": {
+            "input": {
+              "files": 512,
+              "resident_pages": 1433,
+              "pages": 1433,
+              "page_size": 4096
+            },
+            "index": {
+              "files": 1,
+              "resident_pages": 19082,
+              "pages": 19082,
+              "page_size": 4096
+            }
+          },
+          "startup_ms": 3.151,
+          "ready_rss_kib": 4804,
+          "idle_rss_kib": 5048,
+          "before_rss_kib": 5048,
+          "after_rss_kib": 11000,
+          "after_idle_rss_kib": 11000,
+          "peak_rss_kib": 11472,
+          "after_vmsize_kib": 278072,
+          "wall_ms": 104.311,
+          "cpu_ms": 90.0,
+          "rchar": 89831507,
+          "wchar": 211030,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "d8febea5badc168e476155f1d57ce1236b949ed715b104d92503e892e4c980cc",
+          "kind": "warm_restart",
+          "case": "fixed",
+          "index_state": "reused",
+          "search_duration_ms": 103,
+          "smaps_kib": {
+            "Rss": 11000,
+            "Pss": 6160,
+            "Pss_Anon": 5280,
+            "Pss_File": 880,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 5280,
+            "Anonymous": 5280,
+            "Swap": 0
+          },
+          "journal_sample_peak_bytes": 0,
+          "stages": {
+            "snapshot_us": 75742,
+            "update_us": 1306,
+            "read_tokenize_encode_us": 0,
+            "score_us": 25727,
+            "snippet_us": 98,
+            "commit_us": 15,
+            "source_count": 8192,
+            "documents": 49152,
+            "total_length": 10076160,
+            "retokenized": 0,
+            "written": 0,
+            "removed": 0,
+            "payload_bytes": null,
+            "dictionary_terms": null,
+            "dictionary_slots": null,
+            "state": "reused"
+          }
+        },
+        {
+          "advice_seconds": 1.519,
+          "cache_before": {
+            "input": {
+              "files": 512,
+              "resident_pages": 0,
+              "pages": 1433,
+              "page_size": 4096
+            },
+            "index": {
+              "files": 1,
+              "resident_pages": 0,
+              "pages": 19082,
+              "page_size": 4096
+            }
+          },
+          "cache_after": {
+            "input": {
+              "files": 512,
+              "resident_pages": 1433,
+              "pages": 1433,
+              "page_size": 4096
+            },
+            "index": {
+              "files": 1,
+              "resident_pages": 19013,
+              "pages": 19082,
+              "page_size": 4096
+            }
+          },
+          "startup_ms": 3.513,
+          "ready_rss_kib": 4824,
+          "idle_rss_kib": 5028,
+          "before_rss_kib": 5028,
+          "after_rss_kib": 11068,
+          "after_idle_rss_kib": 11068,
+          "peak_rss_kib": 11524,
+          "after_vmsize_kib": 278072,
+          "wall_ms": 1689.612,
+          "cpu_ms": 340.0,
+          "rchar": 89831507,
+          "wchar": 211035,
+          "read_bytes": 171827200,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "d8febea5badc168e476155f1d57ce1236b949ed715b104d92503e892e4c980cc",
+          "kind": "advised_cold_restart",
+          "case": "fixed",
+          "index_state": "reused",
+          "search_duration_ms": 1689,
+          "smaps_kib": {
+            "Rss": 11068,
+            "Pss": 6246,
+            "Pss_Anon": 5280,
+            "Pss_File": 966,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 5280,
+            "Anonymous": 5280,
+            "Swap": 0
+          },
+          "journal_sample_peak_bytes": 0,
+          "stages": {
+            "snapshot_us": 1572107,
+            "update_us": 30631,
+            "read_tokenize_encode_us": 0,
+            "score_us": 80453,
+            "snippet_us": 124,
+            "commit_us": 24,
+            "source_count": 8192,
+            "documents": 49152,
+            "total_length": 10076160,
+            "retokenized": 0,
+            "written": 0,
+            "removed": 0,
+            "payload_bytes": null,
+            "dictionary_terms": null,
+            "dictionary_slots": null,
+            "state": "reused"
+          }
+        }
+      ]
+    }
+  }
+}

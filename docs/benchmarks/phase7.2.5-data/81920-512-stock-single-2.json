@@ -1,0 +1,178 @@
+{
+  "label": "81920-512-stock-single-2",
+  "variant": "stock",
+  "memory_max_mib": 512,
+  "cpu_max": "200000 100000",
+  "swap_max": 0,
+  "fixtures": [
+    {
+      "files": 81920,
+      "source_bytes": 676331520,
+      "fixture_sha256": "39816b3d8c1f3cc111526d81f08f3df5e10634ae3293e3960d09c144358d6381",
+      "path": "group-00",
+      "changed_file": "group-00/module-00000.rs",
+      "original_mtime_ns": 1797899656553365380,
+      "lines_per_file": [
+        120
+      ],
+      "max_file_bytes": 8280,
+      "max_line_bytes": 68
+    }
+  ],
+  "requests": [],
+  "exit_codes": [
+    -9
+  ],
+  "cold": [
+    {
+      "files": 512,
+      "resident_pages": 0,
+      "pages": 1408,
+      "page_size": 4096
+    }
+  ],
+  "started_utc": "2026-12-22T01:10:38.882891+00:00",
+  "controller_before": {
+    "current": 47247360,
+    "peak": 84168704,
+    "anon": 45281280,
+    "file": 282624,
+    "shmem": 0,
+    "kernel": 258048,
+    "slab_reclaimable": 61344,
+    "slab_unreclaimable": 9856,
+    "workingset_refault_file": 3522,
+    "pgmajfault": 11,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu": {
+      "usage_usec": 65357552,
+      "user_usec": 38940383,
+      "system_usec": 26417169,
+      "nice_usec": 0,
+      "nr_periods": 0,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "io": null
+  },
+  "search_before": {
+    "current": 0,
+    "peak": 0,
+    "anon": 0,
+    "file": 0,
+    "shmem": 0,
+    "kernel": 0,
+    "slab_reclaimable": 0,
+    "slab_unreclaimable": 0,
+    "workingset_refault_file": 0,
+    "pgmajfault": 0,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu": {
+      "usage_usec": 0,
+      "user_usec": 0,
+      "system_usec": 0,
+      "nice_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "io": null
+  },
+  "error": "server closed stdout",
+  "stderr": [
+    ""
+  ],
+  "sampled_component_peaks": {
+    "anon": 525320192,
+    "file": 500002816,
+    "kernel": 35487744,
+    "slab_reclaimable": 35240592,
+    "slab_unreclaimable": 73296
+  },
+  "sampled_journal_max_bytes": [
+    0
+  ],
+  "search_after": {
+    "current": 11272192,
+    "peak": 536870912,
+    "anon": 0,
+    "file": 172032,
+    "shmem": 0,
+    "kernel": 10870784,
+    "slab_reclaimable": 9681584,
+    "slab_unreclaimable": 26984,
+    "workingset_refault_file": 0,
+    "pgmajfault": 1,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 8647,
+      "oom": 1,
+      "oom_kill": 2,
+      "oom_group_kill": 1
+    },
+    "cpu": {
+      "usage_usec": 17365289,
+      "user_usec": 11827888,
+      "system_usec": 5537401,
+      "nice_usec": 0,
+      "nr_periods": 441,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "io": null
+  },
+  "controller_after": {
+    "current": 46202880,
+    "peak": 84168704,
+    "anon": 45322240,
+    "file": 282624,
+    "shmem": 0,
+    "kernel": 282624,
+    "slab_reclaimable": 57392,
+    "slab_unreclaimable": 36624,
+    "workingset_refault_file": 3522,
+    "pgmajfault": 11,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu": {
+      "usage_usec": 65541983,
+      "user_usec": 39073651,
+      "system_usec": 26468331,
+      "nice_usec": 0,
+      "nr_periods": 0,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "io": null
+  },
+  "finished_utc": "2026-12-22T01:11:36.647473+00:00"
+}

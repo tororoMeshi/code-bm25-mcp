@@ -1,0 +1,36 @@
+phase72-stage git 1 1425485 0 0 0 0 0
+phase72-stage snapshot_read_hash 1 9188692 0 0 0 0 0
+phase72-stage build_read_hash 1 6179864 0 0 0 0 0
+phase72-stage chunk 13108 2501708 0 0 0 0 0
+phase72-stage tokenize 13110 59187495 0 0 0 0 0
+phase72-stage index 26220 53081763 0 0 0 0 0
+phase72-stage stats 13109 417917 0 0 0 0 0
+phase72-stage score_rank 2 105372 0 0 0 0 0
+phase72-stage display_read_hash 1 2726806 0 0 0 0 0
+phase72-stage snippet 2 16199 0 0 0 0 0
+phase72-stage release_index 1 32 0 0 0 0 0
+phase72-end
+phase72-stage git 1 1744835 0 0 0 0 0
+phase72-stage snapshot_read_hash 1 3283341 0 0 0 0 0
+phase72-stage build_read_hash 0 0 0 0 0 0 0
+phase72-stage chunk 0 0 0 0 0 0 0
+phase72-stage tokenize 1 1788 0 0 0 0 0
+phase72-stage index 0 0 0 0 0 0 0
+phase72-stage stats 1 2531 0 0 0 0 0
+phase72-stage score_rank 2 111928 0 0 0 0 0
+phase72-stage display_read_hash 1 2340857 0 0 0 0 0
+phase72-stage snippet 2 17862 0 0 0 0 0
+phase72-stage release_index 0 0 0 0 0 0 0
+phase72-end
+phase72-stage git 1 1550161 0 0 0 0 0
+phase72-stage snapshot_read_hash 1 7972889 0 0 0 0 0
+phase72-stage build_read_hash 0 0 0 0 0 0 0
+phase72-stage chunk 0 0 0 0 0 0 0
+phase72-stage tokenize 1 1694 0 0 0 0 0
+phase72-stage index 0 0 0 0 0 0 0
+phase72-stage stats 1 2280 0 0 0 0 0
+phase72-stage score_rank 2 122021 0 0 0 0 0
+phase72-stage display_read_hash 1 7541281 0 0 0 0 0
+phase72-stage snippet 2 20717 0 0 0 0 0
+phase72-stage release_index 0 0 0 0 0 0 0
+phase72-end

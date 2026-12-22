@@ -1,0 +1,2185 @@
+{
+  "fixture": {
+    "files": 1,
+    "source_bytes": 16777216,
+    "fixture_sha256": "e349004c585f9bc1885f746024eabd5553cd4e6d0a1df121a65cb9c0ec6c152d",
+    "max_file_bytes": 16777216,
+    "max_line_bytes": 63,
+    "changed_file": "module-00.txt"
+  },
+  "runs": [
+    {
+      "repetition": 1,
+      "page_cache_before": {
+        "files": 1,
+        "resident_pages": 4096,
+        "pages": 4096,
+        "page_size": 4096
+      },
+      "page_cache_after": {
+        "files": 1,
+        "resident_pages": 4096,
+        "pages": 4096,
+        "page_size": 4096
+      },
+      "mode": "stock",
+      "requests": [
+        {
+          "kind": "initial",
+          "index_state": "rebuilt",
+          "search_duration_ms": 144,
+          "smaps_kib": {
+            "Rss": 24288,
+            "Pss": 21999,
+            "Pss_Anon": 19960,
+            "Pss_File": 2039,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 19960,
+            "Anonymous": 19960,
+            "Swap": 0
+          },
+          "startup_ms": 3.156,
+          "ready_rss_kib": 4444,
+          "idle_rss_kib": 4648,
+          "before_rss_kib": 4648,
+          "after_rss_kib": 24288,
+          "after_idle_rss_kib": 24288,
+          "peak_rss_kib": 24288,
+          "after_vmsize_kib": 276428,
+          "wall_ms": 145.701,
+          "cpu_ms": 130.0,
+          "rchar": 50337887,
+          "wchar": 5913,
+          "read_bytes": 0,
+          "write_bytes": 4096,
+          "results": 8,
+          "result_sha256": "5fdbe2bda5c529eefd0043f9345d85e75ce552d0042337642b45b1a0749a83ae"
+        },
+        {
+          "kind": "reuse",
+          "index_state": "reused",
+          "search_duration_ms": 18,
+          "smaps_kib": {
+            "Rss": 57120,
+            "Pss": 54831,
+            "Pss_Anon": 52792,
+            "Pss_File": 2039,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 52792,
+            "Anonymous": 52792,
+            "Swap": 0
+          },
+          "startup_ms": 3.156,
+          "ready_rss_kib": 4444,
+          "idle_rss_kib": 4648,
+          "before_rss_kib": 24288,
+          "after_rss_kib": 57120,
+          "after_idle_rss_kib": 57120,
+          "peak_rss_kib": 57120,
+          "after_vmsize_kib": 276428,
+          "wall_ms": 18.897,
+          "cpu_ms": 10.0,
+          "rchar": 33560671,
+          "wchar": 5911,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "5fdbe2bda5c529eefd0043f9345d85e75ce552d0042337642b45b1a0749a83ae"
+        },
+        {
+          "kind": "reuse",
+          "index_state": "reused",
+          "search_duration_ms": 6,
+          "smaps_kib": {
+            "Rss": 57124,
+            "Pss": 54835,
+            "Pss_Anon": 52796,
+            "Pss_File": 2039,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 52796,
+            "Anonymous": 52796,
+            "Swap": 0
+          },
+          "startup_ms": 3.156,
+          "ready_rss_kib": 4444,
+          "idle_rss_kib": 4648,
+          "before_rss_kib": 57120,
+          "after_rss_kib": 57124,
+          "after_idle_rss_kib": 57124,
+          "peak_rss_kib": 57124,
+          "after_vmsize_kib": 276428,
+          "wall_ms": 6.955,
+          "cpu_ms": 20.0,
+          "rchar": 33560671,
+          "wchar": 5910,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "5fdbe2bda5c529eefd0043f9345d85e75ce552d0042337642b45b1a0749a83ae"
+        }
+      ],
+      "diagnostic": {},
+      "exit_peak_rss_kib": 56744
+    },
+    {
+      "repetition": 1,
+      "page_cache_before": {
+        "files": 1,
+        "resident_pages": 4096,
+        "pages": 4096,
+        "page_size": 4096
+      },
+      "page_cache_after": {
+        "files": 1,
+        "resident_pages": 4096,
+        "pages": 4096,
+        "page_size": 4096
+      },
+      "mode": "time",
+      "requests": [
+        {
+          "kind": "initial",
+          "index_state": "rebuilt",
+          "search_duration_ms": 137,
+          "smaps_kib": {
+            "Rss": 24244,
+            "Pss": 21884,
+            "Pss_Anon": 19964,
+            "Pss_File": 1920,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 19964,
+            "Anonymous": 19964,
+            "Swap": 0
+          },
+          "startup_ms": 3.067,
+          "ready_rss_kib": 4360,
+          "idle_rss_kib": 4604,
+          "before_rss_kib": 4604,
+          "after_rss_kib": 24244,
+          "after_idle_rss_kib": 24244,
+          "peak_rss_kib": 24244,
+          "after_vmsize_kib": 276428,
+          "wall_ms": 138.353,
+          "cpu_ms": 120.0,
+          "rchar": 50337887,
+          "wchar": 6425,
+          "read_bytes": 0,
+          "write_bytes": 8192,
+          "results": 8,
+          "result_sha256": "5fdbe2bda5c529eefd0043f9345d85e75ce552d0042337642b45b1a0749a83ae",
+          "trace": {
+            "stages": {
+              "git": {
+                "calls": 1,
+                "ns": 1425485,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "snapshot_read_hash": {
+                "calls": 1,
+                "ns": 9188692,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "build_read_hash": {
+                "calls": 1,
+                "ns": 6179864,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "chunk": {
+                "calls": 13108,
+                "ns": 2501708,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "tokenize": {
+                "calls": 13110,
+                "ns": 59187495,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "index": {
+                "calls": 26220,
+                "ns": 53081763,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "stats": {
+                "calls": 13109,
+                "ns": 417917,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "score_rank": {
+                "calls": 2,
+                "ns": 105372,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "display_read_hash": {
+                "calls": 1,
+                "ns": 2726806,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "snippet": {
+                "calls": 2,
+                "ns": 16199,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "release_index": {
+                "calls": 1,
+                "ns": 32,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              }
+            },
+            "heap": {},
+            "index": {},
+            "resident_kib": {}
+          }
+        },
+        {
+          "kind": "reuse",
+          "index_state": "reused",
+          "search_duration_ms": 7,
+          "smaps_kib": {
+            "Rss": 24284,
+            "Pss": 21924,
+            "Pss_Anon": 20004,
+            "Pss_File": 1920,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 20004,
+            "Anonymous": 20004,
+            "Swap": 0
+          },
+          "startup_ms": 3.067,
+          "ready_rss_kib": 4360,
+          "idle_rss_kib": 4604,
+          "before_rss_kib": 24244,
+          "after_rss_kib": 24284,
+          "after_idle_rss_kib": 24284,
+          "peak_rss_kib": 24284,
+          "after_vmsize_kib": 276428,
+          "wall_ms": 8.199,
+          "cpu_ms": 10.0,
+          "rchar": 33560671,
+          "wchar": 6380,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "5fdbe2bda5c529eefd0043f9345d85e75ce552d0042337642b45b1a0749a83ae",
+          "trace": {
+            "stages": {
+              "git": {
+                "calls": 1,
+                "ns": 1744835,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "snapshot_read_hash": {
+                "calls": 1,
+                "ns": 3283341,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "build_read_hash": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "chunk": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "tokenize": {
+                "calls": 1,
+                "ns": 1788,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "index": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "stats": {
+                "calls": 1,
+                "ns": 2531,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "score_rank": {
+                "calls": 2,
+                "ns": 111928,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "display_read_hash": {
+                "calls": 1,
+                "ns": 2340857,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "snippet": {
+                "calls": 2,
+                "ns": 17862,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "release_index": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              }
+            },
+            "heap": {},
+            "index": {},
+            "resident_kib": {}
+          }
+        },
+        {
+          "kind": "reuse",
+          "index_state": "reused",
+          "search_duration_ms": 17,
+          "smaps_kib": {
+            "Rss": 57080,
+            "Pss": 54720,
+            "Pss_Anon": 52800,
+            "Pss_File": 1920,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 52800,
+            "Anonymous": 52800,
+            "Swap": 0
+          },
+          "startup_ms": 3.067,
+          "ready_rss_kib": 4360,
+          "idle_rss_kib": 4604,
+          "before_rss_kib": 24284,
+          "after_rss_kib": 57080,
+          "after_idle_rss_kib": 57080,
+          "peak_rss_kib": 57080,
+          "after_vmsize_kib": 276428,
+          "wall_ms": 17.952,
+          "cpu_ms": 10.0,
+          "rchar": 33560671,
+          "wchar": 6381,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "5fdbe2bda5c529eefd0043f9345d85e75ce552d0042337642b45b1a0749a83ae",
+          "trace": {
+            "stages": {
+              "git": {
+                "calls": 1,
+                "ns": 1550161,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "snapshot_read_hash": {
+                "calls": 1,
+                "ns": 7972889,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "build_read_hash": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "chunk": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "tokenize": {
+                "calls": 1,
+                "ns": 1694,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "index": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "stats": {
+                "calls": 1,
+                "ns": 2280,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "score_rank": {
+                "calls": 2,
+                "ns": 122021,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "display_read_hash": {
+                "calls": 1,
+                "ns": 7541281,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "snippet": {
+                "calls": 2,
+                "ns": 20717,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "release_index": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              }
+            },
+            "heap": {},
+            "index": {},
+            "resident_kib": {}
+          }
+        }
+      ],
+      "diagnostic": {},
+      "exit_peak_rss_kib": 56744
+    },
+    {
+      "repetition": 1,
+      "page_cache_before": {
+        "files": 1,
+        "resident_pages": 4096,
+        "pages": 4096,
+        "page_size": 4096
+      },
+      "page_cache_after": {
+        "files": 1,
+        "resident_pages": 4096,
+        "pages": 4096,
+        "page_size": 4096
+      },
+      "mode": "heap",
+      "requests": [
+        {
+          "kind": "initial",
+          "index_state": "rebuilt",
+          "search_duration_ms": 231,
+          "smaps_kib": {
+            "Rss": 24304,
+            "Pss": 21951,
+            "Pss_Anon": 19968,
+            "Pss_File": 1983,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 19968,
+            "Anonymous": 19968,
+            "Swap": 0
+          },
+          "startup_ms": 3.738,
+          "ready_rss_kib": 4420,
+          "idle_rss_kib": 4664,
+          "before_rss_kib": 4664,
+          "after_rss_kib": 24304,
+          "after_idle_rss_kib": 24304,
+          "peak_rss_kib": 24304,
+          "after_vmsize_kib": 276492,
+          "wall_ms": 232.647,
+          "cpu_ms": 210.0,
+          "rchar": 50337887,
+          "wchar": 7152,
+          "read_bytes": 0,
+          "write_bytes": 8192,
+          "results": 8,
+          "result_sha256": "5fdbe2bda5c529eefd0043f9345d85e75ce552d0042337642b45b1a0749a83ae",
+          "trace": {
+            "stages": {
+              "git": {
+                "calls": 1,
+                "ns": 1784366,
+                "peak_live_bytes": 75518,
+                "peak_growth_bytes": 205,
+                "peak_above_endpoints_bytes": 96,
+                "allocation_growth_bytes": 314,
+                "allocation_free_bytes": 205
+              },
+              "snapshot_read_hash": {
+                "calls": 1,
+                "ns": 63296858,
+                "peak_live_bytes": 16852862,
+                "peak_growth_bytes": 16777440,
+                "peak_above_endpoints_bytes": 16777216,
+                "allocation_growth_bytes": 16777514,
+                "allocation_free_bytes": 16777290
+              },
+              "build_read_hash": {
+                "calls": 1,
+                "ns": 6334225,
+                "peak_live_bytes": 16852880,
+                "peak_growth_bytes": 16777290,
+                "peak_above_endpoints_bytes": 74,
+                "allocation_growth_bytes": 16777290,
+                "allocation_free_bytes": 74
+              },
+              "chunk": {
+                "calls": 13108,
+                "ns": 2656487,
+                "peak_live_bytes": 18559270,
+                "peak_growth_bytes": 2016,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 2016,
+                "allocation_free_bytes": 0
+              },
+              "tokenize": {
+                "calls": 13110,
+                "ns": 86590003,
+                "peak_live_bytes": 18566494,
+                "peak_growth_bytes": 7224,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 94686934,
+                "allocation_free_bytes": 0
+              },
+              "index": {
+                "calls": 26220,
+                "ns": 64817571,
+                "peak_live_bytes": 19608006,
+                "peak_growth_bytes": 1046984,
+                "peak_above_endpoints_bytes": 1116,
+                "allocation_growth_bytes": 13238980,
+                "allocation_free_bytes": 106352626
+              },
+              "stats": {
+                "calls": 13109,
+                "ns": 384678,
+                "peak_live_bytes": 19607846,
+                "peak_growth_bytes": 96,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 96,
+                "allocation_free_bytes": 0
+              },
+              "score_rank": {
+                "calls": 2,
+                "ns": 101529,
+                "peak_live_bytes": 1649190,
+                "peak_growth_bytes": 256,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 256,
+                "allocation_free_bytes": 0
+              },
+              "display_read_hash": {
+                "calls": 1,
+                "ns": 2517394,
+                "peak_live_bytes": 18426948,
+                "peak_growth_bytes": 16777290,
+                "peak_above_endpoints_bytes": 74,
+                "allocation_growth_bytes": 16777290,
+                "allocation_free_bytes": 74
+              },
+              "snippet": {
+                "calls": 2,
+                "ns": 16821,
+                "peak_live_bytes": 18432953,
+                "peak_growth_bytes": 6079,
+                "peak_above_endpoints_bytes": 6079,
+                "allocation_growth_bytes": 21012,
+                "allocation_free_bytes": 16792940
+              },
+              "release_index": {
+                "calls": 1,
+                "ns": 105,
+                "peak_live_bytes": 75550,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              }
+            },
+            "heap": {
+              "built": {
+                "live_bytes": 1648731,
+                "arena_bytes": 21757952,
+                "arena_used_bytes": 1699232,
+                "arena_free_bytes": 20058720,
+                "mmap_bytes": 0
+              },
+              "request_end": {
+                "live_bytes": 1654275,
+                "arena_bytes": 21757952,
+                "arena_used_bytes": 1712352,
+                "arena_free_bytes": 20045600,
+                "mmap_bytes": 0
+              }
+            },
+            "index": {
+              "sources": {
+                "used_bytes": 56,
+                "capacity_bytes": 56
+              },
+              "source_paths": {
+                "used_bytes": 13,
+                "capacity_bytes": 13
+              },
+              "files": {
+                "used_bytes": 40,
+                "capacity_bytes": 40
+              },
+              "path_counts": {
+                "used_bytes": 24,
+                "capacity_bytes": 24
+              },
+              "documents": {
+                "used_bytes": 524320,
+                "capacity_bytes": 524320
+              },
+              "body_counts": {
+                "used_bytes": 1048640,
+                "capacity_bytes": 1048640
+              },
+              "terms": {
+                "used_bytes": 65,
+                "capacity_bytes": 65
+              },
+              "term_offsets": {
+                "used_bytes": 104,
+                "capacity_bytes": 104
+              },
+              "sorted_ids": {
+                "used_bytes": 52,
+                "capacity_bytes": 52
+              },
+              "document_frequency": {
+                "used_bytes": 104,
+                "capacity_bytes": 104
+              }
+            },
+            "resident_kib": {},
+            "shape": {
+              "sources": 1,
+              "documents": 13108,
+              "body_pairs": 131080,
+              "terms": 13,
+              "unused1": 0,
+              "unused2": 0,
+              "document_struct_bytes": 40,
+              "index_struct_bytes": 208
+            },
+            "token_occurrences": 2660764
+          }
+        },
+        {
+          "kind": "reuse",
+          "index_state": "reused",
+          "search_duration_ms": 79,
+          "smaps_kib": {
+            "Rss": 57104,
+            "Pss": 54751,
+            "Pss_Anon": 52768,
+            "Pss_File": 1983,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 52768,
+            "Anonymous": 52768,
+            "Swap": 0
+          },
+          "startup_ms": 3.738,
+          "ready_rss_kib": 4420,
+          "idle_rss_kib": 4664,
+          "before_rss_kib": 24304,
+          "after_rss_kib": 57104,
+          "after_idle_rss_kib": 57104,
+          "peak_rss_kib": 57104,
+          "after_vmsize_kib": 276492,
+          "wall_ms": 80.015,
+          "cpu_ms": 80.0,
+          "rchar": 33560671,
+          "wchar": 6566,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "5fdbe2bda5c529eefd0043f9345d85e75ce552d0042337642b45b1a0749a83ae",
+          "trace": {
+            "stages": {
+              "git": {
+                "calls": 1,
+                "ns": 1430929,
+                "peak_live_bytes": 1654550,
+                "peak_growth_bytes": 205,
+                "peak_above_endpoints_bytes": 96,
+                "allocation_growth_bytes": 314,
+                "allocation_free_bytes": 205
+              },
+              "snapshot_read_hash": {
+                "calls": 1,
+                "ns": 69894904,
+                "peak_live_bytes": 18431894,
+                "peak_growth_bytes": 16777440,
+                "peak_above_endpoints_bytes": 16777216,
+                "allocation_growth_bytes": 16777514,
+                "allocation_free_bytes": 16777290
+              },
+              "build_read_hash": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "chunk": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "tokenize": {
+                "calls": 1,
+                "ns": 2115,
+                "peak_live_bytes": 1654452,
+                "peak_growth_bytes": 107,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 107,
+                "allocation_free_bytes": 0
+              },
+              "index": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "stats": {
+                "calls": 1,
+                "ns": 2723,
+                "peak_live_bytes": 1654548,
+                "peak_growth_bytes": 96,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 96,
+                "allocation_free_bytes": 0
+              },
+              "score_rank": {
+                "calls": 2,
+                "ns": 107970,
+                "peak_live_bytes": 1654804,
+                "peak_growth_bytes": 256,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 256,
+                "allocation_free_bytes": 0
+              },
+              "display_read_hash": {
+                "calls": 1,
+                "ns": 7619732,
+                "peak_live_bytes": 18432562,
+                "peak_growth_bytes": 16777290,
+                "peak_above_endpoints_bytes": 74,
+                "allocation_growth_bytes": 16777290,
+                "allocation_free_bytes": 74
+              },
+              "snippet": {
+                "calls": 2,
+                "ns": 20645,
+                "peak_live_bytes": 18438567,
+                "peak_growth_bytes": 6079,
+                "peak_above_endpoints_bytes": 6079,
+                "allocation_growth_bytes": 21012,
+                "allocation_free_bytes": 16792940
+              },
+              "release_index": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              }
+            },
+            "heap": {
+              "request_end": {
+                "live_bytes": 1659889,
+                "arena_bytes": 55193600,
+                "arena_used_bytes": 1738224,
+                "arena_free_bytes": 53455376,
+                "mmap_bytes": 0
+              }
+            },
+            "index": {},
+            "resident_kib": {}
+          }
+        },
+        {
+          "kind": "reuse",
+          "index_state": "reused",
+          "search_duration_ms": 6,
+          "smaps_kib": {
+            "Rss": 57136,
+            "Pss": 54783,
+            "Pss_Anon": 52800,
+            "Pss_File": 1983,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 52800,
+            "Anonymous": 52800,
+            "Swap": 0
+          },
+          "startup_ms": 3.738,
+          "ready_rss_kib": 4420,
+          "idle_rss_kib": 4664,
+          "before_rss_kib": 57104,
+          "after_rss_kib": 57136,
+          "after_idle_rss_kib": 57136,
+          "peak_rss_kib": 57136,
+          "after_vmsize_kib": 276492,
+          "wall_ms": 7.393,
+          "cpu_ms": 0.0,
+          "rchar": 33560671,
+          "wchar": 6564,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "5fdbe2bda5c529eefd0043f9345d85e75ce552d0042337642b45b1a0749a83ae",
+          "trace": {
+            "stages": {
+              "git": {
+                "calls": 1,
+                "ns": 1496872,
+                "peak_live_bytes": 1654550,
+                "peak_growth_bytes": 205,
+                "peak_above_endpoints_bytes": 96,
+                "allocation_growth_bytes": 314,
+                "allocation_free_bytes": 205
+              },
+              "snapshot_read_hash": {
+                "calls": 1,
+                "ns": 2954160,
+                "peak_live_bytes": 18431894,
+                "peak_growth_bytes": 16777440,
+                "peak_above_endpoints_bytes": 16777216,
+                "allocation_growth_bytes": 16777514,
+                "allocation_free_bytes": 16777290
+              },
+              "build_read_hash": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "chunk": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "tokenize": {
+                "calls": 1,
+                "ns": 1582,
+                "peak_live_bytes": 1654452,
+                "peak_growth_bytes": 107,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 107,
+                "allocation_free_bytes": 0
+              },
+              "index": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "stats": {
+                "calls": 1,
+                "ns": 1687,
+                "peak_live_bytes": 1654548,
+                "peak_growth_bytes": 96,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 96,
+                "allocation_free_bytes": 0
+              },
+              "score_rank": {
+                "calls": 2,
+                "ns": 111407,
+                "peak_live_bytes": 1654804,
+                "peak_growth_bytes": 256,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 256,
+                "allocation_free_bytes": 0
+              },
+              "display_read_hash": {
+                "calls": 1,
+                "ns": 2097586,
+                "peak_live_bytes": 18432562,
+                "peak_growth_bytes": 16777290,
+                "peak_above_endpoints_bytes": 74,
+                "allocation_growth_bytes": 16777290,
+                "allocation_free_bytes": 74
+              },
+              "snippet": {
+                "calls": 2,
+                "ns": 17420,
+                "peak_live_bytes": 18438567,
+                "peak_growth_bytes": 6079,
+                "peak_above_endpoints_bytes": 6079,
+                "allocation_growth_bytes": 21012,
+                "allocation_free_bytes": 16792940
+              },
+              "release_index": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              }
+            },
+            "heap": {
+              "request_end": {
+                "live_bytes": 1659889,
+                "arena_bytes": 55193600,
+                "arena_used_bytes": 1745232,
+                "arena_free_bytes": 53448368,
+                "mmap_bytes": 0
+              }
+            },
+            "index": {},
+            "resident_kib": {}
+          }
+        }
+      ],
+      "diagnostic": {},
+      "exit_peak_rss_kib": 56748
+    },
+    {
+      "repetition": 2,
+      "page_cache_before": {
+        "files": 1,
+        "resident_pages": 4096,
+        "pages": 4096,
+        "page_size": 4096
+      },
+      "page_cache_after": {
+        "files": 1,
+        "resident_pages": 4096,
+        "pages": 4096,
+        "page_size": 4096
+      },
+      "mode": "heap",
+      "requests": [
+        {
+          "kind": "initial",
+          "index_state": "rebuilt",
+          "search_duration_ms": 176,
+          "smaps_kib": {
+            "Rss": 24360,
+            "Pss": 22056,
+            "Pss_Anon": 19964,
+            "Pss_File": 2092,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 19964,
+            "Anonymous": 19964,
+            "Swap": 0
+          },
+          "startup_ms": 3.229,
+          "ready_rss_kib": 4432,
+          "idle_rss_kib": 4724,
+          "before_rss_kib": 4724,
+          "after_rss_kib": 24360,
+          "after_idle_rss_kib": 24360,
+          "peak_rss_kib": 24360,
+          "after_vmsize_kib": 276492,
+          "wall_ms": 178.246,
+          "cpu_ms": 160.0,
+          "rchar": 50337887,
+          "wchar": 7150,
+          "read_bytes": 0,
+          "write_bytes": 8192,
+          "results": 8,
+          "result_sha256": "5fdbe2bda5c529eefd0043f9345d85e75ce552d0042337642b45b1a0749a83ae",
+          "trace": {
+            "stages": {
+              "git": {
+                "calls": 1,
+                "ns": 1417663,
+                "peak_live_bytes": 75518,
+                "peak_growth_bytes": 205,
+                "peak_above_endpoints_bytes": 96,
+                "allocation_growth_bytes": 314,
+                "allocation_free_bytes": 205
+              },
+              "snapshot_read_hash": {
+                "calls": 1,
+                "ns": 8637959,
+                "peak_live_bytes": 16852862,
+                "peak_growth_bytes": 16777440,
+                "peak_above_endpoints_bytes": 16777216,
+                "allocation_growth_bytes": 16777514,
+                "allocation_free_bytes": 16777290
+              },
+              "build_read_hash": {
+                "calls": 1,
+                "ns": 6402708,
+                "peak_live_bytes": 16852880,
+                "peak_growth_bytes": 16777290,
+                "peak_above_endpoints_bytes": 74,
+                "allocation_growth_bytes": 16777290,
+                "allocation_free_bytes": 74
+              },
+              "chunk": {
+                "calls": 13108,
+                "ns": 2747941,
+                "peak_live_bytes": 18559270,
+                "peak_growth_bytes": 2016,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 2016,
+                "allocation_free_bytes": 0
+              },
+              "tokenize": {
+                "calls": 13110,
+                "ns": 86532645,
+                "peak_live_bytes": 18566494,
+                "peak_growth_bytes": 7224,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 94686934,
+                "allocation_free_bytes": 0
+              },
+              "index": {
+                "calls": 26220,
+                "ns": 65063171,
+                "peak_live_bytes": 19608006,
+                "peak_growth_bytes": 1046984,
+                "peak_above_endpoints_bytes": 1116,
+                "allocation_growth_bytes": 13238980,
+                "allocation_free_bytes": 106352626
+              },
+              "stats": {
+                "calls": 13109,
+                "ns": 375541,
+                "peak_live_bytes": 19607846,
+                "peak_growth_bytes": 96,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 96,
+                "allocation_free_bytes": 0
+              },
+              "score_rank": {
+                "calls": 2,
+                "ns": 139740,
+                "peak_live_bytes": 1649190,
+                "peak_growth_bytes": 256,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 256,
+                "allocation_free_bytes": 0
+              },
+              "display_read_hash": {
+                "calls": 1,
+                "ns": 2552399,
+                "peak_live_bytes": 18426948,
+                "peak_growth_bytes": 16777290,
+                "peak_above_endpoints_bytes": 74,
+                "allocation_growth_bytes": 16777290,
+                "allocation_free_bytes": 74
+              },
+              "snippet": {
+                "calls": 2,
+                "ns": 16938,
+                "peak_live_bytes": 18432953,
+                "peak_growth_bytes": 6079,
+                "peak_above_endpoints_bytes": 6079,
+                "allocation_growth_bytes": 21012,
+                "allocation_free_bytes": 16792940
+              },
+              "release_index": {
+                "calls": 1,
+                "ns": 94,
+                "peak_live_bytes": 75550,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              }
+            },
+            "heap": {
+              "built": {
+                "live_bytes": 1648731,
+                "arena_bytes": 21757952,
+                "arena_used_bytes": 1699232,
+                "arena_free_bytes": 20058720,
+                "mmap_bytes": 0
+              },
+              "request_end": {
+                "live_bytes": 1654275,
+                "arena_bytes": 21757952,
+                "arena_used_bytes": 1712352,
+                "arena_free_bytes": 20045600,
+                "mmap_bytes": 0
+              }
+            },
+            "index": {
+              "sources": {
+                "used_bytes": 56,
+                "capacity_bytes": 56
+              },
+              "source_paths": {
+                "used_bytes": 13,
+                "capacity_bytes": 13
+              },
+              "files": {
+                "used_bytes": 40,
+                "capacity_bytes": 40
+              },
+              "path_counts": {
+                "used_bytes": 24,
+                "capacity_bytes": 24
+              },
+              "documents": {
+                "used_bytes": 524320,
+                "capacity_bytes": 524320
+              },
+              "body_counts": {
+                "used_bytes": 1048640,
+                "capacity_bytes": 1048640
+              },
+              "terms": {
+                "used_bytes": 65,
+                "capacity_bytes": 65
+              },
+              "term_offsets": {
+                "used_bytes": 104,
+                "capacity_bytes": 104
+              },
+              "sorted_ids": {
+                "used_bytes": 52,
+                "capacity_bytes": 52
+              },
+              "document_frequency": {
+                "used_bytes": 104,
+                "capacity_bytes": 104
+              }
+            },
+            "resident_kib": {},
+            "shape": {
+              "sources": 1,
+              "documents": 13108,
+              "body_pairs": 131080,
+              "terms": 13,
+              "unused1": 0,
+              "unused2": 0,
+              "document_struct_bytes": 40,
+              "index_struct_bytes": 208
+            },
+            "token_occurrences": 2660764
+          }
+        },
+        {
+          "kind": "reuse",
+          "index_state": "reused",
+          "search_duration_ms": 18,
+          "smaps_kib": {
+            "Rss": 57192,
+            "Pss": 54888,
+            "Pss_Anon": 52796,
+            "Pss_File": 2092,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 52796,
+            "Anonymous": 52796,
+            "Swap": 0
+          },
+          "startup_ms": 3.229,
+          "ready_rss_kib": 4432,
+          "idle_rss_kib": 4724,
+          "before_rss_kib": 24360,
+          "after_rss_kib": 57192,
+          "after_idle_rss_kib": 57192,
+          "peak_rss_kib": 57192,
+          "after_vmsize_kib": 276492,
+          "wall_ms": 18.888,
+          "cpu_ms": 20.0,
+          "rchar": 33560671,
+          "wchar": 6565,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "5fdbe2bda5c529eefd0043f9345d85e75ce552d0042337642b45b1a0749a83ae",
+          "trace": {
+            "stages": {
+              "git": {
+                "calls": 1,
+                "ns": 1382185,
+                "peak_live_bytes": 1654550,
+                "peak_growth_bytes": 205,
+                "peak_above_endpoints_bytes": 96,
+                "allocation_growth_bytes": 314,
+                "allocation_free_bytes": 205
+              },
+              "snapshot_read_hash": {
+                "calls": 1,
+                "ns": 8626785,
+                "peak_live_bytes": 18431894,
+                "peak_growth_bytes": 16777440,
+                "peak_above_endpoints_bytes": 16777216,
+                "allocation_growth_bytes": 16777514,
+                "allocation_free_bytes": 16777290
+              },
+              "build_read_hash": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "chunk": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "tokenize": {
+                "calls": 1,
+                "ns": 2043,
+                "peak_live_bytes": 1654452,
+                "peak_growth_bytes": 107,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 107,
+                "allocation_free_bytes": 0
+              },
+              "index": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "stats": {
+                "calls": 1,
+                "ns": 3394,
+                "peak_live_bytes": 1654548,
+                "peak_growth_bytes": 96,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 96,
+                "allocation_free_bytes": 0
+              },
+              "score_rank": {
+                "calls": 2,
+                "ns": 110234,
+                "peak_live_bytes": 1654804,
+                "peak_growth_bytes": 256,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 256,
+                "allocation_free_bytes": 0
+              },
+              "display_read_hash": {
+                "calls": 1,
+                "ns": 7994981,
+                "peak_live_bytes": 18432562,
+                "peak_growth_bytes": 16777290,
+                "peak_above_endpoints_bytes": 74,
+                "allocation_growth_bytes": 16777290,
+                "allocation_free_bytes": 74
+              },
+              "snippet": {
+                "calls": 2,
+                "ns": 22771,
+                "peak_live_bytes": 18438567,
+                "peak_growth_bytes": 6079,
+                "peak_above_endpoints_bytes": 6079,
+                "allocation_growth_bytes": 21012,
+                "allocation_free_bytes": 16792940
+              },
+              "release_index": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              }
+            },
+            "heap": {
+              "request_end": {
+                "live_bytes": 1659889,
+                "arena_bytes": 55193600,
+                "arena_used_bytes": 1741776,
+                "arena_free_bytes": 53451824,
+                "mmap_bytes": 0
+              }
+            },
+            "index": {},
+            "resident_kib": {}
+          }
+        },
+        {
+          "kind": "reuse",
+          "index_state": "reused",
+          "search_duration_ms": 6,
+          "smaps_kib": {
+            "Rss": 57196,
+            "Pss": 54892,
+            "Pss_Anon": 52800,
+            "Pss_File": 2092,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 52800,
+            "Anonymous": 52800,
+            "Swap": 0
+          },
+          "startup_ms": 3.229,
+          "ready_rss_kib": 4432,
+          "idle_rss_kib": 4724,
+          "before_rss_kib": 57192,
+          "after_rss_kib": 57196,
+          "after_idle_rss_kib": 57196,
+          "peak_rss_kib": 57196,
+          "after_vmsize_kib": 276492,
+          "wall_ms": 7.229,
+          "cpu_ms": 10.0,
+          "rchar": 33560671,
+          "wchar": 6564,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "5fdbe2bda5c529eefd0043f9345d85e75ce552d0042337642b45b1a0749a83ae",
+          "trace": {
+            "stages": {
+              "git": {
+                "calls": 1,
+                "ns": 1368187,
+                "peak_live_bytes": 1654550,
+                "peak_growth_bytes": 205,
+                "peak_above_endpoints_bytes": 96,
+                "allocation_growth_bytes": 314,
+                "allocation_free_bytes": 205
+              },
+              "snapshot_read_hash": {
+                "calls": 1,
+                "ns": 2961702,
+                "peak_live_bytes": 18431894,
+                "peak_growth_bytes": 16777440,
+                "peak_above_endpoints_bytes": 16777216,
+                "allocation_growth_bytes": 16777514,
+                "allocation_free_bytes": 16777290
+              },
+              "build_read_hash": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "chunk": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "tokenize": {
+                "calls": 1,
+                "ns": 1467,
+                "peak_live_bytes": 1654452,
+                "peak_growth_bytes": 107,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 107,
+                "allocation_free_bytes": 0
+              },
+              "index": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "stats": {
+                "calls": 1,
+                "ns": 2252,
+                "peak_live_bytes": 1654548,
+                "peak_growth_bytes": 96,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 96,
+                "allocation_free_bytes": 0
+              },
+              "score_rank": {
+                "calls": 2,
+                "ns": 108882,
+                "peak_live_bytes": 1654804,
+                "peak_growth_bytes": 256,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 256,
+                "allocation_free_bytes": 0
+              },
+              "display_read_hash": {
+                "calls": 1,
+                "ns": 2031271,
+                "peak_live_bytes": 18432562,
+                "peak_growth_bytes": 16777290,
+                "peak_above_endpoints_bytes": 74,
+                "allocation_growth_bytes": 16777290,
+                "allocation_free_bytes": 74
+              },
+              "snippet": {
+                "calls": 2,
+                "ns": 14959,
+                "peak_live_bytes": 18438567,
+                "peak_growth_bytes": 6079,
+                "peak_above_endpoints_bytes": 6079,
+                "allocation_growth_bytes": 21012,
+                "allocation_free_bytes": 16792940
+              },
+              "release_index": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              }
+            },
+            "heap": {
+              "request_end": {
+                "live_bytes": 1659889,
+                "arena_bytes": 55193600,
+                "arena_used_bytes": 1747936,
+                "arena_free_bytes": 53445664,
+                "mmap_bytes": 0
+              }
+            },
+            "index": {},
+            "resident_kib": {}
+          }
+        }
+      ],
+      "diagnostic": {},
+      "exit_peak_rss_kib": 57040
+    },
+    {
+      "repetition": 2,
+      "page_cache_before": {
+        "files": 1,
+        "resident_pages": 4096,
+        "pages": 4096,
+        "page_size": 4096
+      },
+      "page_cache_after": {
+        "files": 1,
+        "resident_pages": 4096,
+        "pages": 4096,
+        "page_size": 4096
+      },
+      "mode": "time",
+      "requests": [
+        {
+          "kind": "initial",
+          "index_state": "rebuilt",
+          "search_duration_ms": 140,
+          "smaps_kib": {
+            "Rss": 24168,
+            "Pss": 21872,
+            "Pss_Anon": 19960,
+            "Pss_File": 1912,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 19960,
+            "Anonymous": 19960,
+            "Swap": 0
+          },
+          "startup_ms": 3.112,
+          "ready_rss_kib": 4320,
+          "idle_rss_kib": 4528,
+          "before_rss_kib": 4528,
+          "after_rss_kib": 24168,
+          "after_idle_rss_kib": 24168,
+          "peak_rss_kib": 24168,
+          "after_vmsize_kib": 276428,
+          "wall_ms": 143.42,
+          "cpu_ms": 130.0,
+          "rchar": 50337887,
+          "wchar": 6426,
+          "read_bytes": 0,
+          "write_bytes": 8192,
+          "results": 8,
+          "result_sha256": "5fdbe2bda5c529eefd0043f9345d85e75ce552d0042337642b45b1a0749a83ae",
+          "trace": {
+            "stages": {
+              "git": {
+                "calls": 1,
+                "ns": 1673205,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "snapshot_read_hash": {
+                "calls": 1,
+                "ns": 8952855,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "build_read_hash": {
+                "calls": 1,
+                "ns": 6694381,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "chunk": {
+                "calls": 13108,
+                "ns": 2614241,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "tokenize": {
+                "calls": 13110,
+                "ns": 60322024,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "index": {
+                "calls": 26220,
+                "ns": 54470296,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "stats": {
+                "calls": 13109,
+                "ns": 427639,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "score_rank": {
+                "calls": 2,
+                "ns": 105205,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "display_read_hash": {
+                "calls": 1,
+                "ns": 2574574,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "snippet": {
+                "calls": 2,
+                "ns": 17011,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "release_index": {
+                "calls": 1,
+                "ns": 220,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              }
+            },
+            "heap": {},
+            "index": {},
+            "resident_kib": {}
+          }
+        },
+        {
+          "kind": "reuse",
+          "index_state": "reused",
+          "search_duration_ms": 17,
+          "smaps_kib": {
+            "Rss": 57000,
+            "Pss": 54704,
+            "Pss_Anon": 52792,
+            "Pss_File": 1912,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 52792,
+            "Anonymous": 52792,
+            "Swap": 0
+          },
+          "startup_ms": 3.112,
+          "ready_rss_kib": 4320,
+          "idle_rss_kib": 4528,
+          "before_rss_kib": 24168,
+          "after_rss_kib": 57000,
+          "after_idle_rss_kib": 57000,
+          "peak_rss_kib": 57000,
+          "after_vmsize_kib": 276428,
+          "wall_ms": 18.448,
+          "cpu_ms": 10.0,
+          "rchar": 33560671,
+          "wchar": 6381,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "5fdbe2bda5c529eefd0043f9345d85e75ce552d0042337642b45b1a0749a83ae",
+          "trace": {
+            "stages": {
+              "git": {
+                "calls": 1,
+                "ns": 1423776,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "snapshot_read_hash": {
+                "calls": 1,
+                "ns": 8136178,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "build_read_hash": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "chunk": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "tokenize": {
+                "calls": 1,
+                "ns": 1686,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "index": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "stats": {
+                "calls": 1,
+                "ns": 3299,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "score_rank": {
+                "calls": 2,
+                "ns": 116687,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "display_read_hash": {
+                "calls": 1,
+                "ns": 7990865,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "snippet": {
+                "calls": 2,
+                "ns": 22311,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "release_index": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              }
+            },
+            "heap": {},
+            "index": {},
+            "resident_kib": {}
+          }
+        },
+        {
+          "kind": "reuse",
+          "index_state": "reused",
+          "search_duration_ms": 8,
+          "smaps_kib": {
+            "Rss": 57004,
+            "Pss": 54708,
+            "Pss_Anon": 52796,
+            "Pss_File": 1912,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 52796,
+            "Anonymous": 52796,
+            "Swap": 0
+          },
+          "startup_ms": 3.112,
+          "ready_rss_kib": 4320,
+          "idle_rss_kib": 4528,
+          "before_rss_kib": 57000,
+          "after_rss_kib": 57004,
+          "after_idle_rss_kib": 57004,
+          "peak_rss_kib": 57004,
+          "after_vmsize_kib": 276428,
+          "wall_ms": 8.478,
+          "cpu_ms": 10.0,
+          "rchar": 33560671,
+          "wchar": 6380,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "5fdbe2bda5c529eefd0043f9345d85e75ce552d0042337642b45b1a0749a83ae",
+          "trace": {
+            "stages": {
+              "git": {
+                "calls": 1,
+                "ns": 1559546,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "snapshot_read_hash": {
+                "calls": 1,
+                "ns": 3575844,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "build_read_hash": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "chunk": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "tokenize": {
+                "calls": 1,
+                "ns": 2451,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "index": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "stats": {
+                "calls": 1,
+                "ns": 3059,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "score_rank": {
+                "calls": 2,
+                "ns": 116990,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "display_read_hash": {
+                "calls": 1,
+                "ns": 2470719,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "snippet": {
+                "calls": 2,
+                "ns": 20342,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              },
+              "release_index": {
+                "calls": 0,
+                "ns": 0,
+                "peak_live_bytes": 0,
+                "peak_growth_bytes": 0,
+                "peak_above_endpoints_bytes": 0,
+                "allocation_growth_bytes": 0,
+                "allocation_free_bytes": 0
+              }
+            },
+            "heap": {},
+            "index": {},
+            "resident_kib": {}
+          }
+        }
+      ],
+      "diagnostic": {},
+      "exit_peak_rss_kib": 56840
+    },
+    {
+      "repetition": 2,
+      "page_cache_before": {
+        "files": 1,
+        "resident_pages": 4096,
+        "pages": 4096,
+        "page_size": 4096
+      },
+      "page_cache_after": {
+        "files": 1,
+        "resident_pages": 4096,
+        "pages": 4096,
+        "page_size": 4096
+      },
+      "mode": "stock",
+      "requests": [
+        {
+          "kind": "initial",
+          "index_state": "rebuilt",
+          "search_duration_ms": 138,
+          "smaps_kib": {
+            "Rss": 24320,
+            "Pss": 22016,
+            "Pss_Anon": 19964,
+            "Pss_File": 2052,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 19964,
+            "Anonymous": 19964,
+            "Swap": 0
+          },
+          "startup_ms": 3.101,
+          "ready_rss_kib": 4456,
+          "idle_rss_kib": 4680,
+          "before_rss_kib": 4680,
+          "after_rss_kib": 24320,
+          "after_idle_rss_kib": 24320,
+          "peak_rss_kib": 24320,
+          "after_vmsize_kib": 276428,
+          "wall_ms": 140.191,
+          "cpu_ms": 130.0,
+          "rchar": 50337887,
+          "wchar": 5913,
+          "read_bytes": 0,
+          "write_bytes": 4096,
+          "results": 8,
+          "result_sha256": "5fdbe2bda5c529eefd0043f9345d85e75ce552d0042337642b45b1a0749a83ae"
+        },
+        {
+          "kind": "reuse",
+          "index_state": "reused",
+          "search_duration_ms": 7,
+          "smaps_kib": {
+            "Rss": 24360,
+            "Pss": 22056,
+            "Pss_Anon": 20004,
+            "Pss_File": 2052,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 20004,
+            "Anonymous": 20004,
+            "Swap": 0
+          },
+          "startup_ms": 3.101,
+          "ready_rss_kib": 4456,
+          "idle_rss_kib": 4680,
+          "before_rss_kib": 24320,
+          "after_rss_kib": 24360,
+          "after_idle_rss_kib": 24360,
+          "peak_rss_kib": 24360,
+          "after_vmsize_kib": 276428,
+          "wall_ms": 7.518,
+          "cpu_ms": 0.0,
+          "rchar": 33560671,
+          "wchar": 5910,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "5fdbe2bda5c529eefd0043f9345d85e75ce552d0042337642b45b1a0749a83ae"
+        },
+        {
+          "kind": "reuse",
+          "index_state": "reused",
+          "search_duration_ms": 16,
+          "smaps_kib": {
+            "Rss": 57156,
+            "Pss": 54852,
+            "Pss_Anon": 52800,
+            "Pss_File": 2052,
+            "Pss_Shmem": 0,
+            "Private_Dirty": 52800,
+            "Anonymous": 52800,
+            "Swap": 0
+          },
+          "startup_ms": 3.101,
+          "ready_rss_kib": 4456,
+          "idle_rss_kib": 4680,
+          "before_rss_kib": 24360,
+          "after_rss_kib": 57156,
+          "after_idle_rss_kib": 57156,
+          "peak_rss_kib": 57156,
+          "after_vmsize_kib": 276428,
+          "wall_ms": 16.629,
+          "cpu_ms": 10.0,
+          "rchar": 33560671,
+          "wchar": 5911,
+          "read_bytes": 0,
+          "write_bytes": 0,
+          "results": 8,
+          "result_sha256": "5fdbe2bda5c529eefd0043f9345d85e75ce552d0042337642b45b1a0749a83ae"
+        }
+      ],
+      "diagnostic": {},
+      "exit_peak_rss_kib": 56908
+    }
+  ],
+  "query": "search index",
+  "page_cache_eviction": {
+    "mode": "stock",
+    "requests": [
+      {
+        "kind": "initial",
+        "index_state": "rebuilt",
+        "search_duration_ms": 148,
+        "smaps_kib": {
+          "Rss": 24308,
+          "Pss": 22009,
+          "Pss_Anon": 19964,
+          "Pss_File": 2045,
+          "Pss_Shmem": 0,
+          "Private_Dirty": 19964,
+          "Anonymous": 19964,
+          "Swap": 0
+        },
+        "startup_ms": 3.599,
+        "ready_rss_kib": 4388,
+        "idle_rss_kib": 4664,
+        "before_rss_kib": 4664,
+        "after_rss_kib": 24308,
+        "after_idle_rss_kib": 24308,
+        "peak_rss_kib": 24308,
+        "after_vmsize_kib": 276428,
+        "wall_ms": 150.189,
+        "cpu_ms": 130.0,
+        "rchar": 50337887,
+        "wchar": 5913,
+        "read_bytes": 16777216,
+        "write_bytes": 4096,
+        "results": 8,
+        "result_sha256": "5fdbe2bda5c529eefd0043f9345d85e75ce552d0042337642b45b1a0749a83ae"
+      }
+    ],
+    "diagnostic": {},
+    "exit_peak_rss_kib": 48240,
+    "pre_eviction": {
+      "files": 1,
+      "resident_pages": 4096,
+      "pages": 4096,
+      "page_size": 4096
+    },
+    "before": {
+      "files": 1,
+      "resident_pages": 0,
+      "pages": 4096,
+      "page_size": 4096
+    },
+    "after": {
+      "files": 1,
+      "resident_pages": 4096,
+      "pages": 4096,
+      "page_size": 4096
+    }
+  }
+}

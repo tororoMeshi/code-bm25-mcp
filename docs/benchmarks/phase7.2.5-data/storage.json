@@ -1,0 +1,46 @@
+{
+  "tmpfs_bytes": 67108864,
+  "initial_full": {
+    "code": -32603,
+    "message": "database or disk is full"
+  },
+  "update_full": {
+    "code": -32603,
+    "message": "database or disk is full"
+  },
+  "old_generation_preserved_after_full": true,
+  "retry_matches_stock": true,
+  "modes": {
+    "db": "0o600",
+    "namespace": "0o700",
+    "active": "0o700",
+    "lock": "0o600",
+    "journal": "0o600"
+  },
+  "broad_db": {
+    "code": -32603,
+    "message": "index file must be owner-only"
+  },
+  "broad_active": {
+    "code": -32603,
+    "message": "index directory must be owner-only"
+  },
+  "broad_ancestor_accepted": true,
+  "symlink_lock_accepted": true,
+  "cleanup_excluded_during_update": true,
+  "waiting_for_lock_s": 2,
+  "sigkill": {
+    "journal_bytes": 11055904,
+    "no_partial_response": true,
+    "rollback_bytes_match": true,
+    "recovered_matches_stock": true
+  },
+  "corruption_error": {
+    "code": -32603,
+    "message": "file is not a database"
+  },
+  "quarantine_removed_under_lock": 1,
+  "active_removed_under_lock": true,
+  "reclaimed_bytes": 26050560,
+  "integrity_after_rebuild": "ok"
+}
