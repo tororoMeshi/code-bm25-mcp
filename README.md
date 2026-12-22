@@ -42,4 +42,6 @@ MCPクライアントでstdioサーバーの実行ファイルを `target/releas
 
 ## 開発と検証
 
+Linux向けSQLite差分索引の試験版は `BM25_DIFF_MODE=disk` で有効にできます。保存先、容量設定、運用条件は[試験版の運用設計](docs/phase7.2.6-operations.md)を参照してください。
+
 `cargo test --locked` で単体テストを実行できます。[設計原則と現行構成](docs/design-principles.md) と [Phase 6の比較手順・実環境での確認事項](docs/benchmarks/phase6.md) を参照してください。比較試作と計装は `scripts/` にあり、本番バイナリには入りません。

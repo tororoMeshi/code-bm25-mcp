@@ -1,5 +1,14 @@
 #[path = "search/compact.rs"]
 mod compact;
+#[cfg(target_os = "linux")]
+#[path = "search/delta.rs"]
+mod delta;
+#[cfg(target_os = "linux")]
+#[path = "search/sqlite_cache.rs"]
+mod sqlite_cache;
+#[cfg(target_os = "linux")]
+#[path = "search/sqlite_ops.rs"]
+pub(crate) mod sqlite_ops;
 
 use std::{
     cmp::Ordering,
@@ -14,7 +23,7 @@ const CHUNK_LINES: usize = 20;
 const SNIPPET_MAX: usize = 600;
 const CACHE_DIR: &str = "code-bm25-mcp";
 
-#[derive(Debug, serde::Serialize)]
+#[derive(Debug, serde::Deserialize, serde::Serialize)]
 pub struct SearchResult {
     pub path: String,
     pub line: usize,
@@ -71,7 +80,10 @@ fn is_word_separator(c: char) -> bool {
 }
 
 fn files(root: &Path) -> io::Result<Vec<String>> {
-    let out = Command::new("git")
+    let mut command = Command::new("git");
+    #[cfg(target_os = "linux")]
+    sqlite_ops::die_with_parent(&mut command);
+    let out = command
         .args([
             "ls-files",
             "--cached",
@@ -428,12 +440,13 @@ pub(crate) fn repository_hash(root: &Path) -> String {
         .to_hex()
         .to_string()
 }
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Deserialize, serde::Serialize)]
 pub enum IndexState {
     Reused,
     Rebuilt,
 }
 
+#[derive(serde::Deserialize, serde::Serialize)]
 pub struct SearchOutcome {
     pub results: Vec<SearchResult>,
     pub index: IndexState,
